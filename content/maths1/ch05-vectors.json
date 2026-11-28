@@ -1,14 +1,16 @@
 {
   "id": "ch05",
-  "file": "content/maths1/ch05-vectors.json",
   "subject": "maths1",
   "book": "maths1_xii",
   "title": "Vectors",
   "lite": false,
   "startPage": 133,
   "endPage": 193,
-  "examMarks": 9,
-  "examMarksWithOptions": 12,
+  "examMarks": {
+    "avg": 12,
+    "theory": 9,
+    "basis": "MSBSHSE Std XII blueprint: 9 marks (12 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -22,21 +24,51 @@
       "quest": {
         "cards": [
           {
-            "t": "Vectors, collinearity, coplanarity & section formula",
-            "text": "Unit vector û = u / |u|. Section formula for internal division in ratio m:n: r = (m b + n a)/(m + n). Three vectors are coplanar iff their scalar triple product [a b c] = 0.",
-            "page": 133
+            "t": "Unit Vector & Section Formula",
+            "text": "Unit vector û = u / |u|. Internal division of AB in ratio m:n: r = (m b + n a)/(m + n).",
+            "page": 141
           }
         ],
         "checks": [
           {
+            "type": "mcq",
+            "q": "The position vector of the midpoint of segment joining a and b is:",
+            "options": [
+              "(a − b)/2",
+              "(a + b)/2",
+              "2(a + b)",
+              "a + b"
+            ],
+            "answer": 1,
+            "page": 142,
+            "hint": "Put m = n = 1 in section formula.",
+            "explain": "Midpoint divides in 1:1 ratio, so r = (a + b)/2."
+          },
+          {
+            "type": "mcq",
+            "q": "If a, b, c are coplanar vectors, their scalar triple product [a b c] is:",
+            "options": [
+              "1",
+              "−1",
+              "0",
+              "|a||b||c|"
+            ],
+            "answer": 2,
+            "page": 176,
+            "hint": "A parallelepiped flattened to a plane has zero volume.",
+            "explain": "Three vectors are coplanar iff [a b c] = 0."
+          },
+          {
             "type": "tf",
-            "q": "Key concept check: Vectors, collinearity, coplanarity & section formula is covered on textbook p. 133.",
+            "q": "A unit vector in the opposite direction of u is −u / |u|.",
             "answer": true,
-            "page": 133,
-            "explain": "Unit vector û = u / |u|. Section formula for internal division in ratio m:n: r = (m b + n a)/(m + n). Three vectors are coplanar iff their scalar triple product [a b c] = 0."
+            "page": 138,
+            "hint": "Divide by magnitude and reverse sign.",
+            "explain": "Dividing −u by |u| gives magnitude 1 in the opposite direction."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s02",
@@ -50,8 +82,8 @@
       "quest": {
         "cards": [
           {
-            "t": "Dot Product & Orthogonality",
-            "text": "a · b = |a||b| cos θ. Two non-zero vectors are perpendicular iff a · b = 0.",
+            "t": "Dot Product & Direction Cosines",
+            "text": "a · b = |a||b| cos θ. Orthogonal iff a · b = 0. Direction cosines satisfy l² + m² + n² = 1.",
             "page": 152
           }
         ],
@@ -62,10 +94,34 @@
             "answer": 60,
             "unit": "",
             "page": 166,
-            "explain": "|a·b| = √(5²·13² − 25²) = √(4225 − 625) = 60."
+            "hint": "Use |a × b|² + (a · b)² = |a|²|b|².",
+            "explain": "|a·b| = √(25×169 − 625) = √3600 = 60."
+          },
+          {
+            "type": "mcq",
+            "q": "For any line in 3D space with direction cosines l, m, n, the value of l² + m² + n² is:",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "answer": 1,
+            "page": 156,
+            "hint": "cos²α + cos²β + cos²γ = ?",
+            "explain": "Direction cosines are components of a unit vector, so l² + m² + n² = 1."
+          },
+          {
+            "type": "tf",
+            "q": "Two non-zero vectors a and b are perpendicular if and only if a · b = 0.",
+            "answer": true,
+            "page": 153,
+            "hint": "cos 90° = 0.",
+            "explain": "When θ = 90°, a · b = |a||b| cos 90° = 0."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s03",
@@ -79,21 +135,46 @@
       "quest": {
         "cards": [
           {
-            "t": "Vector (cross) product & Scalar/Vector triple product",
-            "text": "|a × b| = |a||b| sin θ. Area of triangle = ½ |AB × AC|. Volume of parallelepiped = |[a b c]|; volume of tetrahedron = (1/6)|[a b c]|. Lagrange's identity: |a × b|² + (a · b)² = |a|² |b|².",
-            "page": 164
+            "t": "Cross Product & Triple Product",
+            "text": "Area of ΔABC = ½|AB × AC|. Volume of parallelepiped = |[a b c]|; tetrahedron = (1/6)|[a b c]|.",
+            "page": 168
           }
         ],
         "checks": [
           {
+            "type": "num",
+            "q": "Evaluate i · (j × k) + j · (k × i) + k · (i × j).",
+            "answer": 3,
+            "unit": "",
+            "page": 175,
+            "hint": "Each cyclic term equals 1.",
+            "explain": "1 + 1 + 1 = 3."
+          },
+          {
+            "type": "mcq",
+            "q": "Area of a parallelogram with adjacent sides a and b is:",
+            "options": [
+              "½ |a × b|",
+              "|a × b|",
+              "a · b",
+              "|a + b|"
+            ],
+            "answer": 1,
+            "page": 168,
+            "hint": "Twice the area of the triangle formed by a and b.",
+            "explain": "Parallelogram area = |a × b|."
+          },
+          {
             "type": "tf",
-            "q": "Key concept check: Vector (cross) product & Scalar/Vector triple product is covered on textbook p. 164.",
+            "q": "Cross product is anti-commutative: b × a = −(a × b).",
             "answer": true,
-            "page": 164,
-            "explain": "|a × b| = |a||b| sin θ. Area of triangle = ½ |AB × AC|. Volume of parallelepiped = |[a b c]|; volume of tetrahedron = (1/6)|[a b c]|. Lagrange's identity: |a × b|² + (a · b)² = |a|² |b|²."
+            "page": 165,
+            "hint": "Check right-hand thumb rule.",
+            "explain": "Reversing order reverses direction of the normal vector."
           }
         ]
-      }
+      },
+      "figs": []
     }
   ],
   "formulas": [
@@ -209,6 +290,26 @@
           "marks": 2
         }
       ]
+    },
+    {
+      "id": "m1c5-imp-s02-orth",
+      "stop": "s02",
+      "source": "Important · Balbharati",
+      "marks": 2,
+      "kind": "problem",
+      "page": 155,
+      "text": "Find the value of p if the vectors 2i − j + pk and i + 2j − 3k are orthogonal (perpendicular).",
+      "answer": "For orthogonal vectors, a · b = 0.\n(2)(1) + (−1)(2) + p(−3) = 0 ⇒ 2 − 2 − 3p = 0 ⇒ p = 0.",
+      "points": [
+        {
+          "text": "Condition a · b = 0",
+          "marks": 1
+        },
+        {
+          "text": "Dot product evaluation giving p = 0",
+          "marks": 1
+        }
+      ]
     }
   ],
   "derivations": [
@@ -220,18 +321,34 @@
       "given": "Point R divides segment AB internally in the ratio m : n, with position vectors a and b.",
       "steps": [
         {
-          "line": "m RB = n AR (collinear vectors in same direction)",
-          "note": "Ratio AR : RB = m : n"
+          "line": "Since AR / RB = m / n in same direction, n AR = m RB",
+          "note": "Collinear vectors",
+          "wrong": [
+            "Since AR / RB = m / n, m AR = n RB",
+            "Since AR / RB = m / n, n AR = −m RB"
+          ]
         },
         {
-          "line": "m(b − r) = n(r − a)",
-          "note": "Position vectors"
+          "line": "n(r − a) = m(b − r)",
+          "note": "Write in terms of position vectors",
+          "wrong": [
+            "n(a − r) = m(b − r)",
+            "n(r − a) = m(r − b)"
+          ]
         },
         {
-          "line": "r = (m b + n a) / (m + n)",
-          "note": "Section formula"
+          "line": "(m + n) r = m b + n a ⇒ r = (m b + n a) / (m + n)",
+          "note": "Internal section formula",
+          "wrong": [
+            "r = (m a + n b) / (m + n)",
+            "r = (m b − n a) / (m − n)"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "number": 5,
+  "printedPages": "133–193",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

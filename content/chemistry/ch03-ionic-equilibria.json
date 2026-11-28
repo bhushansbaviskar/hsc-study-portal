@@ -1,14 +1,16 @@
 {
   "id": "ch03",
-  "file": "content/chemistry/ch03-ionic-equilibria.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Ionic Equilibria",
   "lite": true,
   "startPage": 47,
   "endPage": 62,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "3.2 Types of Electrolyte",
         "3.3 Acids and Bases",
         "3.4.2 Ostwald's Dilution Law"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "3.5 Autoionization of Water",
         "3.6 pH Scale",
         "3.6.1 Relationship between pH and pOH"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -41,7 +45,8 @@
         "3.7 Hydrolysis of Salts",
         "3.8 Buffer Solutions",
         "3.8.2 Buffer Action"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -51,7 +56,8 @@
       "sections": [
         "3.9 Solubility Product",
         "3.10 Common Ion Effect"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -209,5 +215,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 3,
+  "printedPages": "47–62",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

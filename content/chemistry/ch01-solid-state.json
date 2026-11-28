@@ -10,7 +10,8 @@
   "boardNote": "Covers all four recent papers: 2022, 2023, 2024 and 2025.",
   "examMarks": {
     "avg": 5.5,
-    "basis": "Chapter 1 questions in the 2022, 2023, 2024 and 2025 papers: 7, 5, 5 and 5 marks"
+    "basis": "Chapter 1 questions in the 2022, 2023, 2024 and 2025 papers: 7, 5, 5 and 5 marks",
+    "theory": 3
   },
   "stops": [
     {

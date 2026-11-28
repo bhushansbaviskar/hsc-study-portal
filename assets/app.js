@@ -165,7 +165,43 @@
     var found = catalog.subjects.filter(function (s) { return s.id === subjId; })[0];
     return found ? found.title : subjId;
   }
-  function chShortLabel(ch) { return subjTitle(ch.subject) + " · Ch " + ch.number; }
+  function chNumber(ch) {
+    if (!ch) return 1;
+    if (typeof ch.number === "number" && !isNaN(ch.number)) return ch.number;
+    var entry = LIVE_MAP[chKeyFor(ch)];
+    if (entry && entry.meta && typeof entry.meta.number === "number") return entry.meta.number;
+    var m = String(ch.id || "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : 1;
+  }
+  function chExamInfo(ch) {
+    if (!ch) return { avg: 0, theory: 0, basis: "" };
+    var entry = LIVE_MAP[chKeyFor(ch)], meta = entry && entry.meta;
+    if (typeof ch.examMarks === "number" && !isNaN(ch.examMarks)) {
+      var avgN = ch.examMarksWithOptions || (meta && meta.marksWithOptions) || ch.examMarks;
+      return { avg: avgN, theory: ch.examMarks, basis: "MSBSHSE blueprint: " + ch.examMarks + " marks (" + avgN + " with options)" };
+    }
+    if (isObj(ch.examMarks)) {
+      var a = typeof ch.examMarks.avg === "number" && !isNaN(ch.examMarks.avg) ? ch.examMarks.avg : ((meta && meta.marksWithOptions) || 0);
+      var th = typeof ch.examMarks.theory === "number" && !isNaN(ch.examMarks.theory) ? ch.examMarks.theory : ((meta && meta.marks) || a);
+      return { avg: a, theory: th, basis: ch.examMarks.basis || ("MSBSHSE blueprint: " + th + " marks") };
+    }
+    if (meta && meta.marks) {
+      return { avg: meta.marksWithOptions || meta.marks, theory: meta.marks, basis: "MSBSHSE blueprint: " + meta.marks + " marks" };
+    }
+    return { avg: 0, theory: 0, basis: "" };
+  }
+  function chPrintedPages(ch) {
+    if (!ch) return "";
+    if (ch.printedPages) return String(ch.printedPages);
+    if (ch.startPage && ch.endPage) return ch.startPage + "–" + ch.endPage;
+    if (ch.startPage) return String(ch.startPage);
+    return "";
+  }
+  function fmtBoardOpt(o, idx) {
+    var clean = String(o == null ? "" : o).replace(/^\s*\([a-d]\)\s*/i, "");
+    return "(" + String.fromCharCode(97 + idx) + ") " + fm(clean);
+  }
+  function chShortLabel(ch) { return subjTitle(ch.subject) + " · Ch " + chNumber(ch); }
   function chShortFromMeta(e) { return e.subjTitle + " · Ch " + e.meta.number; }
   function rebuildChapterList() {
     CHAPTER_LIST = LIVE_LIST.filter(function (e) { return !!CHAPTERS[e.key]; })
@@ -636,7 +672,7 @@
     st = st || load();
     var target = ch || CH;
     var key = chKeyFor(target);
-    var em = target.examMarks || { avg: 0, basis: "" }, tw = 0, sw = 0;
+    var em = chExamInfo(target), tw = 0, sw = 0;
     var rows = target.stops.map(function (s, i) {
       var w = stopWeight(s, target), m = stopMastery(s, st, target);
       tw += w; sw += w * m;
@@ -656,7 +692,7 @@
       if (rsBest > 0) M = 0.7 * stopM + 0.3 * (rsBest / 100);
       else M = Math.min(0.85, stopM);
     }
-    rows.forEach(function (r) { r.gain = em.avg * r.w / tw * (1 - r.m); });
+    rows.forEach(function (r) { r.gain = tw ? (em.avg * r.w / tw * (1 - r.m)) : 0; });
     var top = rows.filter(function (r) { return r.gain > 0.0001; })
       .sort(function (a, b) { return b.gain - a.gain || a.i - b.i; }).slice(0, 2);
     return { avg: em.avg, basis: em.basis, M: M, pred: Math.round(em.avg * M * 2) / 2, top: top };
@@ -717,7 +753,7 @@
     var cur = st.predSummary || {};
     if (cur.physics !== pPhy.pred || cur.chemistry !== pChem.pred || cur.maths !== pMaths.pred) {
       st.predSummary = { physics: pPhy.pred, chemistry: pChem.pred, maths: pMaths.pred, at: Date.now() };
-      save({ silentSync: true });
+      save();
     }
   }
   function homeGaugeHTML(st, subjFilter) {
@@ -823,7 +859,7 @@
   function bankId(kind, a, b, ch) {
     return kind + "|" + bankChToken(ch) + "|" + a + (b != null ? "|" + b : "");
   }
-  function bankAdd(id, reason, err) {
+  function bankAdd(id, reason, err, noSave) {
     var st = load(), b = st.bank, old = b[id];
     if (reason === "guessed" && old) return false;   // already in the bank: leave its schedule alone
     var keep = old && old.prio && reason !== "confident mistake";
@@ -831,7 +867,7 @@
       reason: keep ? old.reason : (reason || "missed"), prio: reason === "confident mistake" || !!keep,
       err: err || (old && old.err) || "", updatedAt: Date.now() };
     delete st.bankDel[id];
-    save(); updateChrome();
+    if (!noSave) { save(); updateChrome(); }
     return true;
   }
   function reasonTag(id, st) {
@@ -1192,6 +1228,22 @@
     var tData = activeTeacherData() || {};
     var boost = tData.subjectBoost || "balanced";
     var blocks = [];
+    var dayStartMs = Date.parse(td + "T00:00:00");
+    var reviewedToday = false, practicedToday = false;
+    if (!isNaN(dayStartMs)) {
+      var bObj = st.bank || {};
+      for (var bk in bObj) if (bObj[bk] && bObj[bk].updatedAt >= dayStartMs && bObj[bk].due > td) { reviewedToday = true; break; }
+      if (!reviewedToday) {
+        var gObj = st.graduated || {};
+        for (var gk in gObj) if (gObj[gk] >= dayStartMs) { reviewedToday = true; break; }
+      }
+      var bpObj = st.boardPts || {};
+      for (var bpk in bpObj) if (bpObj[bpk] && bpObj[bpk].at >= dayStartMs) { practicedToday = true; break; }
+      if (!practicedToday) {
+        var baObj = st.boardAt || {};
+        for (var bak in baObj) if (baObj[bak] >= dayStartMs) { practicedToday = true; break; }
+      }
+    }
     var dueN = dueIds(st).length;
     if (dueN > 0) {
       blocks.push({
@@ -1199,7 +1251,7 @@
         title: "Review Due (" + Math.min(10, dueN) + (dueN > 10 ? " of " + dueN : "") + ")",
         sub: "Clear Mistake Bank items before new topics",
         mins: Math.min(15, Math.max(10, Math.round(budget * 0.2))),
-        done: da.reviews >= 1,
+        done: reviewedToday,
         href: "#/review"
       });
     }
@@ -1216,7 +1268,7 @@
         if (!nextS) return;
         var prog = chapterProgress(st, ch), m = prog.pct / 100;
         var mult = (boost !== "balanced" && paperKeyForSubj(e.subj) === boost) ? 1.5 : 1;
-        var sc = (ch.examMarks ? (ch.examMarks.theory || 4) : 4) * (1 - m) * mult;
+        var sc = (chExamInfo(ch).theory || 4) * (1 - m) * mult;
         if (sc > bestScore) { bestScore = sc; bestCh = ch; bestStop = nextS; }
       });
     }
@@ -1226,7 +1278,7 @@
         title: bestStop.title,
         sub: chShortLabel(bestCh) + (bestStop.quest ? " · Quest" : " · Topic + PYQs"),
         mins: Math.min(35, Math.max(15, Math.round(budget * 0.35))),
-        done: isDone(bestStop.id, st, bestCh) || da.stops >= 1,
+        done: isDone(bestStop.id, st, bestCh) || (Array.isArray(da.stops) && da.stops.length >= 1),
         href: chBase(bestCh) + "/" + bestStop.id + (bestStop.quest ? "/quest" : "")
       });
     }
@@ -1236,7 +1288,7 @@
       title: "Mystery Drill (6 Qs)",
       sub: ((catalog.paperGroups && catalog.paperGroups[pracPk]) ? catalog.paperGroups[pracPk].title : pracPk) + " · mixed chapters",
       mins: phase.id === "practicals" ? 15 : 25,
-      done: da.rounds >= 1,
+      done: (Array.isArray(da.rounds) && da.rounds.length >= 1) || practicedToday,
       href: "#/mix/" + pracPk
     });
     if (isWeekendDate(td) && budget >= 120) {
@@ -1407,7 +1459,7 @@
       '<div class="bar" style="margin-top:6px"><i style="width:' + prog.pct + '%"></i></div></div><b>' + prog.pct + '%</b></div>' +
       (roundComplete() ? '<div class="cb-row">' + badgeHTML("page") + "</div>" : "") +
       '<div class="chips">' + bookChip(CH.book, startPage, "Chapter in textbook") + "</div>" +
-      '<p class="note">Textbook pages ' + esc(CH.printedPages) + ". The Drive viewer can't jump to a page, so use the PDF page number shown.</p></div>";
+      '<p class="note">Textbook pages ' + esc(chPrintedPages(CH)) + ". The Drive viewer can't jump to a page, so use the PDF page number shown.</p></div>";
     h += gaugeHTML();
     var pyqN = CH.board.filter(isBoardPYQ).length, impN = CH.board.length - pyqN;
     var drillTitle = CH.drillLabel || "Derivation drills";
@@ -1416,7 +1468,7 @@
     h += '<div class="tiles"><a class="tile" href="' + BASE + '/board"><b>Board questions</b><span class="muted small">' + pyqN + ' PYQs' + (impN ? ' + ' + impN + ' imp' : '') + '</span></a>' +
       (derivs.length ? '<a class="tile" href="' + BASE + '/derive"><b>' + esc(drillTitle) + '</b><span class="muted small">' + derivs.length + ' drills</span></a>' :
         '<div class="tile muted" aria-disabled="true"><b>' + esc(drillTitle) + '</b><span class="muted small">Drills coming soon</span></div>') +
-      '<a class="tile" href="#/formulas"><b>' + esc(formTitle) + '</b><span class="muted small">All of Ch ' + CH.number + '</span></a></div>';
+      '<a class="tile" href="#/formulas"><b>' + esc(formTitle) + '</b><span class="muted small">All of Ch ' + chNumber(CH) + '</span></a></div>';
     if (isFocus()) {
       var order = CH.stops.map(function (s, i) { return { s: s, i: i, c: askedCount(s.id) }; })
         .sort(function (a, b) { return b.c - a.c || a.i - b.i; });
@@ -1489,7 +1541,7 @@
       '<span class="marks">' + marksWord(q.marks) + "</span>" +
       (q.kind ? '<span class="kind">' + esc(kindLabel(q.kind)) + "</span>" : "") + "</div>" +
       '<p class="bq-text">' + fm(q.text) + "</p>";
-    if (q.options) h += '<ul class="bq-opts">' + q.options.map(function (o) { return "<li>" + fm(o) + "</li>"; }).join("") + "</ul>";
+    if (q.options) h += '<ul class="bq-opts">' + q.options.map(function (o, oi) { return "<li>" + fmtBoardOpt(o, oi) + "</li>"; }).join("") + "</ul>";
     if (withStop && s) h += '<p class="small muted">Stop ' + (stopIndex(s.id) + 1) + ': <a href="' + BASE + "/" + s.id + '">' + esc(s.title) + "</a></p>";
 
     if (!open) {
@@ -1524,14 +1576,14 @@
     setHeader((i + 1) + ". " + s.title, BASE, { xp: true, tab: "map" });
     var h = '<div class="card"><h2>In short</h2><p>' + fm(s.inShort) + "</p></div>";
     if (s.quest) {
-      var nChecks = s.quest.checks.length;
+      var nChecks = s.quest.checks.length, req = Math.min(PASS_MARK, nChecks);
       h += '<div class="card quest-card"><div class="row"><div class="grow"><h2>Quest' + (done ? ' <span class="pill ok">' + ICON.checkS + " Done</span>" : "") + "</h2>" +
         '<p class="muted small">' + s.quest.cards.length + " concept cards, then " + nChecks + " checks. Up to " + nChecks * XP_FIRST + " XP." +
         (qr ? " Best score: <b>" + qr.best + "/" + nChecks + "</b>." : "") + "</p></div></div>" +
         (sq ? '<a class="btn primary block" href="' + BASE + "/" + s.id + '/quest">Resume quest · ' + progressText(sq) + '</a><button type="button" class="btn ghost block" style="margin-top:8px" data-act="q-over" data-stop="' + esc(s.id) + '">Start over</button>' :
           '<a class="btn primary block" href="' + BASE + "/" + s.id + '/quest">' + (qr ? "Replay quest" : "Start quest") + "</a>") +
-        (done ? '<p class="note">Completed ' + niceDate(load().done[K(s.id)]) + ". Finish with at least " + PASS_MARK + " of " + nChecks + " correct to count a stop as done.</p>" :
-          '<p class="note">Finish with at least ' + PASS_MARK + " of " + nChecks + " correct to complete this stop. Read the textbook section first for the full story.</p>") + "</div>";
+        (done ? '<p class="note">Completed ' + niceDate(load().done[K(s.id)]) + ". Finish with at least " + req + " of " + nChecks + " correct to count a stop as done.</p>" :
+          '<p class="note">Finish with at least ' + req + " of " + nChecks + " correct to complete this stop. Read the textbook section first for the full story.</p>") + "</div>";
     } else {
       h += '<div class="card quest-card"><div class="row"><div class="grow"><h2>Topic revision' + (done ? ' <span class="pill ok">' + ICON.checkS + " Revised</span>" : "") + "</h2>" +
         '<p class="muted small">Read the textbook section, then mark this topic revised (+5 XP once) and practise its board questions.</p></div></div>' +
@@ -1681,9 +1733,9 @@
       h += '<div class="conf" role="group" aria-label="How sure are you?"><span class="small muted">How sure are you?</span>' +
         '<button type="button" class="cbtn' + (ce.conf === "sure" ? " on" : "") + '" data-act="ce-conf" data-v="sure" aria-pressed="' + (ce.conf === "sure") + '">Sure</button>' +
         '<button type="button" class="cbtn' + (ce.conf === "guess" ? " on" : "") + '" data-act="ce-conf" data-v="guess" aria-pressed="' + (ce.conf === "guess") + '">Guessing</button></div>';
-      if (ce.hint) h += '<div class="hint"><b>Hint.</b> ' + fm(c.hint) + "</div>";
+      if (ce.hint && c.hint) h += '<div class="hint"><b>Hint.</b> ' + fm(c.hint) + "</div>";
       h += '<div class="actions">' +
-        (ce.mode === "quest" && !ce.hint ? '<button type="button" class="btn amber-g" data-act="ce-hint">Hint (−' + HINT_COST + " XP)</button>" : "<span></span>") +
+        (ce.mode === "quest" && !ce.hint && c.hint ? '<button type="button" class="btn amber-g" data-act="ce-hint">Hint (−' + HINT_COST + " XP)</button>" : "<span></span>") +
         '<button type="button" class="btn primary" data-act="ce-check">Check answer</button></div>';
       if (ce.attempt === 1) h += '<p class="small muted">Second try: worth ' + XP_SECOND + " XP.</p>";
     } else if (st === "wrong") {
@@ -1737,7 +1789,8 @@
       h += ceHTML(Q.ce, "Check " + (Q.ki + 1) + " of " + checks.length);
       h += '<div class="center"><button type="button" class="btn ghost sm" data-act="q-over">Start over</button></div>';
     } else {
-      var score = Q.results.filter(function (r) { return r.ok; }).length, passed = score >= PASS_MARK;
+      var reqPass = Math.min(PASS_MARK, checks.length);
+      var score = Q.results.filter(function (r) { return r.ok; }).length, passed = score >= reqPass;
       var next = CH.stops[i + 1];
       h += '<div class="card result ' + (passed ? "pass" : "fail") + '"><div class="score">' + score + "/" + checks.length + "</div>" +
         "<h2>" + (passed ? "Stop complete" : "Nearly there") + "</h2>" +
@@ -1746,7 +1799,7 @@
           return '<li class="' + (r.ok ? "ok" : "no") + '"><span class="ri">' + (r.ok ? ICON.checkS : ICON.cross) + "</span><span>Check " + (n + 1) + (r.ok ? (r.first ? ": first try" : ": second try") : ": missed") + "</span></li>";
         }).join("") + "</ul>" +
         (passed ? '<p class="muted">Stop ' + (i + 1) + " is marked done. Today: " + Math.min(doneToday(), planInfo().pace) + " of " + planInfo().pace + " stops.</p>" :
-          '<p class="muted">You need at least ' + PASS_MARK + " of " + checks.length + " correct to complete this stop. Read the cards again and replay.</p>") +
+          '<p class="muted">You need at least ' + reqPass + " of " + checks.length + " correct to complete this stop. Read the cards again and replay.</p>") +
         (Q.added ? '<p class="small muted">' + Q.added + " item" + (Q.added > 1 ? "s" : "") + " added to your mistake bank. They come back for review tomorrow.</p>" : "") +
         "</div>";
       h += '<div class="stack">' +
@@ -1768,7 +1821,7 @@
       var rec = st.quest[key] || { best: 0, plays: 0 };
       rec.best = Math.max(rec.best, score); rec.plays++; rec.last = today();
       st.quest[key] = rec;
-      if (score >= PASS_MARK && !st.done[key]) st.done[key] = today();
+      if (score >= Math.min(PASS_MARK, checks.length) && !st.done[key]) st.done[key] = today();
       delete st.qp[key];
       st.qpDel[key] = Date.now();
       save({ immediate: true }); updateChrome();
@@ -1781,7 +1834,7 @@
   /* ---------- board page ---------- */
   function boardView() {
     setHeader("Board questions · " + chShortLabel(CH), BASE, { xp: true, tab: "map" });
-    var note = CH.boardNote || "No 2024 paper available yet.";
+    var note = CH.boardNote || "Board PYQs and high-yield Balbharati questions ordered by priority.";
     var h = '<div class="card"><p>Previously asked ' + esc(chShortLabel(CH)) + ' board questions come first in every marks group, followed by derived important textbook questions. No duplicates.</p>' +
       '<p class="note"><b>' + esc(note) + '</b> Tap “Need practice” to add a question to your mistake bank.</p></div>';
     [1, 2, 3, 4].forEach(function (m) {
@@ -1849,7 +1902,7 @@
   function roundComplete(st, chKey) { return !!(RS(st, chKey).complete); }
   function badgeText(st, ch) {
     var target = ch || CH, r = RS(st, chKeyFor(target));
-    return "Chapter " + target.number + " complete · best board round " + r.bestFull + "%";
+    return "Chapter " + chNumber(target) + " complete · best board round " + r.bestFull + "%";
   }
   function badgeHTML(where, st, ch) {
     var target = ch || CH;
@@ -1979,7 +2032,7 @@
     var h = '<div class="card round-intro' + (f ? " dense" : "") + '">' + (f ? "" : '<div class="r-art" aria-hidden="true">' + ICON.trophy.replace('width="28" height="28"', 'width="64" height="64"') + "</div>") +
       '<div class="grow"><h2>Board round</h2><p class="small muted">' + n + " exam questions from " + esc(chShortLabel(CH)) + ", marked by you against examiner points. Try it any time.</p></div></div>";
     h += '<div class="card round-status" data-complete="' + roundComplete() + '">' + (roundComplete() ? '<p class="status-line">' + badgeHTML("page") + "</p>" :
-      '<p class="status-line"><b>Chapter ' + CH.number + " is not complete yet.</b></p>") +
+      '<p class="status-line"><b>Chapter ' + chNumber(CH) + " is not complete yet.</b></p>") +
       '<p class="small muted">' + (roundComplete() ? "Keep practising to raise your best score." : "Score " + PASS_PCT + "% or more on a full round (Most asked first or Timed mock) to complete the chapter. By-marks rounds never count towards it.") + "</p></div>";
     if (run) {
       h += '<div class="card resume-card"><div class="row"><span class="num">' + ICON.play + '</span><div class="grow"><b>Round in progress</b><br><span class="small muted">' + esc(MODE_NAME[run.mode]) + " · question " + (run.i + 1) + " of " + run.ids.length + '</span></div></div>' +
@@ -2009,7 +2062,7 @@
     roundRender(!rerender);
   }
   function roundOptionsHTML(q) {
-    return q.options ? '<ul class="bq-opts">' + q.options.map(function (o) { return "<li>" + fm(o) + "</li>"; }).join("") + "</ul>" : "";
+    return q.options ? '<ul class="bq-opts">' + q.options.map(function (o, oi) { return "<li>" + fmtBoardOpt(o, oi) + "</li>"; }).join("") + "</ul>" : "";
   }
   function pointsHTML(q, ticks, attr) {
     var pts = qPoints(q), got = 0;
@@ -2068,7 +2121,7 @@
       (!f && rec.newlyComplete ? '<div class="r-art" aria-hidden="true">' + ICON.trophy.replace('width="28" height="28"', 'width="56" height="56"') + "</div>" : "") +
       '<p class="small muted">' + esc(MODE_NAME[rec.mode]) + '</p><div class="score" data-score="' + rec.got + "/" + rec.of + '">' + rec.got + " / " + rec.of + '</div><p class="rpct"><b>' + rec.pct + "%</b> of the marks you attempted</p>";
     if (rec.limit) h += '<p class="rtime">Time taken: <b>' + fmtDur(rec.secs) + "</b> of " + fmtDur(rec.limit) + (rec.timeUp ? ". Time ran out." : ".") + "</p>";
-    if (rec.newlyComplete) h += '<p class="rdone"><b>Chapter ' + CH.number + " complete.</b> " + badgeHTML("result") + "</p>";
+    if (rec.newlyComplete) h += '<p class="rdone"><b>Chapter ' + chNumber(CH) + " complete.</b> " + badgeHTML("result") + "</p>";
     else if (rec.full && rec.pct < PASS_PCT && !roundComplete()) h += '<p class="small muted">Score ' + PASS_PCT + "% or more on a full round to complete the chapter.</p>";
     else if (!rec.full) h += '<p class="small muted">This round does not count towards chapter completion.</p>';
     h += '<ul class="res-list rlist">' + rec.results.map(function (r) {
@@ -2094,7 +2147,9 @@
     return x % n;
   }
   function stepOptions(d, idx) {
-    var st = d.steps[idx], pos = shuffle3(d.id, idx, 3), opts = st.wrong.slice(0, 2);
+    var st = d.steps[idx];
+    var wrong = Array.isArray(st && st.wrong) ? st.wrong.slice(0, 2) : [];
+    var pos = shuffle3(d.id, idx, wrong.length + 1), opts = wrong;
     opts.splice(pos, 0, st.line);
     return { opts: opts, correct: pos };
   }
@@ -2336,7 +2391,7 @@
   function reviewBoardHTML(q, id) {
     var h = '<div class="card"><div class="bq-top">' + tag(boardTag(q)) + '<span class="marks">' + q.marks + (q.marks === 1 ? " mark" : " marks") + "</span></div>" +
       '<p class="bq-text">' + fm(q.text) + "</p>";
-    if (q.options) h += '<ul class="bq-opts">' + q.options.map(function (o) { return "<li>" + fm(o) + "</li>"; }).join("") + "</ul>";
+    if (q.options) h += '<ul class="bq-opts">' + q.options.map(function (o, oi) { return "<li>" + fmtBoardOpt(o, oi) + "</li>"; }).join("") + "</ul>";
     if (reviewByPoints(id)) {
       if (!R.shown) h += '<p class="rinst">Write your answer on paper first.</p><button type="button" class="btn primary block" data-act="rv-written">I\'ve written my answer</button>';
       else {
@@ -2817,9 +2872,22 @@
     var act = t.getAttribute("data-act"), ce, q;
     var ctxCE = function () { return R && R.ce && location.hash.indexOf("#/review") === 0 ? R.ce : Q && Q.ce; };
     switch (act) {
-      case "home-subj":
+      case "home-subj": {
         homeSubj = t.getAttribute("data-subj") || "all";
-        return homeView();
+        var targetSubj = homeSubj;
+        homeView();
+        if (targetSubj !== "all") {
+          var subEntries = LIVE_LIST.filter(function (x) { return x.subj === targetSubj; });
+          var stH = load();
+          var pickE = subEntries.filter(function (x) { return doneCount(stH, x.key) < (x.meta.stopCount || 1); })[0] || subEntries[0];
+          if (pickE && !CHAPTERS[pickE.key]) {
+            ensureChapters([pickE.key]).then(function () {
+              if ((location.hash || "#/") === "#/" && homeSubj === targetSubj) homeView();
+            });
+          }
+        }
+        return;
+      }
       case "formula-ch":
         formulaChKey = t.getAttribute("data-ch") || curChKey();
         if (formulaChKey === "all") return withChapters(LIVE_LIST.map(function (x) { return x.key; }), formulasView);
@@ -2995,7 +3063,16 @@
       case "round-discard":
         if (RS().run) { RS().run = null; RS().runDel = Date.now(); save(); }
         RD = null; if (location.hash === BASE + "/round") return roundPickerView(); location.hash = BASE + "/round"; return;
-      case "rv-got": return reviewAdvance(true);
+      case "rv-got": {
+        if (R && R.queue && R.queue[R.i]) {
+          var rp = parseId(R.queue[R.i]), rst2 = load();
+          if (rp.kind === "b" && rst2.board[rp.a] === "need") {
+            rst2.board[rp.a] = "got";
+            rst2.boardAt[rp.a] = Date.now();
+          }
+        }
+        return reviewAdvance(true);
+      }
       case "rv-need": return reviewAdvance(false);
       case "bank-remove":
         var bid = t.getAttribute("data-id"), bkst = load();
@@ -3286,6 +3363,17 @@
         var bval = t.getAttribute("data-boost") || "balanced";
         return saveTeacherPatch(bsid, function (td) { td.subjectBoost = bval; }, "Weekly focus set to " + bval + ".");
       }
+      case "mix-new":
+        return mixStart(t.getAttribute("data-pk") || "physics");
+      case "paper-discard": {
+        var dpSt = load();
+        dpSt.paperRun = null;
+        dpSt.paperRunDel = Date.now();
+        PR = null;
+        if (pTimer) { clearInterval(pTimer); pTimer = null; }
+        save();
+        return paperPickerView(t.getAttribute("data-pk") || "physics");
+      }
       case "revise-pack": {
         var rpk = t.getAttribute("data-pk") || "physics";
         var rpi = t.getAttribute("data-idx");
@@ -3334,8 +3422,8 @@
     items[(idx + step + items.length) % items.length].focus();
   });
   app.addEventListener("focusout", function (e) { if (e.target.classList && e.target.classList.contains("note-ta")) flushNote(true); });
-  window.addEventListener("pagehide", function () { flushNote(true); saveRound(false); flushTimer(); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) { flushNote(true); saveRound(false); flushTimer(); } });
+  window.addEventListener("pagehide", function () { flushNote(true); saveRound(false); savePaperRun(true); flushTimer(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { flushNote(true); saveRound(false); savePaperRun(true); flushTimer(); } });
   document.querySelector(".themebar").addEventListener("click", function (e) {
     var b = e.target.closest("[data-theme-set]");
     if (!b) return;
@@ -3509,14 +3597,14 @@
       app.innerHTML = '<div class="card center"><h2>Mystery Drill Complete</h2>' +
         '<p class="big"><b>' + MIX.ok + " / " + MIX.total + " marks</b> (" + pct + "%)</p>" +
         '<p class="muted small">Chapters tested: ' + esc(Object.keys(chList).join(" · ")) + "</p>" +
-        '<div class="actions two"><a class="btn primary" href="#/mix/' + esc(MIX.paperKey) + '">New Mystery Drill</a><a class="btn ghost" href="#/">Home</a></div></div>';
+        '<div class="actions two"><button type="button" class="btn primary" data-act="mix-new" data-pk="' + esc(MIX.paperKey) + '">New Mystery Drill</button><a class="btn ghost" href="#/">Home</a></div></div>';
       return;
     }
     var it = MIX.items[MIX.i], q = it.q;
     var h = steps(MIX.items.length, MIX.i);
     h += '<div class="card"><div class="check-head"><span class="pill">Question ' + (MIX.i + 1) + " of " + MIX.items.length + '</span><span class="pill">' + q.marks + " mark" + (q.marks > 1 ? "s" : "") + ' · Chapter hidden</span></div>' +
       '<p class="q">' + fm(q.text) + "</p>" +
-      (q.options && q.options.length ? '<ul class="muted small">' + q.options.map(function (o, idx) { return "<li>(" + String.fromCharCode(97 + idx) + ") " + fm(o) + "</li>"; }).join("") + "</ul>" : "") +
+      (q.options && q.options.length ? '<ul class="muted small">' + q.options.map(function (o, idx) { return "<li>" + fmtBoardOpt(o, idx) + "</li>"; }).join("") + "</ul>" : "") +
       (!it.revealed ? '<button type="button" class="btn primary block" data-act="mix-reveal">Show model answer &amp; reveal chapter</button>' :
         '<div class="mix-rev"><p class="note"><b>Chapter:</b> ' + esc(chShortLabel(it.ch) + " — " + it.ch.title) + " (p. " + esc(q.page) + ")</p>" +
         modelAnswerHTML(q, it.ch) +
@@ -3532,11 +3620,11 @@
     app.innerHTML = h;
   }
 
-  function savePaperRun() {
+  function savePaperRun(silent) {
     if (!PR || PR.phase === "report") return;
     var st = load();
     st.paperRun = { paper: PR.paper, phase: PR.phase, picks: PR.picks, mcq: PR.mcq, ticks: PR.ticks, errs: PR.errs, elapsed: PR.elapsed || 0, at: Date.now() };
-    save();
+    save(silent ? { silentSync: true } : undefined);
   }
   function paperFindItem(qid) {
     if (!PR || !PR.paper) return null;
@@ -3556,7 +3644,7 @@
       return '<a class="pill-btn" href="#/paper/' + esc(k) + '" aria-pressed="' + (k === pk) + '">' + esc(catalog.paperGroups[k].title) + "</a>";
     }).join("") + "</div>";
     if (st.paperRun && st.paperRun.paper && st.paperRun.paper.paperKey === pk) {
-      h += '<div class="card cont-card"><div><b>Resume in-progress paper</b><br><span class="small muted">Phase: ' + esc(st.paperRun.phase) + '</span></div><a class="btn primary sm" href="#/paper/' + esc(pk) + '/run">Resume</a></div>';
+      h += '<div class="card cont-card"><div><b>Resume in-progress paper</b><br><span class="small muted">Phase: ' + esc(st.paperRun.phase) + '</span></div><div class="row" style="gap:6px"><a class="btn primary sm" href="#/paper/' + esc(pk) + '/run">Resume</a><button type="button" class="btn ghost sm" data-act="paper-discard" data-pk="' + esc(pk) + '">Discard</button></div></div>';
     }
     h += '<div class="card"><h2>' + esc(pg.title) + " (" + pg.paperMarks + " marks · " + pat.durationMin + " min)</h2>" +
       '<p class="muted small">Authentic MSBSHSE pattern with 15-min reading &amp; selection phase, section pacing, and printable paper + key.</p>' +
@@ -3569,7 +3657,7 @@
     var chEntries = LIVE_LIST.filter(function (e) { return (pg.subjects || []).indexOf(e.subj) >= 0; });
     h += '<div class="card"><h2>Custom Paper (Choose Chapters)</h2><div class="ch-checks">' +
       chEntries.map(function (e) {
-        return '<label class="ch-chk"><input type="checkbox" name="p-ch" value="' + esc(e.key) + '" checked><span>' + esc(e.title) + "</span></label>";
+        return '<label class="ch-chk"><input type="checkbox" name="p-ch" value="' + esc(e.key) + '" checked><span>' + esc(chShortFromMeta(e) + " · " + e.meta.title) + "</span></label>";
       }).join("") + '</div><button type="button" class="btn ghost block" style="margin-top:10px" data-act="paper-start" data-pk="' + esc(pk) + '" data-mode="custom">Start Custom Paper</button></div>';
     var hist = (st.papers || []).filter(function (p) { return p.paperKey === pk; }).slice(-5).reverse();
     if (hist.length) {
@@ -3590,7 +3678,9 @@
       });
       PR = { paper: paper, phase: "read", picks: picks, mcq: {}, ticks: {}, errs: {}, elapsed: 0, writeStart: Date.now() };
       savePaperRun();
-      location.hash = "#/paper/" + paperKey + "/run";
+      var targetHash = "#/paper/" + paperKey + "/run";
+      if (location.hash === targetHash) paperRender();
+      else location.hash = targetHash;
     });
   }
   function paperActiveItems(sec) {
@@ -3615,16 +3705,16 @@
         }
         sGot += qGot;
         var ch = CHAPTERS[it.chKey];
+        if (qGot < q.marks && PR.errs[q.id]) {
+          logError(q.id, it.chKey, PR.errs[q.id], st);
+          errMap[PR.errs[q.id]] = (errMap[PR.errs[q.id]] || 0) + 1;
+        }
         if (!q.composite && ch) {
           st.boardPts[q.id] = { got: qGot, of: q.marks, at: now, err: qGot < q.marks ? (PR.errs[q.id] || "") : "" };
           st.board[q.id] = qGot >= q.marks ? "got" : "practice";
           st.boardAt[q.id] = now;
           if (qGot < q.marks) {
-            bankAdd(bankId("b", q.id, null, ch), "below full marks", PR.errs[q.id] || "");
-            if (PR.errs[q.id]) {
-              logError(q.id, it.chKey, PR.errs[q.id], st);
-              errMap[PR.errs[q.id]] = (errMap[PR.errs[q.id]] || 0) + 1;
-            }
+            bankAdd(bankId("b", q.id, null, ch), "below full marks", PR.errs[q.id] || "", true);
           }
         }
       });
@@ -3634,10 +3724,12 @@
     var pct = of ? Math.round(100 * got / of) : 0;
     var label = PR.paper.sectionOnly ? "Section " + PR.paper.sectionOnly : (PR.paper.full ? "Full Paper" : "Mini-Paper");
     if (!Array.isArray(st.papers)) st.papers = [];
-    st.papers.push({ at: now, date: today(), paperKey: PR.paper.paperKey, label: label, full: !!PR.paper.full, got: got, of: of, pct: pct, secs: secBreak, errs: errMap });
+    st.papers.push({ id: "pp_" + now + "_" + (PR.paper.seed || 0), at: now, date: today(), paperKey: PR.paper.paperKey, label: label, full: !!PR.paper.full, got: got, of: of, pct: pct, secs: secBreak, errs: errMap });
     if (st.papers.length > 30) st.papers = st.papers.slice(-30);
     st.paperRun = null;
+    st.paperRunDel = now;
     save();
+    updateChrome();
     PR.report = { got: got, of: of, pct: pct, label: label, secs: secBreak, errs: errMap };
     PR.phase = "report";
     paperRender();
@@ -3671,7 +3763,7 @@
         h += '<div class="card"><h2>' + esc(sec.title) + "</h2>";
         act.forEach(function (it, idx) {
           h += '<div class="paper-q"><b>Q' + (idx + 1) + ". (" + it.q.marks + "m)</b><p>" + fm(it.q.text) + "</p>" +
-            (it.q.options && it.q.options.length ? '<ul class="muted small">' + it.q.options.map(function (o, oi) { return "<li>(" + String.fromCharCode(97 + oi) + ") " + fm(o) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+            (it.q.options && it.q.options.length ? '<ul class="muted small">' + it.q.options.map(function (o, oi) { return "<li>" + fmtBoardOpt(o, oi) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
         });
         h += "</div>";
       });
@@ -3681,6 +3773,7 @@
         var r = Math.max(0, p.durationMin * 60 - PR.elapsed);
         var el = document.getElementById("pr-clock");
         if (el) el.textContent = Math.floor(r / 60) + ":" + (r % 60 < 10 ? "0" : "") + (r % 60);
+        if (PR.elapsed % 15 === 0) savePaperRun(true);
       }, 1000);
     } else if (PR.phase === "mark") {
       h += '<div class="paper-bar"><div class="row"><div class="grow"><b>Phase 3 · Self-Marking</b><br><span class="small muted">Fast MCQ strip + examiner point ticks.</span></div><button type="button" class="btn primary sm" data-act="pr-submit-marks">Submit Marks</button></div></div>';
@@ -3734,7 +3827,7 @@
         h += "<h3>" + esc(sec.title) + "</h3>";
         sec.items.forEach(function (it, idx) {
           h += '<p><b>Q' + (idx + 1) + ".</b> " + fm(it.q.text) + " <b>[" + it.q.marks + "]</b></p>";
-          if (it.q.options && it.q.options.length) h += '<p class="small">' + it.q.options.map(function (o, oi) { return "(" + String.fromCharCode(97 + oi) + ") " + fm(o); }).join(" &nbsp;&nbsp; ") + "</p>";
+          if (it.q.options && it.q.options.length) h += '<p class="small">' + it.q.options.map(function (o, oi) { return fmtBoardOpt(o, oi); }).join(" &nbsp;&nbsp; ") + "</p>";
         });
       });
       h += "</div>";
@@ -3800,7 +3893,7 @@
     });
     h += '<div class="card rev-sec"><h2>1. Master ' + (pk === "chemistry" ? "Formula & Reaction" : "Formula") + " Sheet (" + fGroups.length + ")</h2>" +
       '<div class="noprint" style="margin-bottom:8px"><a class="btn ghost sm" href="#/formulas">Open Active-Recall Flashcards</a></div>' +
-      '<div class="f-grid">' + fGroups.slice(0, 40).map(function (x) {
+      '<div class="f-grid">' + fGroups.map(function (x) {
         return '<div class="frm"><div class="fn">' + esc(x.it.n) + '<span class="fp">' + esc(chShortLabel(x.ch)) + " p." + esc(x.it.p) + '</span></div><div class="ff">' + fm(x.it.f) + "</div>" + (x.it.s ? '<div class="fs">' + fm(x.it.s) + "</div>" : "") + "</div>";
       }).join("") + "</div></div>";
 
@@ -3852,11 +3945,11 @@
 
     // 5. Weak Chapters Alert (< 50% mastery)
     var weakChs = chObjs.filter(function (ch) { return chapterProgress(st, ch).pct < 50; })
-      .sort(function (a, b) { return ((b.examMarks && b.examMarks.theory) || 0) - ((a.examMarks && a.examMarks.theory) || 0); });
+      .sort(function (a, b) { return chExamInfo(b).theory - chExamInfo(a).theory; });
     h += '<div class="card rev-sec noprint"><h2>5. Weak Chapters Alert (' + weakChs.length + ")</h2>" +
       (weakChs.length ? '<ul class="list">' + weakChs.slice(0, 6).map(function (ch) {
         var topStops = ch.stops.filter(function (s) { return !isDone(s.id, st, ch); }).slice(0, 2);
-        return '<li><a class="item" href="' + chBase(ch) + '"><span class="num">' + ch.number + '</span><span class="grow"><b>' + esc(ch.title) + '</b> (' + chapterProgress(st, ch).pct + '%)<br><span class="muted small">Top stops: ' + esc(topStops.map(function (s) { return s.title; }).join(", ") || "Board round") + "</span></span>" + ICON.chev + "</a></li>";
+        return '<li><a class="item" href="' + chBase(ch) + '"><span class="num">' + chNumber(ch) + '</span><span class="grow"><b>' + esc(ch.title) + '</b> (' + chapterProgress(st, ch).pct + '%)<br><span class="muted small">Top stops: ' + esc(topStops.map(function (s) { return s.title; }).join(", ") || "Board round") + "</span></span>" + ICON.chev + "</a></li>";
       }).join("") + "</ul>" : '<p class="muted small">All chapters above 50% mastery!</p>') + "</div>";
 
     // 6. Exam-Day Strategy, Physical Constants & Packing Checklist
@@ -3894,8 +3987,15 @@
     if (!stayingOnSameRun) roundLeave();
     if (!parts.length) return homeView();
     if (p0 === "sync") return syncView();
-    if (p0 === "revise") return withChapters(paperKeysList(p1 || "physics"), function () { reviseView(p1 || "physics"); });
-    if (p0 === "mix") return mixStart(p1 || "physics");
+    if (p0 === "revise") {
+      var pkRev = (p1 && catalog.paperGroups && catalog.paperGroups[p1]) ? p1 : "physics";
+      return withChapters(paperKeysList(pkRev), function () { reviseView(pkRev); });
+    }
+    if (p0 === "mix") {
+      var pkMix = (p1 && catalog.paperGroups && catalog.paperGroups[p1]) ? p1 : "physics";
+      if (rerender && MIX && MIX.paperKey === pkMix) { redraw = mixRender; return mixRender(); }
+      return mixStart(pkMix);
+    }
     if (p0 === "paper") {
       var pkR = p1 && (catalog.paperGroups || {})[p1] ? p1 : "physics";
       if (parts[2] === "run") {
@@ -3988,6 +4088,12 @@
     if (roundHasActivity(st.round)) add("physics/ch01");
     if (isObj(st.boardPts)) {
       for (var qid in st.boardPts) add(chKeyFromQid(qid));
+    }
+    if (isObj(st.board)) {
+      for (var bqid in st.board) add(chKeyFromQid(bqid));
+    }
+    if (isObj(st.drill)) {
+      for (var did in st.drill) add(chKeyFromQid(did));
     }
     if (isObj(td)) {
       if (isObj(td.focus)) add(td.focus.chKey);

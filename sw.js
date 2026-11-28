@@ -1,5 +1,5 @@
 /* HSC Board Prep — Offline Service Worker (zero timers, zero polling, cross-origin pass-through) */
-var CACHE = "hsc-prep-v1";
+var CACHE = "hsc-prep-v2";
 var PRECACHE = [
   "./",
   "./index.html",

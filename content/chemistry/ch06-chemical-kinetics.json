@@ -1,14 +1,16 @@
 {
   "id": "ch06",
-  "file": "content/chemistry/ch06-chemical-kinetics.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Chemical Kinetics",
   "lite": true,
   "startPage": 120,
   "endPage": 137,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "6.2 Rate of Reactions",
         "6.3 Rate Law",
         "6.4 Order and Molecularity"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "6.5 Integrated Rate Law",
         "6.5.1 First Order Reaction",
         "6.5.3 Zero Order Reaction"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -40,7 +44,8 @@
       "sections": [
         "6.6 Collision Theory",
         "6.7 Temperature Dependence: Arrhenius Equation"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -192,5 +197,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 6,
+  "printedPages": "120–137",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

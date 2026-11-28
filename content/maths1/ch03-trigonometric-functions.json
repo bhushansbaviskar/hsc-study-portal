@@ -1,14 +1,16 @@
 {
   "id": "ch03",
-  "file": "content/maths1/ch03-trigonometric-functions.json",
   "subject": "maths1",
   "book": "maths1_xii",
   "title": "Trigonometric Functions",
   "lite": true,
   "startPage": 65,
   "endPage": 111,
-  "examMarks": 7,
-  "examMarksWithOptions": 10,
+  "examMarks": {
+    "avg": 10,
+    "theory": 7,
+    "basis": "MSBSHSE Std XII blueprint: 7 marks (10 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -17,7 +19,8 @@
       "inShort": "sin θ = sin α ⇒ θ = nπ + (−1)^n α; cos θ = cos α ⇒ θ = 2nπ ± α; tan θ = tan α ⇒ θ = nπ + α. For sin²θ = sin²α (or cos² or tan²): θ = nπ ± α.",
       "sections": [
         "3.1 Trigonometric Equations and their Solutions"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
         "3.2 Solution of Triangle",
         "3.2.1 Polar Coordinates",
         "3.2.4 Sine, Cosine & Projection Rules"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -37,7 +41,8 @@
       "inShort": "Principal value branches: sin⁻¹x ∈ [−π/2, π/2], cos⁻¹x ∈ [0, π], tan⁻¹x ∈ (−π/2, π/2). Key identities: sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) for xy < 1.",
       "sections": [
         "3.3 Inverse Trigonometric Functions"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -162,5 +167,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 3,
+  "printedPages": "65–111",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

@@ -1,14 +1,16 @@
 {
   "id": "ch08",
-  "file": "content/chemistry/ch08-transition-and-inner-transition-elements.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Transition and Inner Transition Elements",
   "lite": true,
   "startPage": 165,
   "endPage": 191,
-  "examMarks": 6,
-  "examMarksWithOptions": 8,
+  "examMarks": {
+    "avg": 8,
+    "theory": 6,
+    "basis": "MSBSHSE Std XII blueprint: 6 marks (8 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "8.2 Position & Electronic Configuration",
         "8.3 Oxidation States",
         "8.5 Magnetic Properties & Colour"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "8.9 Compounds of Mn and Cr",
         "8.10 Metallurgy & Blast Furnace",
         "8.11 Alloys"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -41,7 +45,8 @@
         "8.12 Inner Transition Elements",
         "8.13 Lanthanoid Contraction",
         "8.15 Actinoids vs Lanthanoids"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -166,5 +171,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 8,
+  "printedPages": "165–191",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

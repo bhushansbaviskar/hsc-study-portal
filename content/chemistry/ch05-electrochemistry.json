@@ -1,14 +1,16 @@
 {
   "id": "ch05",
-  "file": "content/chemistry/ch05-electrochemistry.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Electrochemistry",
   "lite": true,
   "startPage": 90,
   "endPage": 119,
-  "examMarks": 5,
-  "examMarksWithOptions": 7,
+  "examMarks": {
+    "avg": 7,
+    "theory": 5,
+    "basis": "MSBSHSE Std XII blueprint: 5 marks (7 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "5.3 Electrical Conductance",
         "5.3.7 Kohlrausch Law"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
       "sections": [
         "5.5 Electrolytic Cell",
         "5.5.3 Quantitative Aspects of Electrolysis"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -39,7 +43,8 @@
         "5.6 Galvanic Cell",
         "5.7 Electrode Potential & Nernst Equation",
         "5.8 Thermodynamics of Galvanic Cells"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -51,7 +56,8 @@
         "5.10 Batteries (Lead Storage)",
         "5.11 Fuel Cells",
         "5.12 Electrochemical Series"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -230,5 +236,9 @@
         "e⁻ flow"
       ]
     }
-  ]
+  ],
+  "number": 5,
+  "printedPages": "90–119",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

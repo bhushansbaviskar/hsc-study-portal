@@ -1,14 +1,16 @@
 {
   "id": "ch06",
-  "file": "content/physics/ch06-superposition-of-waves.json",
   "subject": "physics",
   "book": "xii",
   "title": "Superposition of Waves",
   "lite": true,
   "startPage": 131,
   "endPage": 157,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "6.2 Progressive Wave",
         "6.3 Reflection of Waves"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
         "6.4 Superposition of Waves",
         "6.5 Stationary Waves",
         "6.5.4 Comparison of Progressive and Stationary Waves"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -39,7 +43,8 @@
       "sections": [
         "6.6 Free and Forced Vibrations",
         "6.7 Harmonics and Overtones"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -51,7 +56,8 @@
         "6.7.2 Closed Pipe",
         "6.7.3 Open Pipe",
         "6.7.4 Practical Determination of End Correction"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s05",
@@ -62,7 +68,8 @@
         "6.7.5 Vibrations in a String",
         "6.7.6 Laws of a Vibrating String",
         "6.8 Sonometer"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s06",
@@ -73,7 +80,8 @@
         "6.9 Beats",
         "6.10 Characteristics of Sound",
         "6.11 Musical Instruments"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -234,5 +242,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 6,
+  "printedPages": "131–157",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

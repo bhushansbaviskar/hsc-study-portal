@@ -1,14 +1,16 @@
 {
   "id": "ch04",
-  "file": "content/chemistry/ch04-chemical-thermodynamics.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Chemical Thermodynamics",
   "lite": false,
   "startPage": 63,
   "endPage": 89,
-  "examMarks": 6,
-  "examMarksWithOptions": 8,
+  "examMarks": {
+    "avg": 8,
+    "theory": 6,
+    "basis": "MSBSHSE Std XII blueprint: 6 marks (8 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -23,9 +25,9 @@
       "quest": {
         "cards": [
           {
-            "t": "IUPAC PV Work",
-            "text": "W = −P_ext ΔV. Compression (ΔV < 0) gives W > 0; expansion (ΔV > 0) gives W < 0.",
-            "page": 67
+            "t": "Properties & IUPAC Sign Convention",
+            "text": "Extensive properties depend on mass (V, U, H); intensive do not (T, P, density). W = −P_ext ΔV (compression +W, expansion −W).",
+            "page": 65
           }
         ],
         "checks": [
@@ -41,10 +43,40 @@
               "mol"
             ],
             "page": 67,
-            "explain": "W = −43 × (4 − 8) × 100 J = +17.2 kJ."
+            "hint": "W = −P_ext (V₂ − V₁) × 100 J.",
+            "explain": "W = −43 × (4 − 8) = +172 dm³·bar = +17.2 kJ."
+          },
+          {
+            "type": "mcq",
+            "q": "Which of the following is an intensive property?",
+            "options": [
+              "Volume",
+              "Mass",
+              "Temperature",
+              "Internal energy"
+            ],
+            "answer": 2,
+            "page": 64,
+            "hint": "Which property stays the same if you cut a system in half?",
+            "explain": "Temperature is independent of the amount of matter."
+          },
+          {
+            "type": "mcq",
+            "q": "During expansion of a gas against external pressure, the IUPAC sign of work W is:",
+            "options": [
+              "Positive (+)",
+              "Negative (−)",
+              "Always zero",
+              "Undefined"
+            ],
+            "answer": 1,
+            "page": 66,
+            "hint": "ΔV > 0 in W = −P_ext ΔV.",
+            "explain": "Work done by the system on surroundings is negative in IUPAC convention."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s02",
@@ -59,21 +91,51 @@
       "quest": {
         "cards": [
           {
-            "t": "Maximum work & First law of thermodynamics",
-            "text": "Maximum work in isothermal reversible expansion: W_max = −2.303 n R T log₁₀(V₂/V₁) = −2.303 n R T log₁₀(P₁/P₂). First law: ΔU = Q + W.",
-            "page": 68
+            "t": "Maximum Work & First Law",
+            "text": "Isothermal reversible expansion: W_max = −2.303 nRT log₁₀(V₂/V₁). First law: ΔU = Q + W.",
+            "page": 69
           }
         ],
         "checks": [
           {
+            "type": "mcq",
+            "q": "For an isothermal process of an ideal gas, which quantity is zero?",
+            "options": [
+              "Work done W",
+              "Heat Q",
+              "Change in internal energy ΔU",
+              "Pressure P"
+            ],
+            "answer": 2,
+            "page": 71,
+            "hint": "Internal energy of an ideal gas depends only on temperature.",
+            "explain": "At constant T, ΔU = 0 so Q = −W."
+          },
+          {
+            "type": "mcq",
+            "q": "The expression for maximum work in isothermal reversible expansion is:",
+            "options": [
+              "−P_ext ΔV",
+              "−2.303 nRT log₁₀(V₂/V₁)",
+              "+2.303 nRT log₁₀(V₂/V₁)",
+              "−nRT(V₂ − V₁)"
+            ],
+            "answer": 1,
+            "page": 69,
+            "hint": "Include the negative IUPAC sign and 2.303 log₁₀ factor.",
+            "explain": "W_max = −2.303 nRT log₁₀(V₂/V₁)."
+          },
+          {
             "type": "tf",
-            "q": "Key concept check: Maximum work & First law of thermodynamics is covered on textbook p. 68.",
+            "q": "In an isochoric process (ΔV = 0), heat supplied equals the change in internal energy (Q_v = ΔU).",
             "answer": true,
-            "page": 68,
-            "explain": "Maximum work in isothermal reversible expansion: W_max = −2.303 n R T log₁₀(V₂/V₁) = −2.303 n R T log₁₀(P₁/P₂). First law: ΔU = Q + W."
+            "page": 71,
+            "hint": "Put W = −PΔV = 0 in ΔU = Q + W.",
+            "explain": "When ΔV = 0, W = 0 so ΔU = Q_v."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s03",
@@ -88,21 +150,52 @@
       "quest": {
         "cards": [
           {
-            "t": "Enthalpy, ΔH vs ΔU & Thermochemistry",
-            "text": "Enthalpy H = U + PV; ΔH = ΔU + Δn_g R T. Hess's law: overall enthalpy change is independent of path. Δ_r H° = ∑Δ_f H°(products) − ∑Δ_f H°(reactants).",
-            "page": 72
+            "t": "Enthalpy & Hess's Law",
+            "text": "ΔH = ΔU + Δn_g RT. Hess's law: enthalpy change of a reaction depends only on initial and final states.",
+            "page": 73
           }
         ],
         "checks": [
           {
+            "type": "num",
+            "q": "Calculate Δn_g for 4SO₂(g) + 2O₂(g) → 4SO₃(g).",
+            "answer": -2,
+            "unit": "mol",
+            "unitOpts": [
+              "mol",
+              "kJ",
+              "bar",
+              "K"
+            ],
+            "page": 73,
+            "hint": "Δn_g = n_g(products) − n_g(reactants).",
+            "explain": "Δn_g = 4 − (4 + 2) = −2 mol."
+          },
+          {
+            "type": "mcq",
+            "q": "Standard enthalpy of formation of any element in its most stable reference state (e.g. O₂(g), C(graphite)) is:",
+            "options": [
+              "1 kJ/mol",
+              "0 kJ/mol",
+              "−100 kJ/mol",
+              "+8.314 kJ/mol"
+            ],
+            "answer": 1,
+            "page": 78,
+            "hint": "Elements in their standard state require no formation reaction.",
+            "explain": "By convention, Δ_f H° = 0 for elements in their standard states."
+          },
+          {
             "type": "tf",
-            "q": "Key concept check: Enthalpy, ΔH vs ΔU & Thermochemistry is covered on textbook p. 72.",
+            "q": "For an exothermic reaction, ΔH is negative.",
             "answer": true,
-            "page": 72,
-            "explain": "Enthalpy H = U + PV; ΔH = ΔU + Δn_g R T. Hess's law: overall enthalpy change is independent of path. Δ_r H° = ∑Δ_f H°(products) − ∑Δ_f H°(reactants)."
+            "page": 76,
+            "hint": "Heat is released by the system.",
+            "explain": "Products have lower enthalpy than reactants, so ΔH = H_p − H_r < 0."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s04",
@@ -117,8 +210,8 @@
       "quest": {
         "cards": [
           {
-            "t": "Gibbs Energy & Spontaneity",
-            "text": "ΔG = ΔH − TΔS. ΔG < 0: spontaneous; ΔG = 0: equilibrium; ΔG > 0: non-spontaneous.",
+            "t": "Entropy & Gibbs Energy",
+            "text": "ΔG = ΔH − TΔS. At constant T & P: ΔG < 0 spontaneous, ΔG = 0 equilibrium, ΔG > 0 non-spontaneous.",
             "page": 86
           }
         ],
@@ -134,10 +227,34 @@
             ],
             "answer": 2,
             "page": 86,
-            "explain": "ΔG < 0 corresponds to ΔS_total > 0."
+            "hint": "ΔS_total > 0 corresponds to ΔG < 0.",
+            "explain": "ΔG = −T ΔS_total < 0 for every spontaneous process."
+          },
+          {
+            "type": "mcq",
+            "q": "During melting of ice and vaporisation of liquid, entropy change ΔS is:",
+            "options": [
+              "Negative for both",
+              "Positive for both",
+              "Zero for both",
+              "Positive then negative"
+            ],
+            "answer": 1,
+            "page": 84,
+            "hint": "Solid → Liquid → Gas increases molecular disorder.",
+            "explain": "Both phase changes increase randomness, so ΔS > 0."
+          },
+          {
+            "type": "tf",
+            "q": "At equilibrium, ΔG = 0 and ΔG° = −2.303 RT log₁₀ K.",
+            "answer": true,
+            "page": 87,
+            "hint": "Check section 4.11.9.",
+            "explain": "At equilibrium Q = K and ΔG = 0, giving ΔG° = −2.303 RT log₁₀ K."
           }
         ]
-      }
+      },
+      "figs": []
     }
   ],
   "formulas": [
@@ -309,17 +426,33 @@
       "steps": [
         {
           "line": "Small work done dW = −P_ext dV ≈ −P dV",
-          "note": "Reversible expansion"
+          "note": "Reversible expansion against P_ext = P − dP",
+          "wrong": [
+            "Small work done dW = +P dV",
+            "Small work done dW = −V dP"
+          ]
         },
         {
           "line": "Substitute P = nRT / V and integrate from V₁ to V₂",
-          "note": "T is constant"
+          "note": "T is constant for isothermal process",
+          "wrong": [
+            "Substitute P = nRV / T and integrate from V₁ to V₂",
+            "Keep P constant and multiply by (V₂ − V₁)"
+          ]
         },
         {
-          "line": "W_max = −2.303 n R T log₁₀(V₂ / V₁)",
-          "note": "1 dm³·bar = 100 J"
+          "line": "W_max = −nRT ln(V₂/V₁) = −2.303 n R T log₁₀(V₂ / V₁)",
+          "note": "Convert natural log to base-10 log",
+          "wrong": [
+            "W_max = −2.303 n R T log₁₀(V₁ / V₂)",
+            "W_max = −n R T (V₂ − V₁)"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "number": 4,
+  "printedPages": "63–89",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

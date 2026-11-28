@@ -1,14 +1,16 @@
 {
   "id": "ch16",
-  "file": "content/physics/ch16-semiconductor-devices.json",
   "subject": "physics",
   "book": "xii",
   "title": "Semiconductor Devices",
   "lite": true,
   "startPage": 344,
   "endPage": 364,
-  "examMarks": 4,
-  "examMarksWithOptions": 5,
+  "examMarks": {
+    "avg": 5,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (5 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -20,7 +22,8 @@
         "16.2.1 Half Wave Rectifier",
         "16.2.2 Full Wave Rectifier",
         "16.2.4 Filter Circuits"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -33,7 +36,8 @@
         "16.3.2 Photo Diode",
         "16.3.3 Solar Cell",
         "16.3.4 LED"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -44,7 +48,8 @@
         "16.4 Bipolar Junction Transistor",
         "16.4.2 CE Characteristics",
         "16.4.3 Transistor as an Amplifier"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -53,7 +58,8 @@
       "inShort": "AND: Y = A·B (high only when both inputs are high). OR: Y = A+B. NOT: Y = Ā. NAND and NOR are universal gates. X-OR: Y = A⊕B.",
       "sections": [
         "16.5 Logic Gates"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -159,5 +165,9 @@
         "Load R_L"
       ]
     }
-  ]
+  ],
+  "number": 16,
+  "printedPages": "344–364",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

@@ -1,14 +1,16 @@
 {
   "id": "ch11",
-  "file": "content/physics/ch11-magnetic-materials.json",
   "subject": "physics",
   "book": "xii",
   "title": "Magnetic Materials",
   "lite": true,
   "startPage": 251,
   "endPage": 264,
-  "examMarks": 4,
-  "examMarksWithOptions": 5,
+  "examMarks": {
+    "avg": 5,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (5 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "11.2 Torque on a Magnetic Dipole",
         "11.3 Origin of Magnetism in Materials",
         "11.3.1 Magnetic Moment of an Electron"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
       "sections": [
         "11.4 Magnetization and Magnetic Intensity",
         "11.5 Magnetic Properties of Materials"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -42,7 +46,8 @@
         "11.5.3 Ferromagnetism",
         "11.6 Hysteresis",
         "11.7 Permanent Magnet and Electromagnet"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -145,5 +150,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 11,
+  "printedPages": "251–264",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

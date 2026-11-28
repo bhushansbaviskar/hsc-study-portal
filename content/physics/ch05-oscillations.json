@@ -1,14 +1,16 @@
 {
   "id": "ch05",
-  "file": "content/physics/ch05-oscillations.json",
   "subject": "physics",
   "book": "xii",
   "title": "Oscillations",
   "lite": true,
   "startPage": 109,
   "endPage": 130,
-  "examMarks": 4,
-  "examMarksWithOptions": 5,
+  "examMarks": {
+    "avg": 5,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (5 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "5.2 Periodic Motion",
         "5.3 Linear S.H.M.",
         "5.4 Differential Equation of S.H.M."
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -31,7 +34,8 @@
         "5.6 Amplitude, Period and Frequency",
         "5.7 Reference Circle Method",
         "5.8 Phase in S.H.M."
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -42,7 +46,8 @@
         "5.9 Graphical Representation",
         "5.10 Composition of Two S.H.M.s",
         "5.11 Energy of a Particle Performing S.H.M."
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -52,7 +57,8 @@
       "sections": [
         "5.12 Simple Pendulum",
         "5.12.1 Second's Pendulum"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s05",
@@ -63,7 +69,8 @@
         "5.13 Angular S.H.M.",
         "5.14 Damped Oscillations",
         "5.15 Free, Forced Oscillations and Resonance"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -235,5 +242,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 5,
+  "printedPages": "109–130",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

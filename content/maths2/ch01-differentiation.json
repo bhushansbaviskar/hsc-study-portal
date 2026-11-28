@@ -12,7 +12,8 @@
   "boardNote": "No 2024 Maths paper available yet.",
   "examMarks": {
     "avg": 9,
-    "basis": "Chapter 1 questions in the 2022, 2023 and 2025 papers: 9, 9 and 9 marks (MCQ 2 + 3-mark + 4-mark each year)"
+    "basis": "Chapter 1 questions in the 2022, 2023 and 2025 papers: 9, 9 and 9 marks (MCQ 2 + 3-mark + 4-mark each year)",
+    "theory": 6
   },
   "stops": [
     {

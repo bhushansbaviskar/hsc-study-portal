@@ -1,14 +1,16 @@
 {
   "id": "ch07",
-  "file": "content/physics/ch07-wave-optics.json",
   "subject": "physics",
   "book": "xii",
   "title": "Wave Optics",
   "lite": false,
   "startPage": 158,
   "endPage": 185,
-  "examMarks": 5,
-  "examMarksWithOptions": 7,
+  "examMarks": {
+    "avg": 7,
+    "theory": 5,
+    "basis": "MSBSHSE Std XII blueprint: 5 marks (7 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -25,14 +27,19 @@
         "cards": [
           {
             "t": "Huygens' Principle",
-            "text": "Every point on a wavefront acts as a secondary source emitting wavelets at wave speed. Forward envelope gives the new wavefront.",
+            "text": "Every point on a wavefront acts as a secondary source emitting secondary wavelets at wave speed. The forward envelope gives the new wavefront.",
             "page": 160
+          },
+          {
+            "t": "Laws of Reflection & Refraction",
+            "text": "Huygens' construction proves i = r and Snell's law sin i / sin r = v₁/v₂ = n₂/n₁.",
+            "page": 162
           }
         ],
         "checks": [
           {
             "type": "mcq",
-            "q": "According to Huygens' principle, light travels in a homogeneous medium in the form of:",
+            "q": "According to Huygens' principle, light propagates through a homogeneous medium as:",
             "options": [
               "Corpuscles",
               "Wavefronts",
@@ -41,23 +48,40 @@
             ],
             "answer": 1,
             "page": 160,
-            "explain": "Huygens' wave theory propagates energy via wavefronts."
+            "hint": "Think of a locus of points in the same phase.",
+            "explain": "Huygens' wave theory models light propagation via advancing wavefronts."
           },
           {
             "type": "tf",
-            "q": "During reflection at a plane mirror, the angle of incidence equals the angle of reflection.",
+            "q": "During reflection at a plane mirror, Huygens' construction proves that angle of incidence equals angle of reflection.",
             "answer": true,
             "page": 162,
-            "explain": "Proven using congruent triangles ABC and AEC from Huygens' construction."
+            "hint": "Compare right triangles ABC and AEC formed by the incident and reflected wavefronts.",
+            "explain": "Right triangles ABC and AEC are congruent, so i = r."
+          },
+          {
+            "type": "mcq",
+            "q": "When light enters a denser medium (n₂ > n₁), its speed:",
+            "options": [
+              "Increases",
+              "Decreases",
+              "Remains constant",
+              "Becomes zero"
+            ],
+            "answer": 1,
+            "page": 163,
+            "hint": "Recall n = c / v.",
+            "explain": "Speed v = c/n decreases in an optically denser medium while frequency stays unchanged."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s02",
       "title": "Polarization & Brewster's law",
       "page": 165,
-      "inShort": "Polarization proves the transverse nature of light. Malus' law: I = I₀ cos²θ. Brewster's law: at polarizing angle θ_B, reflected and refracted rays are perpendicular and tan θ_B = n₂/n₁.",
+      "inShort": "Polarization proves the transverse nature of light. Malus' law: I = I₀ cos²θ. Brewster's law: at polarizing angle θ_{B}, reflected and refracted rays are perpendicular and tan θ_{B} = n₂/n₁.",
       "sections": [
         "7.7 Polarization",
         "7.7.1 Brewster's Law",
@@ -67,14 +91,19 @@
         "cards": [
           {
             "t": "Brewster's Law",
-            "text": "At polarizing angle θ_B, reflected and refracted rays are perpendicular: tan θ_B = n₂/n₁.",
+            "text": "At polarizing angle θ_{B}, reflected light is completely plane polarized and perpendicular to the refracted ray: tan θ_{B} = n₂/n₁.",
             "page": 166
+          },
+          {
+            "t": "Malus' Law",
+            "text": "Intensity transmitted through an analyser at angle θ to the polarizer is I = I₀ cos²θ.",
+            "page": 165
           }
         ],
         "checks": [
           {
             "type": "num",
-            "q": "If refractive index of glass is √3 (1.732), what is Brewster's angle in degrees?",
+            "q": "If refractive index of glass is 1.732 (√3), what is Brewster's angle in degrees?",
             "answer": 60,
             "unit": "°",
             "unitOpts": [
@@ -84,10 +113,34 @@
               "nm"
             ],
             "page": 166,
-            "explain": "tan θ_B = √3 ⇒ θ_B = 60°."
+            "hint": "Use tan θ_{B} = n.",
+            "explain": "tan θ_{B} = √3 ⇒ θ_{B} = 60°."
+          },
+          {
+            "type": "mcq",
+            "q": "At Brewster's angle, the angle between the reflected ray and the refracted ray is:",
+            "options": [
+              "0°",
+              "45°",
+              "90°",
+              "180°"
+            ],
+            "answer": 2,
+            "page": 166,
+            "hint": "θ_{B} + r = 90°.",
+            "explain": "Reflected and refracted rays are mutually perpendicular (90°) at the polarizing angle."
+          },
+          {
+            "type": "tf",
+            "q": "Polarization proves that light waves are transverse in nature.",
+            "answer": true,
+            "page": 165,
+            "hint": "Can longitudinal sound waves be polarized?",
+            "explain": "Only transverse waves can be plane-polarized."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s03",
@@ -102,7 +155,12 @@
       "quest": {
         "cards": [
           {
-            "t": "YDSE Fringe Width",
+            "t": "Coherent Sources & YDSE",
+            "text": "Steady interference requires coherent sources (same frequency, constant phase difference). Path difference Δx = y d / D.",
+            "page": 169
+          },
+          {
+            "t": "Fringe Width",
             "text": "Fringe width β = λD/d is equal for all bright and dark fringes.",
             "page": 171
           }
@@ -110,7 +168,7 @@
         "checks": [
           {
             "type": "mcq",
-            "q": "In YDSE, if slit separation d is halved, the fringe width β becomes:",
+            "q": "In YDSE, if slit separation d is halved while λ and D stay constant, fringe width β becomes:",
             "options": [
               "Half",
               "Double",
@@ -119,10 +177,41 @@
             ],
             "answer": 1,
             "page": 171,
-            "explain": "β = λD/d ∝ 1/d."
+            "hint": "β = λD/d.",
+            "explain": "β is inversely proportional to d, so halving d doubles β."
+          },
+          {
+            "type": "mcq",
+            "q": "Condition for destructive interference is a path difference equal to:",
+            "options": [
+              "nλ",
+              "(2n − 1)λ/2",
+              "2nλ",
+              "nλ/4"
+            ],
+            "answer": 1,
+            "page": 170,
+            "hint": "Waves must meet in opposite phase (odd multiple of λ/2).",
+            "explain": "Odd integral multiples of λ/2 cause destructive interference."
+          },
+          {
+            "type": "num",
+            "q": "In YDSE, λ = 600 nm, D = 1 m, d = 1 mm. Find fringe width β in mm.",
+            "answer": 0.6,
+            "unit": "mm",
+            "unitOpts": [
+              "mm",
+              "cm",
+              "m",
+              "nm"
+            ],
+            "page": 171,
+            "hint": "β = λD/d = (6×10⁻⁷ × 1) / 10⁻³ m.",
+            "explain": "β = 6 × 10⁻⁴ m = 0.6 mm."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s04",
@@ -137,21 +226,56 @@
       "quest": {
         "cards": [
           {
-            "t": "Diffraction of light at a single slit",
-            "text": "Bending of light around edges of an obstacle/aperture. For Fraunhofer single-slit diffraction (slit width a), minima occur at a sin θ = nλ; width of central maximum = 2λD/a.",
-            "page": 175
+            "t": "Single-Slit Fraunhofer Diffraction",
+            "text": "Bending of light around edges of a slit of width a. Minima occur at a sin θ = nλ.",
+            "page": 176
+          },
+          {
+            "t": "Central Maximum Width",
+            "text": "Width of central maximum W = 2λD/a — twice the width of secondary maxima.",
+            "page": 177
           }
         ],
         "checks": [
           {
+            "type": "mcq",
+            "q": "In Fraunhofer diffraction at a single slit of width a, the first minimum occurs at sin θ =",
+            "options": [
+              "λ / (2a)",
+              "λ / a",
+              "2λ / a",
+              "a / λ"
+            ],
+            "answer": 1,
+            "page": 177,
+            "hint": "Minima condition: a sin θ = nλ for n = 1.",
+            "explain": "Setting n = 1 in a sin θ = nλ gives sin θ = λ/a."
+          },
+          {
             "type": "tf",
-            "q": "Key concept check: Diffraction of light at a single slit is covered on textbook p. 175.",
+            "q": "In single-slit diffraction, the central bright maximum is twice as wide as any secondary maximum.",
             "answer": true,
-            "page": 175,
-            "explain": "Bending of light around edges of an obstacle/aperture. For Fraunhofer single-slit diffraction (slit width a), minima occur at a sin θ = nλ; width of central maximum = 2λD/a."
+            "page": 177,
+            "hint": "Compare W_central = 2λD/a with secondary width λD/a.",
+            "explain": "Central maximum spans from −λD/a to +λD/a, giving total width 2λD/a."
+          },
+          {
+            "type": "mcq",
+            "q": "As you move away from the central maximum in diffraction, the intensity of secondary maxima:",
+            "options": [
+              "Stays constant",
+              "Increases",
+              "Decreases rapidly",
+              "Becomes infinite"
+            ],
+            "answer": 2,
+            "page": 178,
+            "hint": "Unlike YDSE, diffraction maxima are not equally bright.",
+            "explain": "Intensity falls off sharply for higher-order secondary maxima."
           }
         ]
-      }
+      },
+      "figs": []
     },
     {
       "id": "s05",
@@ -166,21 +290,56 @@
       "quest": {
         "cards": [
           {
-            "t": "Resolving power of microscope & telescope",
-            "text": "Rayleigh's criterion: two point sources are just resolved when the central maximum of one falls on the first minimum of the other. Microscope RP = 1/d_min = 2n sin θ / λ; Telescope RP = 1/dθ = D / (1.22 λ).",
+            "t": "Rayleigh's Criterion",
+            "text": "Two point sources are just resolved when the central maximum of one falls on the first minimum of the other.",
             "page": 180
+          },
+          {
+            "t": "Resolving Power",
+            "text": "Microscope RP = 2n sin θ / λ; Telescope RP = D / (1.22 λ).",
+            "page": 181
           }
         ],
         "checks": [
           {
+            "type": "mcq",
+            "q": "To increase the resolving power of an astronomical telescope, we should:",
+            "options": [
+              "Decrease objective diameter D",
+              "Increase objective diameter D",
+              "Use longer wavelength λ",
+              "Use a smaller eyepiece"
+            ],
+            "answer": 1,
+            "page": 182,
+            "hint": "RP = D / (1.22 λ).",
+            "explain": "Resolving power is directly proportional to aperture diameter D."
+          },
+          {
+            "type": "mcq",
+            "q": "Resolving power of a microscope is given by:",
+            "options": [
+              "λ / (2n sin θ)",
+              "(2n sin θ) / λ",
+              "1.22 λ / D",
+              "D / λ"
+            ],
+            "answer": 1,
+            "page": 181,
+            "hint": "RP = 1 / d_min.",
+            "explain": "Limit of resolution d_min = λ/(2n sin θ), so RP = (2n sin θ)/λ."
+          },
+          {
             "type": "tf",
-            "q": "Key concept check: Resolving power of microscope & telescope is covered on textbook p. 180.",
+            "q": "Using oil immersion (higher refractive index n) increases the resolving power of a microscope.",
             "answer": true,
-            "page": 180,
-            "explain": "Rayleigh's criterion: two point sources are just resolved when the central maximum of one falls on the first minimum of the other. Microscope RP = 1/d_min = 2n sin θ / λ; Telescope RP = 1/dθ = D / (1.22 λ)."
+            "page": 181,
+            "hint": "Check how n appears in RP = (2n sin θ)/λ.",
+            "explain": "Larger numerical aperture n sin θ improves resolution."
           }
         ]
-      }
+      },
+      "figs": []
     }
   ],
   "formulas": [
@@ -189,8 +348,8 @@
       "items": [
         {
           "n": "Brewster's law & Malus' law",
-          "f": "tan θ_B = n₂ / n₁,  I = I₀ cos²θ",
-          "s": "At θ_B, reflected ray is completely plane polarized.",
+          "f": "tan θ_{B} = n₂ / n₁,  I = I₀ cos²θ",
+          "s": "At θ_{B}, reflected ray is completely plane polarized.",
           "p": 166
         }
       ]
@@ -239,18 +398,18 @@
       "kind": "derivation",
       "page": 166,
       "text": "What is Brewster's law? Derive the formula for Brewster's angle.",
-      "answer": "Brewster's law: The tangent of the polarizing angle (Brewster's angle θ_B) for a transparent medium is equal to its refractive index (tan θ_B = n₂/n₁).\nDerivation: When unpolarized light is incident at θ_B, the reflected and refracted rays are perpendicular to each other: θ_B + r + 90° = 180° ⇒ r = 90° − θ_B.\nBy Snell's law: n₁ sin θ_B = n₂ sin r = n₂ sin(90° − θ_B) = n₂ cos θ_B.\nTherefore tan θ_B = n₂ / n₁.",
+      "answer": "Brewster's law: The tangent of the polarizing angle (Brewster's angle θ_{B}) for a transparent medium is equal to its refractive index (tan θ_{B} = n₂/n₁).\nDerivation: When unpolarized light is incident at θ_{B}, the reflected and refracted rays are perpendicular to each other: θ_{B} + r + 90° = 180° ⇒ r = 90° − θ_{B}.\nBy Snell's law: n₁ sin θ_{B} = n₂ sin r = n₂ sin(90° − θ_{B}) = n₂ cos θ_{B}.\nTherefore tan θ_{B} = n₂ / n₁.",
       "points": [
         {
           "text": "Statement of Brewster's law",
           "marks": 1
         },
         {
-          "text": "Condition θ_B + r = 90° between reflected and refracted rays",
+          "text": "Condition θ_{B} + r = 90° between reflected and refracted rays",
           "marks": 1
         },
         {
-          "text": "Snell's law derivation giving tan θ_B = n₂/n₁",
+          "text": "Snell's law derivation giving tan θ_{B} = n₂/n₁",
           "marks": 1
         }
       ]
@@ -336,23 +495,39 @@
     {
       "id": "p7-d1",
       "stop": "s02",
-      "title": "Brewster's Law: tan θ_B = n₂ / n₁",
+      "title": "Brewster's Law: tan θ_{B} = n₂ / n₁",
       "page": 166,
-      "given": "Unpolarized light is incident at polarizing angle θ_B on a transparent medium of refractive index n₂ from medium n₁.",
+      "given": "Unpolarized light is incident at polarizing angle θ_{B} on a transparent medium of refractive index n₂ from medium n₁.",
       "steps": [
         {
-          "line": "At Brewster's angle, reflected ray ⊥ refracted ray, so θ_B + r = 90°",
-          "note": "r = 90° − θ_B"
+          "line": "At Brewster's angle, reflected ray ⊥ refracted ray, so θ_{B} + r = 90°",
+          "note": "Hence r = 90° − θ_{B}",
+          "wrong": [
+            "At Brewster's angle, reflected ray ∥ refracted ray, so θ_{B} = r",
+            "At Brewster's angle, θ_{B} + r = 180°"
+          ]
         },
         {
-          "line": "By Snell's law: n₁ sin θ_B = n₂ sin(90° − θ_B) = n₂ cos θ_B",
-          "note": "sin(90° − θ) = cos θ"
+          "line": "By Snell's law: n₁ sin θ_{B} = n₂ sin(90° − θ_{B}) = n₂ cos θ_{B}",
+          "note": "Using sin(90° − θ) = cos θ",
+          "wrong": [
+            "By Snell's law: n₁ cos θ_{B} = n₂ sin(90° − θ_{B})",
+            "By Snell's law: n₁ sin θ_{B} = n₂ tan θ_{B}"
+          ]
         },
         {
-          "line": "Therefore, tan θ_B = n₂ / n₁",
-          "note": "Brewster's law"
+          "line": "Dividing by n₁ cos θ_{B} gives tan θ_{B} = n₂ / n₁",
+          "note": "Brewster's law",
+          "wrong": [
+            "Dividing gives cot θ_{B} = n₂ / n₁",
+            "Dividing gives sin θ_{B} = n₂ / n₁"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "number": 7,
+  "printedPages": "158–185",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

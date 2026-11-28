@@ -1,5 +1,5 @@
 {
-  "examDate": "2027-02-01",
+  "examDate": "2027-02-15",
   "planEnd": "2027-01-22",
   "exams": {
     "physics": "2027-02-15",
@@ -688,7 +688,7 @@
           "file": "content/maths1/ch04-pair-of-straight-lines.json",
           "lite": true,
           "stopCount": 2,
-          "boardCount": 2
+          "boardCount": 3
         },
         {
           "id": "ch05",
@@ -701,7 +701,7 @@
           "file": "content/maths1/ch05-vectors.json",
           "lite": false,
           "stopCount": 3,
-          "boardCount": 4
+          "boardCount": 5
         },
         {
           "id": "ch06",
@@ -784,7 +784,7 @@
           "file": "content/maths2/ch04-definite-integration.json",
           "lite": true,
           "stopCount": 2,
-          "boardCount": 2
+          "boardCount": 3
         },
         {
           "id": "ch05",

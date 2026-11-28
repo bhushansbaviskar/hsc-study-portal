@@ -1,14 +1,16 @@
 {
   "id": "ch12",
-  "file": "content/chemistry/ch12-aldehydes-ketones-and-carboxylic-acids.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Aldehydes, Ketones and Carboxylic Acids",
   "lite": true,
   "startPage": 254,
   "endPage": 281,
-  "examMarks": 6,
-  "examMarksWithOptions": 8,
+  "examMarks": {
+    "avg": 8,
+    "theory": 6,
+    "basis": "MSBSHSE Std XII blueprint: 6 marks (8 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -17,7 +19,8 @@
       "inShort": "Rosenmund reduction: R-COCl + H₂ --(Pd/BaSO₄)--> R-CHO. Stephen reaction: R-CN + SnCl₂/HCl → R-CHO. Gatterman-Koch: benzene + CO + HCl --(anhy. AlCl₃)--> benzaldehyde. Ketones from acyl chloride + dialkylcadmium (R₂Cd).",
       "sections": [
         "12.4 Preparation of Aldehydes and Ketones"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -27,7 +30,8 @@
       "sections": [
         "12.8 Chemical Properties of Aldehydes and Ketones",
         "12.8.3 Oxidation & Reduction"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -37,7 +41,8 @@
       "sections": [
         "12.5 Preparation of Carboxylic Acids",
         "12.9 Chemical Properties of Carboxylic Acids"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -145,5 +150,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 12,
+  "printedPages": "254–281",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

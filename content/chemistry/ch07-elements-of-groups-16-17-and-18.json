@@ -1,14 +1,16 @@
 {
   "id": "ch07",
-  "file": "content/chemistry/ch07-elements-of-groups-16-17-and-18.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Elements of Groups 16, 17 and 18",
   "lite": true,
   "startPage": 138,
   "endPage": 164,
-  "examMarks": 6,
-  "examMarksWithOptions": 8,
+  "examMarks": {
+    "avg": 8,
+    "theory": 6,
+    "basis": "MSBSHSE Std XII blueprint: 6 marks (8 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -20,7 +22,8 @@
         "7.4 Anomalous Behaviour of Oxygen",
         "7.7 Oxoacids of Sulphur",
         "7.9 Sulphuric Acid"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -31,7 +34,8 @@
         "7.10 Group 17 Elements",
         "7.11 Chlorine & HCl",
         "7.12 Interhalogen Compounds"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -42,7 +46,8 @@
         "7.13 Group 18 Elements",
         "7.14 Compounds of Xenon",
         "7.15 Uses of Noble Gases"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -154,5 +159,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 7,
+  "printedPages": "138–164",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

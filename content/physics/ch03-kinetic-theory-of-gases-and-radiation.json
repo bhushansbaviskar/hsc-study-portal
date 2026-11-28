@@ -1,14 +1,16 @@
 {
   "id": "ch03",
-  "file": "content/physics/ch03-kinetic-theory-of-gases-and-radiation.json",
   "subject": "physics",
   "book": "xii",
   "title": "Kinetic Theory of Gases and Radiation",
   "lite": true,
   "startPage": 56,
   "endPage": 74,
-  "examMarks": 5,
-  "examMarksWithOptions": 7,
+  "examMarks": {
+    "avg": 7,
+    "theory": 5,
+    "basis": "MSBSHSE Std XII blueprint: 5 marks (7 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "3.2 Behaviour of a Gas",
         "3.3 Ideal Gas and Real Gas",
         "3.4 Mean Free Path"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "3.5 Pressure of Ideal Gas",
         "3.6 Root Mean Square (rms) Speed",
         "3.7 Interpretation of Temperature"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -41,7 +45,8 @@
         "3.8 Law of Equipartition of Energy",
         "3.9 Specific Heat Capacity",
         "3.9.1 Mayer's Relation"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -52,7 +57,8 @@
         "3.10 Interaction of Thermal Radiation",
         "3.11 Perfect Blackbody",
         "3.12 Emission of Heat Radiation"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s05",
@@ -64,7 +70,8 @@
         "3.14 Spectral Distribution",
         "3.14.1 Wien's Displacement Law",
         "3.15 Stefan-Boltzmann Law"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -278,5 +285,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 3,
+  "printedPages": "56–74",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

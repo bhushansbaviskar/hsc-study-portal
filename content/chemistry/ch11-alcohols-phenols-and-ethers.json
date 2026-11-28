@@ -1,14 +1,16 @@
 {
   "id": "ch11",
-  "file": "content/chemistry/ch11-alcohols-phenols-and-ethers.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Alcohols, Phenols and Ethers",
   "lite": true,
   "startPage": 234,
   "endPage": 253,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "11.4.1 Preparation of Alcohols",
         "11.4.4 Chemical Properties of Alcohols"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
       "sections": [
         "11.4.2 Preparation of Phenol",
         "11.4.4 Chemical Properties of Phenols"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -38,7 +42,8 @@
       "sections": [
         "11.5.1 Preparation of Ethers",
         "11.5.3 Chemical Properties of Ethers"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -151,5 +156,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 11,
+  "printedPages": "234–253",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

@@ -119,6 +119,17 @@ function main() {
       if (!book) err(`${chKey}: invalid book "${ch.book}"`);
       else if (!Number.isInteger(book.pdfPageOffset)) err(`${chKey}: book "${ch.book}" missing integer pdfPageOffset`);
 
+      // Top-level chapter schema
+      if (typeof ch.number !== "number" || !Number.isInteger(ch.number) || ch.number <= 0) {
+        err(`${chKey}: missing or invalid integer ch.number`);
+      }
+      if (!ch.printedPages || typeof ch.printedPages !== "string") {
+        err(`${chKey}: missing printedPages`);
+      }
+      if (!ch.examMarks || typeof ch.examMarks !== "object" || typeof ch.examMarks.avg !== "number" || !Number.isFinite(ch.examMarks.avg) || ch.examMarks.avg <= 0) {
+        err(`${chKey}: examMarks must be an object with positive numeric avg`);
+      }
+
       // Counts match catalog
       const stops = Array.isArray(ch.stops) ? ch.stops : [];
       const board = Array.isArray(ch.board) ? ch.board : [];
@@ -144,8 +155,12 @@ function main() {
           }
           if (!Array.isArray(s.quest.checks) || !s.quest.checks.length) err(`${chKey}/${s.id}: quest.checks empty`);
           else {
+            if (!isLite && s.quest.checks.length < 2) err(`${chKey}/${s.id}: quest.checks has fewer than PASS_MARK (2) items`);
             s.quest.checks.forEach((chk, idx) => {
               if (chk.page == null) err(`${chKey}/${s.id}: check[${idx}] missing page`);
+              if (!chk.explain || !String(chk.explain).trim()) err(`${chKey}/${s.id}: check[${idx}] missing explain`);
+              if (!chk.hint || !String(chk.hint).trim()) warn(`${chKey}/${s.id}: check[${idx}] missing hint`);
+              if (/is covered on textbook p\./i.test(String(chk.q || ""))) err(`${chKey}/${s.id}: check[${idx}] contains placeholder question text`);
               if (chk.type === "num") {
                 if (typeof chk.answer !== "number" || !Number.isFinite(chk.answer)) err(`${chKey}/${s.id}: check[${idx}] num answer not finite`);
                 if ((sub.id === "physics" || sub.id === "chemistry") && (!chk.unit || !String(chk.unit).trim())) {
@@ -171,6 +186,12 @@ function main() {
         else seenDerivIds.set(d.id, chKey);
         if (!stopIds.has(d.stop)) err(`${chKey}/deriv/${d.id}: unknown stop "${d.stop}"`);
         if (d.fig) checkFig(d.fig, `${chKey}/deriv/${d.id}`);
+        if (!Array.isArray(d.steps) || !d.steps.length) err(`${chKey}/deriv/${d.id}: empty steps`);
+        else {
+          d.steps.forEach((st, idx) => {
+            if (!Array.isArray(st.wrong) || st.wrong.length < 2) err(`${chKey}/deriv/${d.id}: step[${idx}] must have >= 2 wrong options`);
+          });
+        }
       }
 
       // Board items

@@ -1,14 +1,16 @@
 {
   "id": "ch08",
-  "file": "content/maths2/ch08-binomial-distribution.json",
   "subject": "maths2",
   "book": "maths2_xii",
   "title": "Binomial Distribution",
   "lite": true,
   "startPage": 245,
   "endPage": 255,
-  "examMarks": 4,
-  "examMarksWithOptions": 5,
+  "examMarks": {
+    "avg": 5,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (5 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "8.1 Bernoulli Trials",
         "8.2 Binomial Distribution",
         "8.3 Mean and Variance"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -84,5 +87,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 8,
+  "printedPages": "245–255",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

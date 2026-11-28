@@ -1,14 +1,16 @@
 {
   "id": "ch06",
-  "file": "content/maths2/ch06-differential-equations.json",
   "subject": "maths2",
   "book": "maths2_xii",
   "title": "Differential Equations",
   "lite": true,
   "startPage": 191,
   "endPage": 218,
-  "examMarks": 6,
-  "examMarksWithOptions": 8,
+  "examMarks": {
+    "avg": 8,
+    "theory": 6,
+    "basis": "MSBSHSE Std XII blueprint: 6 marks (8 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "6.1 Differential Equation",
         "6.2 Order and Degree",
         "6.3 Formation of DE"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -31,7 +34,8 @@
         "6.4.1 Variable Separable",
         "6.4.2 Homogeneous DE",
         "6.4.3 Linear DE"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -40,7 +44,8 @@
       "inShort": "dP/dt = kP ⇒ P = P₀ e^(kt). Newton's law of cooling: dθ/dt = −k(θ − θ₀).",
       "sections": [
         "6.5 Applications of Differential Equations"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -118,5 +123,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 6,
+  "printedPages": "191–218",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

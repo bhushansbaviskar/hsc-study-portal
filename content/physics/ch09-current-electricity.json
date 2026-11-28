@@ -1,14 +1,16 @@
 {
   "id": "ch09",
-  "file": "content/physics/ch09-current-electricity.json",
   "subject": "physics",
   "book": "xii",
   "title": "Current Electricity",
   "lite": true,
   "startPage": 214,
   "endPage": 229,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "9.2 Kirchhoff's Laws",
         "9.2.1 Current Law",
         "9.2.2 Voltage Law"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
       "sections": [
         "9.3 Wheatstone Bridge",
         "9.3.1 Metre Bridge"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -40,7 +44,8 @@
         "9.4 Potentiometer",
         "9.4.2 Uses of Potentiometer",
         "9.4.3 Advantages over Voltmeter"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -51,7 +56,8 @@
         "9.5 Galvanometer",
         "9.5.1 Galvanometer as an Ammeter",
         "9.5.2 Galvanometer as a Voltmeter"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -213,5 +219,9 @@
         "Galvanometer G"
       ]
     }
-  ]
+  ],
+  "number": 9,
+  "printedPages": "214–229",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

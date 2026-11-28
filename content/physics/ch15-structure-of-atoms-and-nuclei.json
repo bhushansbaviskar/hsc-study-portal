@@ -1,14 +1,16 @@
 {
   "id": "ch15",
-  "file": "content/physics/ch15-structure-of-atoms-and-nuclei.json",
   "subject": "physics",
   "book": "xii",
   "title": "Structure of Atoms and Nuclei",
   "lite": true,
   "startPage": 324,
   "endPage": 343,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "15.3 Geiger-Marsden Experiment",
         "15.4 Rutherford Model",
         "15.6 Bohr's Atomic Model"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "15.5 Atomic Spectra",
         "15.6.3 Hydrogen Spectrum",
         "15.6.4 De Broglie's Explanation"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -41,7 +45,8 @@
         "15.7 Nucleus & Binding Energy",
         "15.9 Radioactive Decays",
         "15.10 Law of Radioactive Decay"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -151,5 +156,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 15,
+  "printedPages": "324–343",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

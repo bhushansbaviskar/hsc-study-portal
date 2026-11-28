@@ -1,14 +1,16 @@
 {
   "id": "ch04",
-  "file": "content/maths1/ch04-pair-of-straight-lines.json",
   "subject": "maths1",
   "book": "maths1_xii",
   "title": "Pair of Straight Lines",
   "lite": true,
   "startPage": 112,
   "endPage": 132,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "4.1 Combined Equation",
         "4.2 Homogeneous Equation of Degree Two",
         "4.3 Angle between Lines"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
       "inShort": "ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines if Δ = abc + 2fgh − af² − bg² − ch² = 0 and h² − ab ≥ 0.",
       "sections": [
         "4.4 General Second Degree Equation in x and y"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -99,6 +103,30 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "m1c4-imp-s02-k",
+      "stop": "s02",
+      "source": "Important · Balbharati",
+      "marks": 2,
+      "kind": "problem",
+      "page": 126,
+      "text": "Find k if the sum of the slopes of the lines represented by x² + kxy − 3y² = 0 is twice their product.",
+      "answer": "Comparing with ax² + 2hxy + by² = 0: a = 1, 2h = k, b = −3.\nm₁ + m₂ = −2h/b = k/3; m₁m₂ = a/b = −1/3.\nGiven m₁ + m₂ = 2 m₁m₂ ⇒ k/3 = 2(−1/3) ⇒ k = −2.",
+      "points": [
+        {
+          "text": "m₁ + m₂ = k/3 and m₁m₂ = −1/3",
+          "marks": 1
+        },
+        {
+          "text": "Solving k/3 = −2/3 ⇒ k = −2",
+          "marks": 1
+        }
+      ]
     }
-  ]
+  ],
+  "number": 4,
+  "printedPages": "112–132",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

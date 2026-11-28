@@ -1,14 +1,16 @@
 {
   "id": "ch09",
-  "file": "content/chemistry/ch09-coordination-compounds.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Coordination Compounds",
   "lite": true,
   "startPage": 192,
   "endPage": 209,
-  "examMarks": 5,
-  "examMarksWithOptions": 7,
+  "examMarks": {
+    "avg": 7,
+    "theory": 5,
+    "basis": "MSBSHSE Std XII blueprint: 5 marks (7 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "9.2 Types of Ligands",
         "9.3.5 Werner Theory",
         "9.5 IUPAC Nomenclature"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
       "sections": [
         "9.6 Effective Atomic Number (EAN)",
         "9.7 Isomerism in Coordination Compounds"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -39,7 +43,8 @@
       "sections": [
         "9.9.1 Valence Bond Theory",
         "9.9.6 Crystal Field Theory"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -194,5 +199,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 9,
+  "printedPages": "192–209",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

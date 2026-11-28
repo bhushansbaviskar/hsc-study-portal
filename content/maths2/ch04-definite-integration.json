@@ -1,14 +1,16 @@
 {
   "id": "ch04",
-  "file": "content/maths2/ch04-definite-integration.json",
   "subject": "maths2",
   "book": "maths2_xii",
   "title": "Definite Integration",
   "lite": true,
   "startPage": 151,
   "endPage": 177,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "4.1 Definite Integral",
         "4.2 Properties of Definite Integrals"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -27,7 +30,8 @@
       "inShort": "∫_0^(2a) f(x) dx = 2∫_0^a f(x) dx if f(2a−x) = f(x), and 0 if f(2a−x) = −f(x).",
       "sections": [
         "4.2 Properties (continued)"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -97,6 +101,30 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "m2c4-imp-s01-eval",
+      "stop": "s01",
+      "source": "Important · Balbharati",
+      "marks": 2,
+      "kind": "problem",
+      "page": 155,
+      "text": "Evaluate: ∫_0^(π/2) cos²x dx.",
+      "answer": "Using cos²x = (1 + cos 2x)/2:\nI = ½ ∫_0^(π/2) (1 + cos 2x) dx = ½ [x + (sin 2x)/2]_0^(π/2) = ½ (π/2 + 0 − 0) = π/4.",
+      "points": [
+        {
+          "text": "Using cos²x = (1 + cos 2x)/2 and integrating",
+          "marks": 1
+        },
+        {
+          "text": "Applying limits 0 to π/2 giving π/4",
+          "marks": 1
+        }
+      ]
     }
-  ]
+  ],
+  "number": 4,
+  "printedPages": "151–177",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

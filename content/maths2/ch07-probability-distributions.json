@@ -1,14 +1,16 @@
 {
   "id": "ch07",
-  "file": "content/maths2/ch07-probability-distributions.json",
   "subject": "maths2",
   "book": "maths2_xii",
   "title": "Probability Distributions",
   "lite": true,
   "startPage": 219,
   "endPage": 244,
-  "examMarks": 4,
-  "examMarksWithOptions": 5,
+  "examMarks": {
+    "avg": 5,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (5 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "7.1 Random Variables",
         "7.2 Discrete Random Variable & PMF",
         "7.3 Expected Value and Variance"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
       "inShort": "For continuous r.v. X with PDF f(x) ≥ 0 and ∫_{-∞}^∞ f(x) dx = 1: P(a ≤ X ≤ b) = ∫_a^b f(x) dx. CDF F(x) = ∫_{-∞}^x f(t) dt.",
       "sections": [
         "7.4 Continuous Random Variable & PDF"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -93,5 +97,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 7,
+  "printedPages": "219–244",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

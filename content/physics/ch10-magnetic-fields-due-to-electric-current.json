@@ -1,14 +1,16 @@
 {
   "id": "ch10",
-  "file": "content/physics/ch10-magnetic-fields-due-to-electric-current.json",
   "subject": "physics",
   "book": "xii",
   "title": "Magnetic Fields due to Electric Current",
   "lite": true,
   "startPage": 230,
   "endPage": 250,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "10.2 Magnetic Force",
         "10.3 Cyclotron Motion",
         "10.4 Helical Motion"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "10.5 Force on Wire",
         "10.7 Torque on Current Loop",
         "10.7.1 Moving Coil Galvanometer"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -41,7 +45,8 @@
         "10.10 Biot-Savart Law",
         "10.11 Parallel Currents",
         "10.12 Circular Loop"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -51,7 +56,8 @@
       "sections": [
         "10.15 Ampere's Law",
         "10.16 Solenoid and Toroid"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -179,5 +185,9 @@
         "Rectangular coil"
       ]
     }
-  ]
+  ],
+  "number": 10,
+  "printedPages": "230–250",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

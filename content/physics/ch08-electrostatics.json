@@ -1,14 +1,16 @@
 {
   "id": "ch08",
-  "file": "content/physics/ch08-electrostatics.json",
   "subject": "physics",
   "book": "xii",
   "title": "Electrostatics",
   "lite": true,
   "startPage": 186,
   "endPage": 213,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -20,7 +22,8 @@
         "8.2.1 Charged Sphere",
         "8.2.2 Straight Wire",
         "8.2.3 Infinite Plane Sheet"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -32,7 +35,8 @@
         "8.4 Potential due to Point Charge & Dipole",
         "8.5 Equipotential Surfaces",
         "8.6 Potential Energy"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -42,7 +46,8 @@
       "sections": [
         "8.7 Conductors and Insulators",
         "8.8 Dielectrics and Electric Polarisation"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -53,7 +58,8 @@
         "8.9 Capacitors",
         "8.10 Parallel Plate Capacitor",
         "8.12 Energy Stored in a Capacitor"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s05",
@@ -63,7 +69,8 @@
       "sections": [
         "8.11 Displacement Current",
         "8.13 Van de Graaff Generator"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -188,5 +195,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 8,
+  "printedPages": "186–213",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

@@ -474,12 +474,15 @@
     // papers: union by id, cap 30
     var paperMap = Object.create(null);
     (Array.isArray(A.papers) ? A.papers : []).concat(Array.isArray(B.papers) ? B.papers : []).forEach(function (x) {
-      if (!isObj(x) || typeof x.id !== "string") return;
-      var prev = paperMap[x.id];
-      if (!prev) { paperMap[x.id] = clone(x); return; }
-      var ta = num(prev.at), tb = num(x.at);
-      if (tb > ta || (tb === ta && (num(x.got) > num(prev.got) || (num(x.got) === num(prev.got) && canonicalJSON(x) > canonicalJSON(prev))))) {
-        paperMap[x.id] = clone(x);
+      if (!isObj(x)) return;
+      var pid = typeof x.id === "string" && x.id ? x.id : (typeof x.at === "number" ? ("pp_" + x.at + "_" + String(x.paperKey || "")) : "");
+      if (!pid) return;
+      var item = x.id ? clone(x) : Object.assign({ id: pid }, clone(x));
+      var prev = paperMap[pid];
+      if (!prev) { paperMap[pid] = item; return; }
+      var ta = num(prev.at), tb = num(item.at);
+      if (tb > ta || (tb === ta && (num(item.got) > num(prev.got) || (num(item.got) === num(prev.got) && canonicalJSON(item) > canonicalJSON(prev))))) {
+        paperMap[pid] = item;
       }
     });
     out.papers = Object.keys(paperMap).map(function (k) { return paperMap[k]; })

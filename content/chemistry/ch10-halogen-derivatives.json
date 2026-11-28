@@ -1,14 +1,16 @@
 {
   "id": "ch10",
-  "file": "content/chemistry/ch10-halogen-derivatives.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Halogen Derivatives",
   "lite": true,
   "startPage": 210,
   "endPage": 233,
-  "examMarks": 5,
-  "examMarksWithOptions": 7,
+  "examMarks": {
+    "avg": 7,
+    "theory": 5,
+    "basis": "MSBSHSE Std XII blueprint: 5 marks (7 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "10.1 Classification",
         "10.3 Preparation of Alkyl Halides",
         "10.3.3 Halogen Exchange"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
       "sections": [
         "10.5 Optical Isomerism",
         "10.6.3 Mechanism of SN1 and SN2"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -40,7 +44,8 @@
         "10.6.2 Nucleophilic Substitutions",
         "10.6.5 Reaction with Active Metals",
         "10.7 Uses & Environmental Effects"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -148,5 +153,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 10,
+  "printedPages": "210–233",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

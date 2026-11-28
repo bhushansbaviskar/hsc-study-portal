@@ -1,14 +1,16 @@
 {
   "id": "ch05",
-  "file": "content/maths2/ch05-application-of-definite-integration.json",
   "subject": "maths2",
   "book": "maths2_xii",
   "title": "Application of Definite Integration",
   "lite": true,
   "startPage": 178,
   "endPage": 190,
-  "examMarks": 3,
-  "examMarksWithOptions": 4,
+  "examMarks": {
+    "avg": 4,
+    "theory": 3,
+    "basis": "MSBSHSE Std XII blueprint: 3 marks (4 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "5.1 Area Under a Curve",
         "5.2 Area Between Two Curves"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -84,5 +87,9 @@
         "Shaded area ∫_a^b y dx"
       ]
     }
-  ]
+  ],
+  "number": 5,
+  "printedPages": "178–190",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

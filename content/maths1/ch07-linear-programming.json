@@ -1,14 +1,16 @@
 {
   "id": "ch07",
-  "file": "content/maths1/ch07-linear-programming.json",
   "subject": "maths1",
   "book": "maths1_xii",
   "title": "Linear Programming",
   "lite": true,
   "startPage": 227,
   "endPage": 245,
-  "examMarks": 3,
-  "examMarksWithOptions": 4,
+  "examMarks": {
+    "avg": 4,
+    "theory": 3,
+    "basis": "MSBSHSE Std XII blueprint: 3 marks (4 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "7.1 Linear Inequations in Two Variables",
         "7.2 Mathematical Formulation of LPP",
         "7.3 Graphical Method"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -90,5 +93,9 @@
         "Corner points"
       ]
     }
-  ]
+  ],
+  "number": 7,
+  "printedPages": "227–245",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

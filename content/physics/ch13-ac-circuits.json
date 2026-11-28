@@ -1,14 +1,16 @@
 {
   "id": "ch13",
-  "file": "content/physics/ch13-ac-circuits.json",
   "subject": "physics",
   "book": "xii",
   "title": "AC Circuits",
   "lite": true,
   "startPage": 288,
   "endPage": 305,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "13.2 AC Generator",
         "13.3 Average and RMS Values",
         "13.4 Phasors"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
       "sections": [
         "13.5 Different Types of AC Circuits",
         "13.5.4 Series LCR Circuit"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -39,7 +43,8 @@
       "sections": [
         "13.6 Power in AC Circuit",
         "13.7 LC Oscillations"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -50,7 +55,8 @@
         "13.8 Electric Resonance",
         "13.9 Sharpness of Resonance: Q factor",
         "13.10 Choke Coil"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -166,5 +172,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 13,
+  "printedPages": "288–305",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

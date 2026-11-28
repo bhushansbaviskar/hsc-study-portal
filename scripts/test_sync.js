@@ -381,6 +381,14 @@ async function run() {
     assert.ok(bytes < 250000, `Expected < 250 KB, got ${bytes} bytes`);
   });
 
+  await test("Regression: mergeState preserves st.papers entries both with id and without id (legacy fallback)", () => {
+    const a = { v: 2, papers: [{ at: 1700000001000, date: "2026-11-28", paperKey: "physics", label: "Section B", got: 10, of: 16, pct: 63 }] };
+    const b = { v: 2, papers: [{ id: "pp_1700000002000_42", at: 1700000002000, date: "2026-11-28", paperKey: "maths", label: "Full Paper", got: 60, of: 80, pct: 75 }] };
+    const m = Sync.mergeState(a, b, 1700000003000);
+    assert.strictEqual(m.papers.length, 2, "Both legacy (no id) and id-bearing papers must survive merge");
+    assert.ok(m.papers.every((p) => typeof p.id === "string" && p.id.length > 0), "Every merged paper must have a string id");
+  });
+
   console.log(`\nALL ${passed} TESTS PASSED`);
 }
 

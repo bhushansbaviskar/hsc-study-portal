@@ -10,7 +10,8 @@
   "boardNote": "No 2024 Physics paper available yet.",
   "examMarks": {
     "avg": 7,
-    "basis": "Chapter 2 questions in the 2022, 2023 and 2025 papers: 7, 7 and 7 marks"
+    "basis": "Chapter 2 questions in the 2022, 2023 and 2025 papers: 7, 7 and 7 marks",
+    "theory": 5
   },
   "stops": [
     {

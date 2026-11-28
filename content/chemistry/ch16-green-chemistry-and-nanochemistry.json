@@ -1,14 +1,16 @@
 {
   "id": "ch16",
-  "file": "content/chemistry/ch16-green-chemistry-and-nanochemistry.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Green Chemistry and Nanochemistry",
   "lite": true,
   "startPage": 340,
   "endPage": 352,
-  "examMarks": 3,
-  "examMarksWithOptions": 4,
+  "examMarks": {
+    "avg": 4,
+    "theory": 3,
+    "basis": "MSBSHSE Std XII blueprint: 3 marks (4 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "16.2 Sustainable Development",
         "16.3 Principles of Green Chemistry",
         "16.4 Role of Green Chemistry"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -31,7 +34,8 @@
         "16.6 Characteristic Features",
         "16.7 Synthesis (Sol-Gel)",
         "16.9 Applications"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -159,5 +163,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 16,
+  "printedPages": "340–352",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

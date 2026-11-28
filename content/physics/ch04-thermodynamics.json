@@ -1,14 +1,16 @@
 {
   "id": "ch04",
-  "file": "content/physics/ch04-thermodynamics.json",
   "subject": "physics",
   "book": "xii",
   "title": "Thermodynamics",
   "lite": true,
   "startPage": 75,
   "endPage": 108,
-  "examMarks": 5,
-  "examMarksWithOptions": 7,
+  "examMarks": {
+    "avg": 7,
+    "theory": 5,
+    "basis": "MSBSHSE Std XII blueprint: 5 marks (7 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "4.1 Introduction",
         "4.2 Thermal Equilibrium",
         "4.3 Zeroth Law of Thermodynamics"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -29,7 +32,8 @@
       "sections": [
         "4.4 Heat, Internal Energy and Work",
         "4.5 First Law of Thermodynamics"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -39,7 +43,8 @@
       "sections": [
         "4.6 Thermodynamic State Variables",
         "4.6.3 The p-V diagram"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s04",
@@ -49,7 +54,8 @@
       "sections": [
         "4.7 Thermodynamic Process",
         "4.7.3 Classification of Processes"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s05",
@@ -60,7 +66,8 @@
         "4.8 Heat Engines",
         "4.9 Refrigerators and Heat Pumps",
         "4.10 Second Law of Thermodynamics"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s06",
@@ -70,7 +77,8 @@
       "sections": [
         "4.11 Carnot Cycle and Carnot Engine",
         "4.12 Sterling Cycle"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -264,5 +272,9 @@
         "Isothermal compression T_C"
       ]
     }
-  ]
+  ],
+  "number": 4,
+  "printedPages": "75–108",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

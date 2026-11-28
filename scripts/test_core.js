@@ -211,4 +211,32 @@ test("P7: hardened parseNum handles commas, Unicode exponents, fractions, pi, an
   assert.ok(Number.isNaN(App.parseNum("")));
 });
 
+test("Regression: gaugeData on Lite chapter (physics/ch03) produces finite marks with zero NaN", () => {
+  const phy3Meta = catalog.subjects.find(s => s.id === "physics").chapters.find(c => c.id === "ch03");
+  const phy3 = JSON.parse(fs.readFileSync(path.join(ROOT, phy3Meta.file), "utf8"));
+  const st = App.blank();
+  st.done["physics/ch03/s01"] = "2026-11-28";
+  App._setTestEnv({ catalog, chapters: { "physics/ch03": phy3 }, state: st, today: "2026-11-28" });
+  const g = App.gaugeData(st, phy3);
+  assert.ok(Number.isFinite(g.pred) && !Number.isNaN(g.pred), "g.pred must be finite");
+  assert.ok(Number.isFinite(g.avg) && g.avg > 0, "g.avg must be positive finite");
+  assert.ok(Number.isFinite(g.M) && g.M >= 0 && g.M <= 1, "g.M must be in [0,1]");
+});
+
+test("Regression: todayFocusPlan marks topic/practice/review blocks done when completed today", () => {
+  const st = App.blank();
+  st.done["physics/ch01/s01"] = "2026-11-30";
+  st.boardAt["2024-Q1"] = new Date("2026-11-30T10:00:00Z").getTime();
+  st.bank["c|ch01|s01|0"] = { due: "2026-11-30", streak: 0, added: "2026-11-29", reason: "missed", prio: false, updatedAt: 1000 };
+  st.graduated["c|ch01|s01|1"] = new Date("2026-11-30T11:00:00Z").getTime();
+  App._setTestEnv({ catalog, chapters: { "physics/ch01": phy1 }, state: st, today: "2026-11-30" });
+  const plan = App.todayFocusPlan(st);
+  const topic = plan.blocks.find(b => b.id === "topic");
+  const prac = plan.blocks.find(b => b.id === "practice");
+  const rev = plan.blocks.find(b => b.id === "review");
+  assert.strictEqual(topic.done, true, "Topic block must be marked done when a stop was completed today");
+  assert.strictEqual(prac.done, true, "Practice block must be marked done when board practice happened today");
+  assert.strictEqual(rev.done, true, "Review block must be marked done when a mistake was reviewed today");
+});
+
 console.log(`\nALL ${passed} CORE TESTS PASSED`);

@@ -1,14 +1,16 @@
 {
   "id": "ch13",
-  "file": "content/chemistry/ch13-amines.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Amines",
   "lite": true,
   "startPage": 282,
   "endPage": 297,
-  "examMarks": 3,
-  "examMarksWithOptions": 4,
+  "examMarks": {
+    "avg": 4,
+    "theory": 3,
+    "basis": "MSBSHSE Std XII blueprint: 3 marks (4 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "13.1 Classification",
         "13.3 Preparation of Amines",
         "13.3.6 Hofmann Degradation"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -31,7 +34,8 @@
         "13.6.5 Carbylamine Reaction",
         "13.7 Diazonium Salts",
         "13.8 Hinsberg Test"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -135,5 +139,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 13,
+  "printedPages": "282–297",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

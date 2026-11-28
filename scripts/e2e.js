@@ -85,9 +85,9 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   assert.strictEqual(chFetches.length, 1, `Expected 1 chapter JSON on cold boot, got ${JSON.stringify(chFetches)}`);
   console.log("PASS: Cold boot fetches catalog + 1 chapter JSON");
 
-  // Teacher pill must stay hidden on student device
-  const teacherHidden = await page.$eval("#teacher-pill", (el) => el.hidden);
-  assert.strictEqual(teacherHidden, true, "#teacher-pill must stay hidden for students");
+  // Teacher pill must stay hidden on student device (both attribute and computed display)
+  const teacherHidden = await page.$eval("#teacher-pill", (el) => el.hidden && getComputedStyle(el).display === "none");
+  assert.strictEqual(teacherHidden, true, "#teacher-pill must stay visually hidden for students");
 
   // Home shows Coming soon only for chapters without file (unloaded live chapters show 0 of N stops)
   const homeText = await page.$eval("#app", (el) => el.textContent);
@@ -302,9 +302,11 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   await snap(page, vp, "mystery-drill");
   console.log("PASS: P4 Mystery drill hides chapter before reveal & shows after");
 
-  // 10. P4: Paper Simulator Section B drill -> read -> __paperAdvance -> mark -> report card -> print
+  // 10. P4: Paper Simulator Custom Paper labels + Section B drill -> read -> __paperAdvance -> mark -> report card -> print
   await page.goto(baseUrl + "/#/paper/physics", { waitUntil: "networkidle0" });
   await page.waitForSelector('[data-act="paper-start"][data-sec="B"]');
+  const customLabels = await page.$$eval(".ch-chk span", (els) => els.map((e) => e.textContent.trim()));
+  assert.ok(customLabels.length >= 16 && customLabels.every((t) => t.length > 5 && !t.includes("undefined")), "All Custom Paper chapter checkboxes must have non-empty labels");
   await page.$eval('[data-act="paper-start"][data-sec="B"]', (el) => el.scrollIntoView({ block: "center" }));
   await page.click('[data-act="paper-start"][data-sec="B"]');
   await page.waitForSelector('[data-act="pr-start-write"]');
@@ -321,10 +323,11 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   await page.waitForFunction(() => document.querySelector("#app").textContent.includes("Section Breakdown"));
   const papersSaved = await page.evaluate(() => JSON.parse(localStorage.getItem("hscPrep.v2") || "{}").papers || []);
   assert.strictEqual(papersSaved.length, 1, "st.papers.length must be 1 after paper submission");
+  assert.ok(typeof papersSaved[0].id === "string" && papersSaved[0].id.length > 3, "st.papers[0].id must be a non-empty string for sync");
   await snap(page, vp, "paper-report");
   await page.goto(baseUrl + "/#/paper/physics/print", { waitUntil: "networkidle0" });
   await page.waitForSelector(".pbreak");
-  console.log("PASS: P4 Section B paper simulator -> __paperAdvance -> report card & print view");
+  console.log("PASS: P4 Custom Paper labels + Section B simulator -> __paperAdvance -> report card (with id) & print view");
 
   // 11. P5: Home renders 3 subject countdowns + Today's Focus + ?today=2027-02-08 Sprint card
   await page.goto(baseUrl + "/?today=2027-02-08#/", { waitUntil: "networkidle0" });
@@ -381,6 +384,37 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   await checkLayout(page, "P7 SVG Diagram Widget");
   await snap(page, vp, "diagram-widget");
   console.log("PASS: P7 SVG Diagram Practice Widget renders cleanly with naturalWidth > 0");
+
+  // 14. Regression: Lite chapter (#/physics/ch03) renders with zero NaN or undefined
+  await page.goto(baseUrl + "/#/physics/ch03", { waitUntil: "networkidle0" });
+  await page.waitForSelector(".gauge-card");
+  const liteTxt = await page.$eval("#app", (el) => el.textContent);
+  assert.ok(!/\bNaN\b/.test(liteTxt), "Lite chapter must not contain NaN");
+  assert.ok(!/\bundefined\b/.test(liteTxt), "Lite chapter must not contain undefined");
+  assert.ok(liteTxt.includes("of ~7") || liteTxt.includes("of ~5"), "Lite chapter gauge must show numeric exam marks");
+  await checkLayout(page, "Lite chapter physics/ch03");
+  await snap(page, vp, "lite-chapter");
+  console.log("PASS: Regression Lite chapter (#/physics/ch03) has zero NaN/undefined");
+
+  // 15. Regression: P8 upgraded chapter Quest & Derivation Drill (physics/ch07) complete cleanly
+  await page.goto(baseUrl + "/#/physics/ch07/s02/quest", { waitUntil: "networkidle0" });
+  await page.waitForSelector('[data-act="card-next"]');
+  while (await page.$('[data-act="card-next"]')) {
+    await page.click('[data-act="card-next"]');
+  }
+  await page.waitForSelector(".check-card");
+  const qTxt = await page.$eval("#app", (el) => el.textContent);
+  assert.ok(qTxt.includes("Check 1 of 3"), "P8 Quest must show Check 1 of 3 (all 3 checks present)");
+  assert.ok(!/\bNaN\b|\bundefined\b/.test(qTxt), "P8 Quest must not contain NaN or undefined");
+  await checkLayout(page, "P8 Quest physics/ch07/s02");
+
+  await page.goto(baseUrl + "/#/physics/ch07/derive/p7-d1", { waitUntil: "networkidle0" });
+  await page.waitForSelector('[data-act="drill-pick"]');
+  const dOpts = await page.$$eval('[data-act="drill-pick"]', (els) => els.length);
+  assert.strictEqual(dOpts, 3, "P8 derivation drill step must render 3 choices (1 right + 2 distractors)");
+  await checkLayout(page, "P8 Derivation Drill physics/ch07/derive/p7-d1");
+  await snap(page, vp, "p8-derive-drill");
+  console.log("PASS: Regression P8 upgraded Quest & Derivation Drill render cleanly with 3 choices");
 
   assert.strictEqual(errors.length, 0, `Unexpected console/page errors: ${errors.join("; ")}`);
   await ctx.close();

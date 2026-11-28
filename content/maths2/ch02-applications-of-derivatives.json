@@ -1,14 +1,16 @@
 {
   "id": "ch02",
-  "file": "content/maths2/ch02-applications-of-derivatives.json",
   "subject": "maths2",
   "book": "maths2_xii",
   "title": "Applications of Derivatives",
   "lite": true,
   "startPage": 65,
   "endPage": 94,
-  "examMarks": 6,
-  "examMarksWithOptions": 9,
+  "examMarks": {
+    "avg": 9,
+    "theory": 6,
+    "basis": "MSBSHSE Std XII blueprint: 6 marks (9 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "2.1 Tangent and Normal",
         "2.2 Derivative as a Rate Measure"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
       "sections": [
         "2.3 Approximations",
         "2.4 Rolle's Theorem and LMVT"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s03",
@@ -38,7 +42,8 @@
       "sections": [
         "2.4 Increasing and Decreasing Functions",
         "2.5 Maxima and Minima"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -142,5 +147,9 @@
         "Normal"
       ]
     }
-  ]
+  ],
+  "number": 2,
+  "printedPages": "65–94",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

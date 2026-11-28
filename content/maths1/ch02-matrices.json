@@ -1,14 +1,16 @@
 {
   "id": "ch02",
-  "file": "content/maths1/ch02-matrices.json",
   "subject": "maths1",
   "book": "maths1_xii",
   "title": "Matrices",
   "lite": true,
   "startPage": 36,
   "endPage": 64,
-  "examMarks": 4,
-  "examMarksWithOptions": 6,
+  "examMarks": {
+    "avg": 6,
+    "theory": 4,
+    "basis": "MSBSHSE Std XII blueprint: 4 marks (6 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -18,7 +20,8 @@
       "sections": [
         "2.1 Elementary Transformations",
         "2.2 Inverse of a Matrix"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -28,7 +31,8 @@
       "sections": [
         "2.2.2 Adjoint Method",
         "2.3 Application of Matrices (Inversion & Reduction)"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -96,5 +100,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 2,
+  "printedPages": "36–64",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

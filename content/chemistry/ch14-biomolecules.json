@@ -1,14 +1,16 @@
 {
   "id": "ch14",
-  "file": "content/chemistry/ch14-biomolecules.json",
   "subject": "chemistry",
   "book": "chem_xii",
   "title": "Biomolecules",
   "lite": true,
   "startPage": 298,
   "endPage": 321,
-  "examMarks": 3,
-  "examMarksWithOptions": 4,
+  "examMarks": {
+    "avg": 4,
+    "theory": 3,
+    "basis": "MSBSHSE Std XII blueprint: 3 marks (4 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "14.2 Carbohydrates",
         "14.2.3 Glucose",
         "14.2.9 Disaccharides"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "14.3 Proteins",
         "14.3.6 Enzymes",
         "14.4 Nucleic Acids"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -138,5 +142,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 14,
+  "printedPages": "298–321",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
 }

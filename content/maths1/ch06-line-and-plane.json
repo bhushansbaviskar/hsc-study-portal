@@ -1,14 +1,16 @@
 {
   "id": "ch06",
-  "file": "content/maths1/ch06-line-and-plane.json",
   "subject": "maths1",
   "book": "maths1_xii",
   "title": "Line and Plane",
   "lite": true,
   "startPage": 194,
   "endPage": 226,
-  "examMarks": 7,
-  "examMarksWithOptions": 10,
+  "examMarks": {
+    "avg": 10,
+    "theory": 7,
+    "basis": "MSBSHSE Std XII blueprint: 7 marks (10 marks with options)"
+  },
   "stops": [
     {
       "id": "s01",
@@ -19,7 +21,8 @@
         "6.1 Vector & Cartesian Equations of a Line",
         "6.2 Distance of a Point from a Line",
         "6.3 Skew Lines"
-      ]
+      ],
+      "figs": []
     },
     {
       "id": "s02",
@@ -30,7 +33,8 @@
         "6.4 Equations of Plane",
         "6.5 Angle between Two Planes",
         "6.7 Distance of a Point from a Plane"
-      ]
+      ],
+      "figs": []
     }
   ],
   "formulas": [
@@ -126,5 +130,9 @@
         }
       ]
     }
-  ]
+  ],
+  "number": 6,
+  "printedPages": "194–226",
+  "pdfPageOffset": 10,
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
 }

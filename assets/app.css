@@ -43,7 +43,7 @@ html[data-theme="focus"] .topbar { border-bottom: 1px solid var(--line); }
 .toprow { display: flex; align-items: center; gap: 8px; min-height: 44px; max-width: 760px; margin: 0 auto; }
 .topbar h1 { font-size: 18px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .back { color: inherit; display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 50%; }
-.back[hidden], .xp[hidden], .badge[hidden] { display: none; }
+[hidden], .back[hidden], .xp[hidden], .badge[hidden] { display: none !important; }
 .xp { flex: none; display: inline-flex; align-items: center; gap: 4px; background: #EEEDFE; color: #3C3489;
   font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 99px; min-height: 32px; }
 html[data-theme="focus"] .xp { background: transparent; border: 1px solid var(--line); color: var(--ink); }
