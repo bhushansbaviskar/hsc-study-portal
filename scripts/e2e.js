@@ -100,6 +100,7 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
 
   // Subject filter pills & Theme toggle
   await page.click('[data-act="home-subj"][data-subj="maths1"]');
+  await page.waitForFunction(() => document.querySelector(".focus-card") && document.querySelector(".focus-card").textContent.includes("Maths I"));
   const m1Text = await page.$eval(".gauge-card", (el) => el.textContent);
   assert.ok(m1Text.includes("of 40") && m1Text.includes("Combined Maths paper"), "Maths I filter must show /40 + Combined Maths pill");
   await page.click('[data-act="home-subj"][data-subj="all"]');
