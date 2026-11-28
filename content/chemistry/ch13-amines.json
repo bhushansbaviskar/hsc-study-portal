@@ -22,7 +22,9 @@
         "13.3 Preparation of Amines",
         "13.3.6 Hofmann Degradation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1_0_wTG7jc7oSTf6Tt7uE6lG6vsD_Yp8A/view",
+      "pageRange": "282–289"
     },
     {
       "id": "s02",
@@ -35,7 +37,9 @@
         "13.7 Diazonium Salts",
         "13.8 Hinsberg Test"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1wgWzr6Iho-a2XEJCGf3NDH00DnIV0oiZ/view",
+      "pageRange": "289–297"
     }
   ],
   "formulas": [
@@ -143,5 +147,6 @@
   "number": 13,
   "printedPages": "282–297",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1OfOFv4I1xG1UEuPmOlaY4Vdp9-esWK24/view"
 }

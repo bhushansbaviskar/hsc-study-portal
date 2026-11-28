@@ -22,7 +22,9 @@
         "6.2 Distance of a Point from a Line",
         "6.3 Skew Lines"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1nH8v_lo-HuiP2JY10AxDDsOIXGdbXXlL/view",
+      "pageRange": "194–208"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "6.5 Angle between Two Planes",
         "6.7 Distance of a Point from a Plane"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1CD8NiSVtL8cZ0fLsm9eviMHkCnDklFAL/view",
+      "pageRange": "208–226"
     }
   ],
   "formulas": [
@@ -134,5 +138,6 @@
   "number": 6,
   "printedPages": "194–226",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1-5fdK2-LBPiHrMrrWcuHPGI-0OEDmNSI/view"
 }

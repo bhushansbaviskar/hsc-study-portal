@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Nucleophilic addition to carbonyl C=O and Aldol condensation">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Carbonyl Addition &amp; Aldol Condensation</text>
+    <!-- Top box: Polarized C=O nucleophilic addition -->
+    <rect x="16" y="30" width="328" height="78" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" rx="6"/>
+    <text x="32" y="48" font-weight="700" fill="#1d4ed8">1. Nucleophilic Addition to C=O</text>
+    <text x="48" y="90" font-weight="700" fill="#047857">Nu⁻</text>
+    <path d="M 74 86 Q 94 74 114 78" fill="none" stroke="#047857" stroke-width="2"/>
+    <polygon points="118,79 110,74 111,82" fill="#047857"/>
+    <text x="122" y="84" font-weight="700" font-size="14">C</text>
+    <text x="118" y="64" fill="#b91c1c" font-weight="700">δ⁺</text>
+    <line x1="135" y1="76" x2="162" y2="76" stroke="#0f172a" stroke-width="2.2"/>
+    <line x1="135" y1="82" x2="162" y2="82" stroke="#0f172a" stroke-width="2.2"/>
+    <text x="166" y="84" font-weight="700" font-size="14" fill="#b91c1c">O</text>
+    <text x="174" y="64" fill="#1d4ed8" font-weight="700">δ⁻</text>
+    <!-- Arrow to tetrahedral alkoxide -->
+    <line x1="194" y1="79" x2="218" y2="79" stroke="#475569" stroke-width="2"/>
+    <polygon points="222,79 215,75 215,83" fill="#475569"/>
+    <text x="232" y="84" font-weight="700" fill="#047857">Nu–C–O⁻</text>
+    <text x="232" y="100" fill="#475569">(Tetrahedral sp³)</text>
+    <!-- Bottom box: Aldol reaction -->
+    <rect x="16" y="118" width="328" height="90" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" rx="6"/>
+    <text x="30" y="136" font-weight="700" fill="#b45309">2. Aldol Condensation (α-H required)</text>
+    <text x="28" y="160" font-weight="600">2 CH₃–CHO</text>
+    <line x1="104" y1="156" x2="152" y2="156" stroke="#b45309" stroke-width="2"/>
+    <polygon points="156,156 148,152 148,160" fill="#b45309"/>
+    <text x="128" y="150" text-anchor="middle" fill="#b45309">dil. NaOH</text>
+    <text x="162" y="160" font-weight="700" fill="#1d4ed8">CH₃–CH(OH)–CH₂–CHO</text>
+    <text x="242" y="176" text-anchor="middle" fill="#475569">(β-Hydroxy aldehyde / Aldol)</text>
+    <!-- Dehydration step -->
+    <text x="180" y="198" text-anchor="middle" font-weight="700" fill="#b91c1c">Δ, −H₂O → CH₃–CH=CH–CHO (But-2-enal)</text>
+  </g>
+</svg>

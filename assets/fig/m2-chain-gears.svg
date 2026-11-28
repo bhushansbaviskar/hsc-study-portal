@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Chain rule as coupled gears multiplying rates dy/du and du/dx">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Chain Rule — Coupled Rate Multiplier</text>
+    <!-- Gear x (left, large) -->
+    <circle cx="72" cy="108" r="42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="9 5"/>
+    <circle cx="72" cy="108" r="32" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="72" y="106" text-anchor="middle" font-weight="700" font-size="15" fill="#1d4ed8">x</text>
+    <text x="72" y="122" text-anchor="middle" fill="#1d4ed8">Input</text>
+    <!-- Gear u (middle, medium) -->
+    <circle cx="164" cy="108" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="8 4"/>
+    <circle cx="164" cy="108" r="22" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="164" y="106" text-anchor="middle" font-weight="700" font-size="15" fill="#b45309">u = g(x)</text>
+    <!-- Gear y (right, small/fast) -->
+    <circle cx="242" cy="108" r="24" fill="#dcfce7" stroke="#047857" stroke-width="3" stroke-dasharray="7 4"/>
+    <circle cx="242" cy="108" r="16" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+    <text x="242" y="112" text-anchor="middle" font-weight="700" font-size="15" fill="#047857">y</text>
+    <!-- Rate ratio callouts -->
+    <path d="M 94 56 Q 124 40 152 58" fill="none" stroke="#b45309" stroke-width="2"/>
+    <polygon points="155,61 146,59 151,52" fill="#b45309"/>
+    <text x="122" y="42" text-anchor="middle" font-weight="700" fill="#b45309">du / dx</text>
+    <path d="M 176 62 Q 204 42 232 62" fill="none" stroke="#047857" stroke-width="2"/>
+    <polygon points="235,65 226,63 231,56" fill="#047857"/>
+    <text x="206" y="44" text-anchor="middle" font-weight="700" fill="#047857">dy / du</text>
+    <!-- Formula box on far right -->
+    <rect x="276" y="64" width="74" height="88" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" rx="6"/>
+    <text x="313" y="86" text-anchor="middle" font-weight="700" fill="#7c3aed">y = f(u)</text>
+    <text x="313" y="108" text-anchor="middle" font-weight="700">dy/dx =</text>
+    <text x="313" y="128" text-anchor="middle" font-weight="700" fill="#047857">(dy/du)</text>
+    <text x="313" y="144" text-anchor="middle" font-weight="700" fill="#b45309">× (du/dx)</text>
+    <!-- Bottom summary -->
+    <text x="180" y="178" text-anchor="middle" font-weight="700" fill="#0f172a">Example: y = sin(3x²) ⇒ dy/dx = cos(3x²) · 6x</text>
+    <text x="180" y="200" text-anchor="middle" fill="#475569">Outer derivative evaluated at inner × Inner derivative</text>
+  </g>
+</svg>

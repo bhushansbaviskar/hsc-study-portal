@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Hydrogen-oxygen fuel cell schematic">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">H₂–O₂ Fuel Cell (E° = 1.23 V)</text>
+    <!-- Outer cell housing -->
+    <rect x="64" y="56" width="232" height="122" fill="#f8fafc" stroke="#0f172a" stroke-width="2" rx="4"/>
+    <!-- Electrolyte chamber -->
+    <rect x="132" y="58" width="96" height="118" fill="#fef3c7"/>
+    <!-- Porous carbon electrodes -->
+    <rect x="110" y="64" width="22" height="106" fill="#334155" rx="2"/>
+    <rect x="228" y="64" width="22" height="106" fill="#334155" rx="2"/>
+    <!-- External circuit & e- flow -->
+    <polyline points="121,64 121,36 239,36 239,64" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+    <polygon points="190,36 180,31 180,41" fill="#1d4ed8"/>
+    <text x="180" y="31" text-anchor="middle" font-weight="700" fill="#1d4ed8">e⁻ flow →</text>
+    <!-- Gas inlets -->
+    <line x1="22" y1="106" x2="60" y2="106" stroke="#047857" stroke-width="2.5"/>
+    <polygon points="63,106 54,101 54,111" fill="#047857"/>
+    <text x="20" y="98" font-weight="700" fill="#047857">H₂ in</text>
+    <line x1="338" y1="106" x2="300" y2="106" stroke="#b91c1c" stroke-width="2.5"/>
+    <polygon points="297,106 306,101 306,111" fill="#b91c1c"/>
+    <text x="304" y="98" font-weight="700" fill="#b91c1c">O₂ in</text>
+    <!-- OH- migration -->
+    <line x1="214" y1="136" x2="148" y2="136" stroke="#b45309" stroke-width="2"/>
+    <polygon points="144,136 153,131 153,141" fill="#b45309"/>
+    <!-- Water outlet -->
+    <line x1="88" y1="178" x2="88" y2="202" stroke="#0284c7" stroke-width="2.2"/>
+    <polygon points="88,206 83,197 93,197" fill="#0284c7"/>
+    <text x="100" y="206" font-weight="700" fill="#0284c7">H₂O out</text>
+    <!-- Labels -->
+    <text x="180" y="102" text-anchor="middle" font-weight="700" fill="#92400e">Hot aq. KOH</text>
+    <text x="180" y="126" text-anchor="middle" font-weight="700" fill="#b45309">← OH⁻</text>
+    <text x="86" y="152" text-anchor="middle" font-weight="700" fill="#047857">Anode</text>
+    <text x="86" y="166" text-anchor="middle" fill="#047857">(−)</text>
+    <text x="274" y="152" text-anchor="middle" font-weight="700" fill="#b91c1c">Cathode</text>
+    <text x="274" y="166" text-anchor="middle" fill="#b91c1c">(+)</text>
+    <text x="255" y="206" text-anchor="middle" fill="#334155">2H₂ + O₂ → 2H₂O</text>
+  </g>
+</svg>

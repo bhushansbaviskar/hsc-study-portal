@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Vector dot product projection and cross product parallelogram area">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Dot Product Projection &amp; Cross Product Area</text>
+    <!-- Left panel: Dot product projection -->
+    <text x="90" y="40" text-anchor="middle" font-weight="700" fill="#1d4ed8">Dot Product (a · b)</text>
+    <!-- Base vector b -->
+    <line x1="28" y1="152" x2="156" y2="152" stroke="#0f172a" stroke-width="2.4"/>
+    <polygon points="162,152 152,147 152,157" fill="#0f172a"/>
+    <!-- Vector a -->
+    <line x1="28" y1="152" x2="112" y2="74" stroke="#1d4ed8" stroke-width="2.4"/>
+    <polygon points="116,70 106,73 113,80" fill="#1d4ed8"/>
+    <!-- Perpendicular drop -->
+    <line x1="112" y1="74" x2="112" y2="152" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <!-- Highlighted projection segment -->
+    <line x1="28" y1="156" x2="112" y2="156" stroke="#b91c1c" stroke-width="4"/>
+    <path d="M 54 152 A 26 26 0 0 0 48 134" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="58" y="142" font-weight="700" fill="#b91c1c">θ</text>
+    <text x="64" y="102" font-weight="700" fill="#1d4ed8">a</text>
+    <text x="148" y="144" font-weight="700">b</text>
+    <text x="70" y="176" text-anchor="middle" font-weight="700" fill="#b91c1c">|a| cos θ</text>
+    <text x="90" y="198" text-anchor="middle" fill="#334155">a · b = |a||b| cos θ</text>
+    <!-- Divider -->
+    <line x1="180" y1="34" x2="180" y2="206" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <!-- Right panel: Cross product parallelogram -->
+    <text x="270" y="40" text-anchor="middle" font-weight="700" fill="#047857">Cross Product (a × b)</text>
+    <!-- Parallelogram -->
+    <polygon points="204,154 294,154 334,110 244,110" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+    <!-- Normal vector a x b pointing up -->
+    <line x1="204" y1="154" x2="204" y2="62" stroke="#7c3aed" stroke-width="2.6"/>
+    <polygon points="204,56 199,66 209,66" fill="#7c3aed"/>
+    <!-- Right angle marker -->
+    <polyline points="204,144 214,144 214,154" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="212" y="72" font-weight="700" fill="#7c3aed">a × b (⊥)</text>
+    <text x="268" y="138" text-anchor="middle" font-weight="700" fill="#047857">Area = |a×b|</text>
+    <text x="252" y="170" font-weight="700">b</text>
+    <text x="218" y="128" font-weight="700" fill="#047857">a</text>
+    <text x="270" y="198" text-anchor="middle" fill="#334155">|a×b| = |a||b| sin θ</text>
+  </g>
+</svg>

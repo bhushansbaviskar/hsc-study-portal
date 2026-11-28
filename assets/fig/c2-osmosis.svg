@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Osmosis and osmotic pressure across a semipermeable membrane">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Osmosis &amp; Osmotic Pressure (π)</text>
+    <!-- Left liquid (Pure solvent) -->
+    <rect x="44" y="114" width="134" height="74" fill="#dbeafe"/>
+    <!-- Right liquid (Solution, higher level) -->
+    <rect x="182" y="68" width="134" height="120" fill="#e0e7ff"/>
+    <!-- Solute particles in solution -->
+    <circle cx="208" cy="96" r="3.5" fill="#4338ca"/>
+    <circle cx="242" cy="112" r="3.5" fill="#4338ca"/>
+    <circle cx="282" cy="92" r="3.5" fill="#4338ca"/>
+    <circle cx="222" cy="142" r="3.5" fill="#4338ca"/>
+    <circle cx="264" cy="154" r="3.5" fill="#4338ca"/>
+    <circle cx="295" cy="134" r="3.5" fill="#4338ca"/>
+    <!-- Tank walls -->
+    <polyline points="44,44 44,188 316,188 316,44" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+    <!-- Semipermeable membrane -->
+    <line x1="180" y1="48" x2="180" y2="188" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6 4"/>
+    <!-- Piston applying osmotic pressure -->
+    <rect x="190" y="60" width="118" height="8" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+    <line x1="249" y1="30" x2="249" y2="57" stroke="#b91c1c" stroke-width="2.5"/>
+    <polygon points="249,60 244,51 254,51" fill="#b91c1c"/>
+    <!-- Solvent flow arrow across SPM -->
+    <line x1="142" y1="152" x2="210" y2="152" stroke="#0369a1" stroke-width="2.5"/>
+    <polygon points="215,152 205,147 205,157" fill="#0369a1"/>
+    <!-- Height difference h -->
+    <line x1="322" y1="68" x2="334" y2="68" stroke="#334155" stroke-width="1.5"/>
+    <line x1="322" y1="114" x2="334" y2="114" stroke="#334155" stroke-width="1.5"/>
+    <line x1="328" y1="68" x2="328" y2="114" stroke="#334155" stroke-width="1.5"/>
+    <!-- Labels -->
+    <text x="110" y="106" text-anchor="middle" font-weight="600" fill="#0369a1">Pure Solvent</text>
+    <text x="249" y="42" text-anchor="start" dx="10" font-weight="700" fill="#b91c1c">π = CRT</text>
+    <text x="249" y="84" text-anchor="middle" font-weight="600" fill="#4338ca">Solution</text>
+    <text x="180" y="206" text-anchor="middle" font-weight="700" fill="#b91c1c">Semipermeable Membrane (SPM)</text>
+    <text x="112" y="142" text-anchor="middle" fill="#0369a1">Solvent flow</text>
+    <text x="342" y="95" font-weight="700">h</text>
+  </g>
+</svg>

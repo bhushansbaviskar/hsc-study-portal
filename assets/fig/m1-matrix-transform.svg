@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="2x2 matrix linear transformation area scaling and inverse">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">2×2 Matrix Scaling &amp; Inverse (A⁻¹)</text>
+    <!-- Left grid: Unit square -->
+    <line x1="28" y1="168" x2="132" y2="168" stroke="#64748b" stroke-width="1.6"/>
+    <line x1="42" y1="54" x2="42" y2="180" stroke="#64748b" stroke-width="1.6"/>
+    <rect x="42" y="108" width="60" height="60" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="72" y="142" text-anchor="middle" font-weight="700" fill="#1d4ed8">Area = 1</text>
+    <text x="102" y="182" text-anchor="middle">î(1,0)</text>
+    <text x="42" y="98" text-anchor="middle">ĵ(0,1)</text>
+    <!-- Forward & Inverse arrows -->
+    <path d="M 134 94 Q 178 72 216 94" fill="none" stroke="#047857" stroke-width="2.2"/>
+    <polygon points="220,96 211,96 215,88" fill="#047857"/>
+    <text x="176" y="74" text-anchor="middle" font-weight="700" fill="#047857">A (|A| ≠ 0)</text>
+    <path d="M 218 144 Q 178 166 138 144" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <polygon points="134,142 143,142 139,150" fill="#b91c1c"/>
+    <text x="176" y="172" text-anchor="middle" font-weight="700" fill="#b91c1c">A⁻¹ = adj(A)/|A|</text>
+    <!-- Right grid: Transformed parallelogram -->
+    <line x1="226" y1="168" x2="346" y2="168" stroke="#64748b" stroke-width="1.6"/>
+    <line x1="238" y1="42" x2="238" y2="180" stroke="#64748b" stroke-width="1.6"/>
+    <polygon points="238,168 312,148 338,76 264,96" fill="#dcfce7" stroke="#047857" stroke-width="2.2"/>
+    <text x="288" y="122" text-anchor="middle" font-weight="700" fill="#047857">Area = |det A|</text>
+    <text x="322" y="160" text-anchor="middle" fill="#047857">Aî</text>
+    <text x="262" y="86" text-anchor="middle" fill="#047857">Aĵ</text>
+    <!-- Footer -->
+    <text x="180" y="206" text-anchor="middle" fill="#334155">Non-singular (|A| ≠ 0) ⇔ Inverse A⁻¹ exists · A·A⁻¹ = I</text>
+  </g>
+</svg>

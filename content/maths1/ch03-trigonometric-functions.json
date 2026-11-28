@@ -20,7 +20,9 @@
       "sections": [
         "3.1 Trigonometric Equations and their Solutions"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1f7aol2NjQk00opPecdW-oWVuQhT-3S65/view",
+      "pageRange": "65–76"
     },
     {
       "id": "s02",
@@ -32,7 +34,9 @@
         "3.2.1 Polar Coordinates",
         "3.2.4 Sine, Cosine & Projection Rules"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Lw4EmCDGNKmVxu5vUX5t0E2efmg1VhF8/view",
+      "pageRange": "76–89"
     },
     {
       "id": "s03",
@@ -42,7 +46,9 @@
       "sections": [
         "3.3 Inverse Trigonometric Functions"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1oPerqw0Y-bqT87qaObdMt6ZGv1Zu1Rc-/view",
+      "pageRange": "89–111"
     }
   ],
   "formulas": [
@@ -171,5 +177,6 @@
   "number": 3,
   "printedPages": "65–111",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1bTvU9MgNYhiBIOSFLxXQV2MTPMxTIYx1/view"
 }

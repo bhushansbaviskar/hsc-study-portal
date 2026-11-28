@@ -22,7 +22,9 @@
         "7.2 Discrete Random Variable & PMF",
         "7.3 Expected Value and Variance"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Q_thmrcj_Vc1Hf_mcgNVkHOUyskMQCag/view",
+      "pageRange": "219–235"
     },
     {
       "id": "s02",
@@ -32,7 +34,9 @@
       "sections": [
         "7.4 Continuous Random Variable & PDF"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1SsmaY_Hfcs8rBXOmGzYcQOmfjE66LkOO/view",
+      "pageRange": "235–244"
     }
   ],
   "formulas": [
@@ -101,5 +105,6 @@
   "number": 7,
   "printedPages": "219–244",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1Nabp8lw6cucmfv-UqmswI94QpDlqjXFa/view"
 }

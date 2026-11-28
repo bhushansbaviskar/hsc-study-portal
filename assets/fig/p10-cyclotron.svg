@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Cyclotron Dees, spiral ion trajectory in uniform magnetic field and AC oscillator">
+  <defs>
+    <marker id="arr-ion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Left Dee D1 (center x=142, y=104, R=74) -->
+  <path d="M 134 30 A 74 74 0 0 0 134 178 Z" fill="#eef2ff" stroke="#1e1b4b" stroke-width="2.2"/>
+  <!-- Right Dee D2 -->
+  <path d="M 150 30 A 74 74 0 0 1 150 178 Z" fill="#ecfdf5" stroke="#1e1b4b" stroke-width="2.2"/>
+  <!-- Magnetic field B symbols (into page: ⊗) -->
+  <g stroke="#4f46e5" stroke-width="1.3" fill="none" opacity="0.65">
+    <circle cx="92" cy="64" r="5"/><line x1="89" y1="61" x2="95" y2="67"/><line x1="95" y1="61" x2="89" y2="67"/>
+    <circle cx="92" cy="144" r="5"/><line x1="89" y1="141" x2="95" y2="147"/><line x1="95" y1="141" x2="89" y2="147"/>
+    <circle cx="192" cy="64" r="5"/><line x1="189" y1="61" x2="195" y2="67"/><line x1="195" y1="61" x2="189" y2="67"/>
+    <circle cx="192" cy="144" r="5"/><line x1="189" y1="141" x2="195" y2="147"/><line x1="195" y1="141" x2="189" y2="147"/>
+  </g>
+  <!-- Ion source at center -->
+  <circle cx="142" cy="104" r="4" fill="#d97706"/>
+  <!-- Expanding semicircular spiral path -->
+  <path d="M 142 104
+           L 150 104 A 10 10 0 0 1 150 124 L 134 124
+           A 18 18 0 0 1 134 88 L 150 88
+           A 28 28 0 0 1 150 144 L 134 144
+           A 38 38 0 0 1 134 68 L 150 68
+           A 48 48 0 0 1 150 164 L 134 164
+           A 58 58 0 0 1 134 48 L 150 48
+           A 66 66 0 0 1 216 114 L 248 148"
+        fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-ion)"/>
+  <!-- Deflector plate -->
+  <path d="M 218 102 Q 230 118 242 132" fill="none" stroke="#d97706" stroke-width="3"/>
+  <!-- High frequency AC oscillator connected to Dees -->
+  <polyline points="116,174 116,200 132,200" fill="none" stroke="#1e1b4b" stroke-width="1.8"/>
+  <polyline points="168,174 168,200 152,200" fill="none" stroke="#1e1b4b" stroke-width="1.8"/>
+  <circle cx="142" cy="200" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <path d="M 136 200 Q 139 194 142 200 T 148 200" fill="none" stroke="#1e1b4b" stroke-width="1.6"/>
+  <!-- Labels -->
+  <text x="68" y="108" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="13" font-weight="700">D₁</text>
+  <text x="196" y="108" fill="#059669" font-family="system-ui,sans-serif" font-size="13" font-weight="700">D₂</text>
+  <text x="15" y="24" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">B ⊗ (into page)</text>
+  <text x="176" y="205" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">HF AC Oscillator</text>
+  <text x="242" y="164" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Exit beam</text>
+  <!-- Formula card -->
+  <rect x="236" y="22" width="114" height="72" rx="6" fill="#f8fafc" stroke="#1e1b4b" stroke-width="1.2"/>
+  <text x="244" y="42" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">f_c = qB / 2πm</text>
+  <text x="244" y="62" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">K_m = q²B²R²/2m</text>
+  <text x="244" y="82" fill="#059669" font-family="system-ui,sans-serif" font-size="12">r = mv / qB</text>
+</svg>

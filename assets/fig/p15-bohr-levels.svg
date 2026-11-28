@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Bohr hydrogen atom energy levels showing Lyman, Balmer and Paschen spectral series">
+  <defs>
+    <marker id="arr-uv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-vis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-ir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Energy levels horizontal lines -->
+  <!-- n=inf (0 eV) at y=24 -->
+  <line x1="60" y1="24" x2="290" y2="24" stroke="#1e1b4b" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <!-- n=4 (-0.85 eV) at y=46 -->
+  <line x1="60" y1="46" x2="290" y2="46" stroke="#1e1b4b" stroke-width="1.8"/>
+  <!-- n=3 (-1.51 eV) at y=74 -->
+  <line x1="60" y1="74" x2="290" y2="74" stroke="#1e1b4b" stroke-width="1.8"/>
+  <!-- n=2 (-3.40 eV) at y=118 -->
+  <line x1="60" y1="118" x2="290" y2="118" stroke="#1e1b4b" stroke-width="2"/>
+  <!-- n=1 (-13.6 eV) at y=194 -->
+  <line x1="60" y1="194" x2="290" y2="194" stroke="#1e1b4b" stroke-width="2.4"/>
+
+  <!-- Left labels: n values -->
+  <g fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">
+    <text x="16" y="28">n = ∞</text>
+    <text x="16" y="50">n = 4</text>
+    <text x="16" y="78">n = 3</text>
+    <text x="16" y="122">n = 2</text>
+    <text x="16" y="198">n = 1</text>
+  </g>
+  <!-- Right labels: Energy values -->
+  <g fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12">
+    <text x="296" y="28">0 eV</text>
+    <text x="296" y="50">−0.85 eV</text>
+    <text x="296" y="78">−1.51 eV</text>
+    <text x="296" y="122">−3.40 eV</text>
+    <text x="296" y="198">−13.6 eV</text>
+  </g>
+
+  <!-- Lyman Series (UV): transitions ending at n=1 -->
+  <line x1="88" y1="118" x2="88" y2="190" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-uv)"/>
+  <line x1="106" y1="74" x2="106" y2="190" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-uv)"/>
+  <line x1="124" y1="46" x2="124" y2="190" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-uv)"/>
+  <text x="72" y="212" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Lyman (UV)</text>
+
+  <!-- Balmer Series (Visible): transitions ending at n=2 -->
+  <line x1="176" y1="74" x2="176" y2="114" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-vis)"/>
+  <line x1="194" y1="46" x2="194" y2="114" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-vis)"/>
+  <line x1="212" y1="24" x2="212" y2="114" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-vis)"/>
+  <text x="156" y="136" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Balmer (Vis)</text>
+
+  <!-- Paschen Series (IR): transitions ending at n=3 -->
+  <line x1="252" y1="46" x2="252" y2="70" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-ir)"/>
+  <line x1="270" y1="24" x2="270" y2="70" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-ir)"/>
+  <text x="228" y="92" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Paschen (IR)</text>
+
+  <!-- Formula tag -->
+  <text x="168" y="176" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">E_n = −13.6 / n² eV</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Bernoulli's principle and equation of continuity in a narrowing flow tube">
+  <defs>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Reference datum line -->
+  <line x1="20" y1="196" x2="340" y2="196" stroke="#1e1b4b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="155" y="212" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12">Reference level (h = 0)</text>
+  <!-- Flow tube outline -->
+  <path d="M 48 110 C 125 110, 165 65, 290 65 L 290 95 C 175 95, 135 162, 48 162 Z" fill="#eef2ff" stroke="#1e1b4b" stroke-width="2.2"/>
+  <!-- Cross section A1 (wide, low) -->
+  <ellipse cx="48" cy="136" rx="10" ry="26" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2"/>
+  <!-- Cross section A2 (narrow, high) -->
+  <ellipse cx="290" cy="80" rx="7" ry="15" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+  <!-- Streamlines -->
+  <path d="M 55 124 C 130 124, 175 74, 286 74" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 55 136 C 135 136, 180 80, 286 80" fill="none" stroke="#4f46e5" stroke-width="1.6"/>
+  <path d="M 55 148 C 140 148, 185 86, 286 86" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- Velocity arrows -->
+  <line x1="72" y1="136" x2="112" y2="136" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-indigo)"/>
+  <line x1="296" y1="80" x2="342" y2="80" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <!-- Height markers -->
+  <line x1="48" y1="164" x2="48" y2="196" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <line x1="290" y1="97" x2="290" y2="196" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <!-- Labels -->
+  <text x="14" y="132" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">A₁</text>
+  <text x="14" y="148" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12">P₁</text>
+  <text x="76" y="126" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">v₁</text>
+  <text x="54" y="185" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">h₁</text>
+  <text x="275" y="54" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">A₂, P₂</text>
+  <text x="312" y="72" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">v₂ &gt; v₁</text>
+  <text x="296" y="152" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">h₂</text>
+  <!-- Formula banner -->
+  <rect x="20" y="12" width="230" height="32" rx="6" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.2"/>
+  <text x="30" y="32" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">P + ½ρv² + ρgh = const  |  A₁v₁ = A₂v₂</text>
+</svg>

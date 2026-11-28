@@ -22,7 +22,9 @@
         "2.4 Solubility & Henry's Law",
         "2.5 Vapour Pressure & Raoult's Law"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1-q_g6nreI6jPnoKxnxQxCrQZ9461VpYb/view",
+      "pageRange": "28–33"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "2.7 Vapour Pressure Lowering",
         "2.8 Boiling Point Elevation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/18DZJrx6fxqnR1bBr7Vm32SQTwmURmK0e/view",
+      "pageRange": "33–38"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "2.10 Osmotic Pressure",
         "2.10.6 Reverse Osmosis"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1GABo4c1QstUAlm4Z3a76AiKpA0Yhn8k3/view",
+      "pageRange": "38–42"
     },
     {
       "id": "s04",
@@ -57,7 +63,9 @@
         "2.11 Colligative Properties of Electrolytes",
         "2.11.2 van't Hoff Factor"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1OMDQROW6KVtaiZ11SVxibWXRmemrpqPj/view",
+      "pageRange": "42–46"
     }
   ],
   "formulas": [
@@ -225,5 +233,6 @@
   "number": 2,
   "printedPages": "28–46",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1SOug_cdhMtV45_YF8Rk-FU1BkHW9EOeJ/view"
 }

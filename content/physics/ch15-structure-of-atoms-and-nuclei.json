@@ -22,7 +22,9 @@
         "15.4 Rutherford Model",
         "15.6 Bohr's Atomic Model"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1zZDRGjDw3ZflOkCKu0PqutVpjgcNnGJs/view",
+      "pageRange": "324–330"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "15.6.3 Hydrogen Spectrum",
         "15.6.4 De Broglie's Explanation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1-HLEUWKhEBqX72ta_kzFLn8jBLR1q-7V/view",
+      "pageRange": "330–333"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "15.9 Radioactive Decays",
         "15.10 Law of Radioactive Decay"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1RpNwJs-iaUX0zruXGVAfguSChY99TERa/view",
+      "pageRange": "333–343"
     }
   ],
   "formulas": [
@@ -160,5 +166,6 @@
   "number": 15,
   "printedPages": "324–343",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1eU096sLvSOtRNm3QAf2ZAagCr5v6EuXZ/view"
 }

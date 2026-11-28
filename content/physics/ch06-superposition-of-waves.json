@@ -21,7 +21,9 @@
         "6.2 Progressive Wave",
         "6.3 Reflection of Waves"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Eyzl1Hi3UaHajq7_i5CNtw1yb9a7Tswm/view",
+      "pageRange": "131–135"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "6.5 Stationary Waves",
         "6.5.4 Comparison of Progressive and Stationary Waves"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1i5pSv1wlHUe3rKA_A18zCeMl0sAhHbIt/view",
+      "pageRange": "135–141"
     },
     {
       "id": "s03",
@@ -44,7 +48,9 @@
         "6.6 Free and Forced Vibrations",
         "6.7 Harmonics and Overtones"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1gJoPZBNuhwn1jBMQeki0Jamp7ikSGa1m/view",
+      "pageRange": "141–142"
     },
     {
       "id": "s04",
@@ -57,7 +63,9 @@
         "6.7.3 Open Pipe",
         "6.7.4 Practical Determination of End Correction"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Qi2tMvmH1RQ09-LePmxn0N0w73GRqxXt/view",
+      "pageRange": "142–146"
     },
     {
       "id": "s05",
@@ -69,7 +77,9 @@
         "6.7.6 Laws of a Vibrating String",
         "6.8 Sonometer"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1aOYD2G5WBepQ6N6BIVGVJC39nFNhrV8K/view",
+      "pageRange": "146–150"
     },
     {
       "id": "s06",
@@ -81,7 +91,9 @@
         "6.10 Characteristics of Sound",
         "6.11 Musical Instruments"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1JMvzncdiCrfHM-0nwHhTmM-gIgilhSTk/view",
+      "pageRange": "150–157"
     }
   ],
   "formulas": [
@@ -246,5 +258,6 @@
   "number": 6,
   "printedPages": "131–157",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1ZLjR-uXluUNSZ8IYrnUbyT_0NaIZX3Ha/view"
 }

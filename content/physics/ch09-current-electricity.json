@@ -22,7 +22,9 @@
         "9.2.1 Current Law",
         "9.2.2 Voltage Law"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1MPMI6FA0z1mF311HZZ5JUSJzwMP_BvU4/view",
+      "pageRange": "214–217"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "9.3 Wheatstone Bridge",
         "9.3.1 Metre Bridge"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1cAetRdZwm5w-y3wSocOKXQfR9qYRteit/view",
+      "pageRange": "217–220"
     },
     {
       "id": "s03",
@@ -45,7 +49,9 @@
         "9.4.2 Uses of Potentiometer",
         "9.4.3 Advantages over Voltmeter"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1zcUBqvjaCzcXQfkNuso52vO6LCwCGvCY/view",
+      "pageRange": "220–224"
     },
     {
       "id": "s04",
@@ -57,7 +63,9 @@
         "9.5.1 Galvanometer as an Ammeter",
         "9.5.2 Galvanometer as a Voltmeter"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1RnBeLyFwSgrMmoKoGEpgejVLlUO_ACK_/view",
+      "pageRange": "224–229"
     }
   ],
   "formulas": [
@@ -223,5 +231,6 @@
   "number": 9,
   "printedPages": "214–229",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1b1pSQjuZAyddnDvBiMb7Ak8zTNfcj8pv/view"
 }

@@ -22,7 +22,9 @@
         "14.2.2 Experimental Observations",
         "14.2.3 Failure of Wave Theory"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Ze3kfosVbcgez40HNVZmzboeQ7kyYbOG/view",
+      "pageRange": "306–311"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "14.3 Wave-Particle Duality of EM Radiation",
         "14.4 Photo Cell"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1CE40_rWGMp33Ik9_wLOJcvgnwR7g6808/view",
+      "pageRange": "311–315"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "14.6 Davisson and Germer Experiment",
         "14.7 Wave-Particle Duality of Matter"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1-1v4vOs8ijmTjcNqawQUypFtAE8EDYEE/view",
+      "pageRange": "315–323"
     }
   ],
   "formulas": [
@@ -126,5 +132,6 @@
   "number": 14,
   "printedPages": "306–323",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1ChbUN6Ht0DGmnYTNJfVsQ0lFz25IS5qo/view"
 }

@@ -22,7 +22,9 @@
         "6.2 Order and Degree",
         "6.3 Formation of DE"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1KX1v1ZQg7mQTzUFGHOlGJ2jaSitI_Ama/view",
+      "pageRange": "191–198"
     },
     {
       "id": "s02",
@@ -35,7 +37,9 @@
         "6.4.2 Homogeneous DE",
         "6.4.3 Linear DE"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Z8sxUuzkL3DoB-oY_tW0JSECAE1zuajJ/view",
+      "pageRange": "198–212"
     },
     {
       "id": "s03",
@@ -45,7 +49,9 @@
       "sections": [
         "6.5 Applications of Differential Equations"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1hGkhPovF5chQ2NL4dce2ku-csa5wz6cn/view",
+      "pageRange": "212–218"
     }
   ],
   "formulas": [
@@ -127,5 +133,6 @@
   "number": 6,
   "printedPages": "191–218",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1JOrWVdx6w1PcSBHJQjITwGJkBBQjpkIu/view"
 }

@@ -21,7 +21,9 @@
         "4.1 Definite Integral",
         "4.2 Properties of Definite Integrals"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1y87taNrwjDC_UoRMRvOz9vfjxJWZBLpg/view",
+      "pageRange": "151–170"
     },
     {
       "id": "s02",
@@ -31,7 +33,9 @@
       "sections": [
         "4.2 Properties (continued)"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1l9zhgeAYi92K0D4lcKTJNBwaS2LmqXhq/view",
+      "pageRange": "170–177"
     }
   ],
   "formulas": [
@@ -126,5 +130,6 @@
   "number": 4,
   "printedPages": "151–177",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1XjCDhpUSNOLUkWmemGSOSUNs6uipzuSj/view"
 }

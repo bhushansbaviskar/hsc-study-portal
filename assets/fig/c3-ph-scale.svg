@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="pH scale, acidic buffer zone, and Ostwald dilution curve">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">pH Scale, Buffer Zone &amp; Ostwald Dilution</text>
+    <!-- pH color bar -->
+    <rect x="26" y="34" width="66" height="22" fill="#ef4444" rx="2"/>
+    <rect x="92" y="34" width="66" height="22" fill="#f59e0b"/>
+    <rect x="158" y="34" width="44" height="22" fill="#10b981"/>
+    <rect x="202" y="34" width="66" height="22" fill="#0284c7"/>
+    <rect x="268" y="34" width="66" height="22" fill="#7c3aed" rx="2"/>
+    <!-- Bar labels -->
+    <text x="58" y="49" text-anchor="middle" fill="#ffffff" font-weight="700">Acidic</text>
+    <text x="180" y="49" text-anchor="middle" fill="#ffffff" font-weight="700">7</text>
+    <text x="300" y="49" text-anchor="middle" fill="#ffffff" font-weight="700">Basic</text>
+    <!-- Scale numbers -->
+    <text x="26" y="70" text-anchor="middle">0</text>
+    <text x="114" y="70" text-anchor="middle" font-weight="700" fill="#b45309">4.74</text>
+    <text x="180" y="70" text-anchor="middle" font-weight="700" fill="#047857">Neutral</text>
+    <text x="334" y="70" text-anchor="middle">14</text>
+    <!-- Buffer zone bracket -->
+    <rect x="92" y="76" width="46" height="18" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" rx="3"/>
+    <text x="115" y="89" text-anchor="middle" font-weight="700" fill="#b45309">Buffer</text>
+    <text x="148" y="90" fill="#334155">pH = pKₐ + log([Salt]/[Acid])</text>
+    <!-- Ostwald dilution mini graph -->
+    <line x1="46" y1="112" x2="46" y2="192" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="46" y1="192" x2="210" y2="192" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="46" y1="122" x2="205" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M 48 188 Q 78 134 202 125" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="36" y="126" text-anchor="end">1</text>
+    <text x="32" y="156" text-anchor="middle" font-weight="700" fill="#1d4ed8">α</text>
+    <text x="128" y="208" text-anchor="middle">Dilution (V = 1/C) →</text>
+    <!-- Formula box -->
+    <rect x="220" y="120" width="124" height="68" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" rx="5"/>
+    <text x="282" y="140" text-anchor="middle" font-weight="700" fill="#1d4ed8">Ostwald's Law</text>
+    <text x="282" y="160" text-anchor="middle" font-weight="700">α = √(Kₐ / C)</text>
+    <text x="282" y="178" text-anchor="middle" fill="#334155">pH + pOH = 14</text>
+  </g>
+</svg>

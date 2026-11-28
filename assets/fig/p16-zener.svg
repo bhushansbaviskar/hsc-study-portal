@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Zener diode voltage regulator circuit in reverse breakdown">
+  <defs>
+    <marker id="arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Top rail and bottom rail -->
+  <line x1="48" y1="62" x2="108" y2="62" stroke="#1e1b4b" stroke-width="2.2"/>
+  <line x1="168" y1="62" x2="300" y2="62" stroke="#1e1b4b" stroke-width="2.2"/>
+  <line x1="48" y1="168" x2="300" y2="168" stroke="#1e1b4b" stroke-width="2.2"/>
+
+  <!-- Unregulated DC input terminals (left) -->
+  <circle cx="48" cy="62" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="48" cy="168" r="4.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+  <text x="20" y="66" fill="#dc2626" font-family="system-ui,sans-serif" font-size="13" font-weight="700">+</text>
+  <text x="20" y="172" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="14" font-weight="700">−</text>
+  <text x="14" y="108" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V_in</text>
+  <text x="10" y="124" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12">(Unreg.)</text>
+
+  <!-- Series Current-Limiting Resistor R_s -->
+  <rect x="108" y="50" width="60" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="128" y="42" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">R_s</text>
+  <!-- Total current I arrow -->
+  <line x1="66" y1="50" x2="96" y2="50" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-i)"/>
+  <text x="76" y="44" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I</text>
+
+  <!-- Node junction at x=212 -->
+  <circle cx="212" cy="62" r="3.5" fill="#1e1b4b"/>
+  <circle cx="212" cy="168" r="3.5" fill="#1e1b4b"/>
+
+  <!-- Zener Diode in Reverse Bias (cathode at top rail, anode at bottom rail) -->
+  <line x1="212" y1="62" x2="212" y2="96" stroke="#1e1b4b" stroke-width="2.2"/>
+  <line x1="212" y1="128" x2="212" y2="168" stroke="#1e1b4b" stroke-width="2.2"/>
+  <!-- Triangle pointing UP (reverse biased) -->
+  <polygon points="198,128 226,128 212,98" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2"/>
+  <!-- Z-shaped Zener cathode bar -->
+  <polyline points="194,92 200,98 224,98 230,104" fill="none" stroke="#4f46e5" stroke-width="2.4"/>
+  <!-- Zener current I_Z arrow -->
+  <line x1="202" y1="72" x2="202" y2="88" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-i)"/>
+  <text x="172" y="86" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I_Z</text>
+  <text x="150" y="122" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Zener (V_Z)</text>
+
+  <!-- Load Resistor R_L in parallel at x=300 -->
+  <line x1="300" y1="62" x2="300" y2="86" stroke="#1e1b4b" stroke-width="2.2"/>
+  <rect x="288" y="86" width="24" height="58" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <line x1="300" y1="144" x2="300" y2="168" stroke="#1e1b4b" stroke-width="2.2"/>
+  <!-- Load current I_L arrow -->
+  <line x1="248" y1="50" x2="278" y2="50" stroke="#059669" stroke-width="2" marker-end="url(#arr-i)"/>
+  <text x="256" y="44" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I_L</text>
+  <text x="318" y="112" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">R_L</text>
+  <text x="316" y="130" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V_out</text>
+  <text x="316" y="145" fill="#059669" font-family="system-ui,sans-serif" font-size="12">= V_Z</text>
+
+  <!-- Bottom formula bar -->
+  <text x="58" y="202" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I = I_Z + I_L  |  V_out = V_Z (constant in breakdown)</text>
+</svg>

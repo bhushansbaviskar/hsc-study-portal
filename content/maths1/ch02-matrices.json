@@ -21,7 +21,9 @@
         "2.1 Elementary Transformations",
         "2.2 Inverse of a Matrix"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1D4Kz0lfm4Kxa5N9-04mQ-_Wzoj7EUViv/view",
+      "pageRange": "36–44"
     },
     {
       "id": "s02",
@@ -32,7 +34,9 @@
         "2.2.2 Adjoint Method",
         "2.3 Application of Matrices (Inversion & Reduction)"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1rWX-Az0nHWRCMWtb6qZwLf_ly9g2E7pR/view",
+      "pageRange": "44–64"
     }
   ],
   "formulas": [
@@ -104,5 +108,6 @@
   "number": 2,
   "printedPages": "36–64",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1DMvNwRYEfypjth97Y6ubAXQrHQhe5d5d/view"
 }

@@ -22,7 +22,9 @@
         "3.3 Acids and Bases",
         "3.4.2 Ostwald's Dilution Law"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/13XFsQPld10DkIC5I5B7XjBAEcKfovnre/view",
+      "pageRange": "47–51"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "3.6 pH Scale",
         "3.6.1 Relationship between pH and pOH"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1vituoWuDl3I1FXNPWL-xYHNWE4Qu1Kb6/view",
+      "pageRange": "51–53"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "3.8 Buffer Solutions",
         "3.8.2 Buffer Action"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1BMjudn5w9-rC0P5y33TCfSLWx-hV6SXb/view",
+      "pageRange": "53–58"
     },
     {
       "id": "s04",
@@ -57,7 +63,9 @@
         "3.9 Solubility Product",
         "3.10 Common Ion Effect"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1TvDPUif_xNuikfLs-0DcqKsSUdPrCC5J/view",
+      "pageRange": "58–62"
     }
   ],
   "formulas": [
@@ -219,5 +227,6 @@
   "number": 3,
   "printedPages": "47–62",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1hXjks0NuAebiLy7Yf3b0w9qeZKDCJWq8/view"
 }

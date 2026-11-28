@@ -22,7 +22,9 @@
         "13.3 Average and RMS Values",
         "13.4 Phasors"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1NRsgAhfR7yH22lIfNcvvZMmTo590tRky/view",
+      "pageRange": "288–291"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "13.5 Different Types of AC Circuits",
         "13.5.4 Series LCR Circuit"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1y6tvZYbkWOX0-X6ngR02sX1eiI7OueAL/view",
+      "pageRange": "291–298"
     },
     {
       "id": "s03",
@@ -44,7 +48,9 @@
         "13.6 Power in AC Circuit",
         "13.7 LC Oscillations"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1XXFA7Z9wW-hOkgJYgq5F6LU6FIEppXjI/view",
+      "pageRange": "298–300"
     },
     {
       "id": "s04",
@@ -56,7 +62,9 @@
         "13.9 Sharpness of Resonance: Q factor",
         "13.10 Choke Coil"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1XAZpV6D8EJLQB2ShPhzRwQkkkRhZxcLj/view",
+      "pageRange": "300–305"
     }
   ],
   "formulas": [
@@ -176,5 +184,6 @@
   "number": 13,
   "printedPages": "288–305",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1qOc2ga6E8O-dtcfW3cB9EuSnWnC-7dAi/view"
 }

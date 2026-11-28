@@ -22,7 +22,9 @@
         "11.3 Origin of Magnetism in Materials",
         "11.3.1 Magnetic Moment of an Electron"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1i2IVw_unQJTp3lxVTK-ZYQcw6zb6Q-WS/view",
+      "pageRange": "251–254"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "11.4 Magnetization and Magnetic Intensity",
         "11.5 Magnetic Properties of Materials"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1GFWEV-PlBYUSvkFRQGGgNQ0DtuxWuqpV/view",
+      "pageRange": "254–256"
     },
     {
       "id": "s03",
@@ -47,7 +51,9 @@
         "11.6 Hysteresis",
         "11.7 Permanent Magnet and Electromagnet"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1VAYgYvgY2gvZlocm84CoMRK9I8iltEsl/view",
+      "pageRange": "256–264"
     }
   ],
   "formulas": [
@@ -154,5 +160,6 @@
   "number": 11,
   "printedPages": "251–264",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/14YD7MZ10zkJdTcfK3Rl5sAOzNScn0P8v/view"
 }

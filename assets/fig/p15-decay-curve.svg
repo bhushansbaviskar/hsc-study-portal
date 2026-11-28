@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Exponential radioactive decay curve N(t) = N0 exp(-lambda t) and half-life T1/2">
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Axes (origin at 58, 184) -->
+  <line x1="58" y1="184" x2="342" y2="184" stroke="#1e1b4b" stroke-width="2"/>
+  <line x1="58" y1="184" x2="58" y2="18" stroke="#1e1b4b" stroke-width="2"/>
+  <polygon points="342,184 334,180 334,188" fill="#1e1b4b"/>
+  <polygon points="58,18 54,26 62,26" fill="#1e1b4b"/>
+  <!-- Key coordinates:
+       N0 = 144px height -> y = 40 at t = 0 (x = 58)
+       N0/2 -> y = 112 at t = T (x = 128)
+       N0/4 -> y = 148 at t = 2T (x = 198)
+       N0/8 -> y = 166 at t = 3T (x = 268)
+       N0/16 -> y = 175 at t = 4T (x = 328) -->
+  <!-- Shaded area under curve -->
+  <path d="M 58 40 C 86 78, 108 98, 128 112 C 154 130, 176 140, 198 148 C 224 157, 246 162, 268 166 C 292 170, 310 173, 330 176 L 330 184 L 58 184 Z" fill="#eef2ff" opacity="0.7"/>
+  <!-- Exponential decay curve -->
+  <path d="M 58 40 C 86 78, 108 98, 128 112 C 154 130, 176 140, 198 148 C 224 157, 246 162, 268 166 C 292 170, 310 173, 330 176" fill="none" stroke="#4f46e5" stroke-width="2.8"/>
+  <!-- Dashed drop lines for half-lives -->
+  <line x1="58" y1="112" x2="128" y2="112" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="128" y1="112" x2="128" y2="184" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="58" y1="148" x2="198" y2="148" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="198" y1="148" x2="198" y2="184" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="58" y1="166" x2="268" y2="166" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="268" y1="166" x2="268" y2="184" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Points -->
+  <circle cx="58" cy="40" r="4.5" fill="#1e1b4b"/>
+  <circle cx="128" cy="112" r="4.5" fill="#dc2626"/>
+  <circle cx="198" cy="148" r="4.5" fill="#059669"/>
+  <circle cx="268" cy="166" r="4.5" fill="#d97706"/>
+  <!-- Y-axis labels -->
+  <text x="30" y="44" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">N₀</text>
+  <text x="20" y="116" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">N₀/2</text>
+  <text x="20" y="152" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">N₀/4</text>
+  <text x="20" y="170" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">N₀/8</text>
+  <!-- X-axis labels -->
+  <text x="114" y="202" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">T₁/₂</text>
+  <text x="182" y="202" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">2T₁/₂</text>
+  <text x="252" y="202" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">3T₁/₂</text>
+  <text x="312" y="202" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Time t</text>
+  <!-- Formula card -->
+  <rect x="176" y="24" width="166" height="66" rx="6" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.3"/>
+  <text x="186" y="44" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">N(t) = N₀ e^(−λt)</text>
+  <text x="186" y="64" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">T₁/₂ = 0.693 / λ</text>
+  <text x="186" y="82" fill="#059669" font-family="system-ui,sans-serif" font-size="12">Mean life τ = 1 / λ</text>
+</svg>

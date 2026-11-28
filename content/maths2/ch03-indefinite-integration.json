@@ -68,7 +68,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1pAIO_yERmc5A5l5clOAQIE8kE0ZVdsRe/view",
+      "pageRange": "95–112"
     },
     {
       "id": "s02",
@@ -126,7 +128,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1uyXIWA-vqBNPemVPOGaXRPFJNhncJKtA/view",
+      "pageRange": "112–125"
     },
     {
       "id": "s03",
@@ -184,7 +188,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1TFY-xbTF-b6I47nN2U6fb0TzuBLrUwTM/view",
+      "pageRange": "125–150"
     }
   ],
   "formulas": [
@@ -358,5 +364,6 @@
   "number": 3,
   "printedPages": "95–150",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1yWWaNAqm6elbq91UGPMVBvwARhkaXgzU/view"
 }

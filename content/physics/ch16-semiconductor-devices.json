@@ -23,7 +23,9 @@
         "16.2.2 Full Wave Rectifier",
         "16.2.4 Filter Circuits"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1cPNZP9izQ7-bC0K7gAbUFVqpXNtUvgMo/view",
+      "pageRange": "344–349"
     },
     {
       "id": "s02",
@@ -37,7 +39,9 @@
         "16.3.3 Solar Cell",
         "16.3.4 LED"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1oTrD95kZpCTEp35vqxqt8GLHxa4eGPYv/view",
+      "pageRange": "349–354"
     },
     {
       "id": "s03",
@@ -49,7 +53,9 @@
         "16.4.2 CE Characteristics",
         "16.4.3 Transistor as an Amplifier"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1EEOrFI_KLCGQq1eNnOOLCXI2ovvpWKga/view",
+      "pageRange": "354–359"
     },
     {
       "id": "s04",
@@ -59,7 +65,9 @@
       "sections": [
         "16.5 Logic Gates"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1ACU57bYajfP4F4WSi6oySe214RzgVoyV/view",
+      "pageRange": "359–364"
     }
   ],
   "formulas": [
@@ -169,5 +177,6 @@
   "number": 16,
   "printedPages": "344–364",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1aVjdEesCpxtROXR7TcfNQXmOsqJ9RvxF/view"
 }

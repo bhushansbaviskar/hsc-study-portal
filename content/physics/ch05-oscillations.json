@@ -22,7 +22,9 @@
         "5.3 Linear S.H.M.",
         "5.4 Differential Equation of S.H.M."
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/12kLPMV_EVpbJCipj_qz3g-NS7GsutmyR/view",
+      "pageRange": "109–112"
     },
     {
       "id": "s02",
@@ -35,7 +37,9 @@
         "5.7 Reference Circle Method",
         "5.8 Phase in S.H.M."
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1777pPOzTGhws0Sxiok_FJ8j9mJ2KAX6v/view",
+      "pageRange": "112–118"
     },
     {
       "id": "s03",
@@ -47,7 +51,9 @@
         "5.10 Composition of Two S.H.M.s",
         "5.11 Energy of a Particle Performing S.H.M."
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1I1Lcg4vbfn6Jgbf5sAT0xjlvdxIXkOud/view",
+      "pageRange": "118–122"
     },
     {
       "id": "s04",
@@ -58,7 +64,9 @@
         "5.12 Simple Pendulum",
         "5.12.1 Second's Pendulum"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/190KOZixncAcjhlJ50sCPTQAv_awFf2qR/view",
+      "pageRange": "122–125"
     },
     {
       "id": "s05",
@@ -70,7 +78,9 @@
         "5.14 Damped Oscillations",
         "5.15 Free, Forced Oscillations and Resonance"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1NHAHug-M5Coi7NsV8JB-ndtoAiNQ4ezb/view",
+      "pageRange": "125–130"
     }
   ],
   "formulas": [
@@ -246,5 +256,6 @@
   "number": 5,
   "printedPages": "109–130",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1VAAdGRiZTZFotWci667q4_kcNOQz6uQu/view"
 }

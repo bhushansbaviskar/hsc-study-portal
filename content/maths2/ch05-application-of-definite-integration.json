@@ -21,7 +21,9 @@
         "5.1 Area Under a Curve",
         "5.2 Area Between Two Curves"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1HWaVclts1bx_VQ6_Va1BJrJ3cdxMnZrn/view",
+      "pageRange": "178–190"
     }
   ],
   "formulas": [
@@ -91,5 +93,6 @@
   "number": 5,
   "printedPages": "178–190",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1tiUihvaFhn859_a2sBf7Ub53RqSZ5Mm3/view"
 }

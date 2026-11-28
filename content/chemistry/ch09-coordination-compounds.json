@@ -22,7 +22,9 @@
         "9.3.5 Werner Theory",
         "9.5 IUPAC Nomenclature"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1e8fqWPe7wDs4KPJCO8z47JmFVpTG-9kS/view",
+      "pageRange": "192–199"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "9.6 Effective Atomic Number (EAN)",
         "9.7 Isomerism in Coordination Compounds"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/11t-5bur9ejds1M-UjHwMC0Z6TJFdTuGi/view",
+      "pageRange": "199–202"
     },
     {
       "id": "s03",
@@ -44,7 +48,9 @@
         "9.9.1 Valence Bond Theory",
         "9.9.6 Crystal Field Theory"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1veIJ9Sl08DQgTUEUOli2SB1fB1bGzsS5/view",
+      "pageRange": "202–209"
     }
   ],
   "formulas": [
@@ -203,5 +209,6 @@
   "number": 9,
   "printedPages": "192–209",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1fKpoYTrHnaSq7zx4QAk32lBZzFr4QgDy/view"
 }

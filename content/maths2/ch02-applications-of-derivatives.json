@@ -21,7 +21,9 @@
         "2.1 Tangent and Normal",
         "2.2 Derivative as a Rate Measure"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/16n9irZZj8UYPmDqaDQCSJ1aX9UnSPUZV/view",
+      "pageRange": "65–73"
     },
     {
       "id": "s02",
@@ -32,7 +34,9 @@
         "2.3 Approximations",
         "2.4 Rolle's Theorem and LMVT"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1N-X35X4AixE4UEDrwRPsLEaUrnfe87kc/view",
+      "pageRange": "73–80"
     },
     {
       "id": "s03",
@@ -43,7 +47,9 @@
         "2.4 Increasing and Decreasing Functions",
         "2.5 Maxima and Minima"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Ctc8VUMjvrXlD3qhAN5_0sAtlWDZ3EDc/view",
+      "pageRange": "80–94"
     }
   ],
   "formulas": [
@@ -151,5 +157,6 @@
   "number": 2,
   "printedPages": "65–94",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/11_4SbZPuBqF5Pu4HFgsrl8TfuZbIFmQj/view"
 }

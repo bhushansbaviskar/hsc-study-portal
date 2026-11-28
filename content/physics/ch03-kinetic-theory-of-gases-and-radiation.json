@@ -22,7 +22,9 @@
         "3.3 Ideal Gas and Real Gas",
         "3.4 Mean Free Path"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1TajDCDNzlKiawFqlsBc_Q-85S65PmoOJ/view",
+      "pageRange": "56–58"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "3.6 Root Mean Square (rms) Speed",
         "3.7 Interpretation of Temperature"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1iuXMdbZ8qa46s34sx0vJxO7Ns4556X0Y/view",
+      "pageRange": "58–60"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "3.9 Specific Heat Capacity",
         "3.9.1 Mayer's Relation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1npjjqQxjp5QClzfXYMLRQyN15GQsUmiu/view",
+      "pageRange": "60–64"
     },
     {
       "id": "s04",
@@ -58,7 +64,9 @@
         "3.11 Perfect Blackbody",
         "3.12 Emission of Heat Radiation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1O727pGY-NDqbpfhyo2OuavrGXPV-hyCH/view",
+      "pageRange": "64–67"
     },
     {
       "id": "s05",
@@ -71,7 +79,9 @@
         "3.14.1 Wien's Displacement Law",
         "3.15 Stefan-Boltzmann Law"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1VxSkTMtFaCC8JkauvOcoejBwYg9UnYX5/view",
+      "pageRange": "67–74"
     }
   ],
   "formulas": [
@@ -289,5 +299,6 @@
   "number": 3,
   "printedPages": "56–74",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1dOD5-tAQEJ2pk4eSXd8ghRthhT09lfHP/view"
 }

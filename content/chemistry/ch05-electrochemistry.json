@@ -21,7 +21,9 @@
         "5.3 Electrical Conductance",
         "5.3.7 Kohlrausch Law"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1TwsvH4JrsNjOKSIZ1wpWgYb0bfxcqWxl/view",
+      "pageRange": "90–98"
     },
     {
       "id": "s02",
@@ -32,7 +34,9 @@
         "5.5 Electrolytic Cell",
         "5.5.3 Quantitative Aspects of Electrolysis"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1p6ZP-0oNXGrYwkiOVs8IRj7n1C-Fu6It/view",
+      "pageRange": "98–103"
     },
     {
       "id": "s03",
@@ -44,7 +48,9 @@
         "5.7 Electrode Potential & Nernst Equation",
         "5.8 Thermodynamics of Galvanic Cells"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1Ub-ZvRCTUAWk5RlH63I8nWdtvSMIKkFP/view",
+      "pageRange": "103–110"
     },
     {
       "id": "s04",
@@ -57,7 +63,9 @@
         "5.11 Fuel Cells",
         "5.12 Electrochemical Series"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1lIJoQurOrOY7GzCJCnocqYCPjJtAkpyU/view",
+      "pageRange": "110–119"
     }
   ],
   "formulas": [
@@ -240,5 +248,6 @@
   "number": 5,
   "printedPages": "90–119",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1YPxJpDw3gLK1C2IEfBgMk2b-NfF55xLy/view"
 }

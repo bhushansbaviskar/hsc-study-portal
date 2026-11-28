@@ -22,7 +22,9 @@
         "10.3 Preparation of Alkyl Halides",
         "10.3.3 Halogen Exchange"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1K83g22Qd_GtdGBQk0TfonsMAs-WmSJRW/view",
+      "pageRange": "210–218"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "10.5 Optical Isomerism",
         "10.6.3 Mechanism of SN1 and SN2"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/14izIjZFPHFhfACzuAKK_nvNiCkmUHXKA/view",
+      "pageRange": "218–224"
     },
     {
       "id": "s03",
@@ -45,7 +49,9 @@
         "10.6.5 Reaction with Active Metals",
         "10.7 Uses & Environmental Effects"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1I5PWZ78brXjMpqBCqG2SEkXcGKJ7kCs9/view",
+      "pageRange": "224–233"
     }
   ],
   "formulas": [
@@ -157,5 +163,6 @@
   "number": 10,
   "printedPages": "210–233",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1Oxx_Z8dlC475NjltXH9GHJh7paoYZoiG/view"
 }

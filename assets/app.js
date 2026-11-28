@@ -39,6 +39,7 @@
   var Q = null, R = null, D = null, PR = null; // quest, review, drill, paper sessions (in memory)
   var revealed = {};               // board answers shown this session
   var bqDraft = {};                // qId -> { ticks: [...], err: "" }
+  var DEEP_UI = {};                // stopKey -> { mode, steps, pin, picked }
   var TState = { loading: false, error: "", data: null, checkedAt: 0 };
   var TActionMsg = {};             // studentId -> { ok, text }
   var PREVIEW = null;              // { name, blankMode, savedMem, savedTeacher }
@@ -544,8 +545,14 @@
     var off = (b && typeof b.pdfPageOffset === "number") ? b.pdfPageOffset : ((ch || CH) && (ch || CH).pdfPageOffset) || 10;
     return String(p).replace(/\d+/g, function (n) { return +n + off; });
   }
-  function bookChip(bookId, page, label, cls, ch) {
-    var b = catalog.books[bookId];
+  function bookChip(bookId, page, label, cls, ch, customUrl, pageRange) {
+    var b = catalog && catalog.books ? catalog.books[bookId] : null;
+    if (customUrl) {
+      var lbl = label || (b && b.label) || "Textbook";
+      var pgTxt = pageRange ? "pp. " + esc(pageRange) : (page != null && page !== "" ? "p. " + esc(page) : "");
+      return '<a class="chip ' + (cls || "") + '" href="' + esc(customUrl) + '" target="_blank" rel="noopener noreferrer" ' +
+        'title="Opens exact textbook pages in Google Drive">Exact ' + esc(lbl) + (pgTxt ? " · " + pgTxt : "") + "</a>";
+    }
     if (!b) return "";
     var pdf = pdfOf(page, bookId, ch);
     return '<a class="chip ' + (cls || "") + '" href="' + esc(b.driveUrl) + '" target="_blank" rel="noopener noreferrer" ' +
@@ -1458,8 +1465,10 @@
       (CH.lite ? ' <span class="pill">PYQs + Formulas</span>' : "") +
       '<div class="bar" style="margin-top:6px"><i style="width:' + prog.pct + '%"></i></div></div><b>' + prog.pct + '%</b></div>' +
       (roundComplete() ? '<div class="cb-row">' + badgeHTML("page") + "</div>" : "") +
-      '<div class="chips">' + bookChip(CH.book, startPage, "Chapter in textbook") + "</div>" +
-      '<p class="note">Textbook pages ' + esc(chPrintedPages(CH)) + ". The Drive viewer can't jump to a page, so use the PDF page number shown.</p></div>";
+      '<div class="chips">' + bookChip(CH.book, startPage, "Chapter in textbook", "", CH, CH.driveUrl, chPrintedPages(CH)) + "</div>" +
+      '<p class="note">' + (CH.driveUrl
+        ? "Opens exact chapter pages (" + esc(chPrintedPages(CH)) + ") directly in Google Drive."
+        : "Textbook pages " + esc(chPrintedPages(CH)) + ". The Drive viewer can't jump to a page, so use the PDF page number shown.") + "</p></div>";
     h += gaugeHTML();
     var pyqN = CH.board.filter(isBoardPYQ).length, impN = CH.board.length - pyqN;
     var drillTitle = CH.drillLabel || "Derivation drills";
@@ -1569,12 +1578,109 @@
   }
 
   /* ---------- stop ---------- */
+  function getDeepUI(stopId) {
+    var key = K(stopId);
+    if (!DEEP_UI[key]) {
+      DEEP_UI[key] = { mode: isFocus() ? "short" : "deep", steps: 1, pin: 0, picked: -1 };
+    }
+    return DEEP_UI[key];
+  }
+  function deepStopHTML(s, ui) {
+    var d = s.deep, h = "";
+    // Card 1 — Think of it like… + Aha Moment
+    if (d.hook || d.aha) {
+      h += '<div class="card deep-hook"><h2>Think of it like…</h2>' +
+        (d.hook ? "<p>" + fm(d.hook) + "</p>" : "") +
+        (d.aha ? '<div class="aha-box"><b>The Aha Moment:</b> ' + fm(d.aha) + "</div>" : "") + "</div>";
+    }
+    // Card 2 — Play & Feel It (Micro-Lab)
+    if (d.lab && d.lab.type) {
+      h += '<div class="card lab-card"><h2>Play &amp; Feel It' + (d.lab.title ? ": " + esc(d.lab.title) : "") + "</h2>" +
+        (d.lab.prompt ? '<p class="muted small">' + fm(d.lab.prompt) + "</p>" : "") +
+        '<div class="lab-mount" id="lab-mount-box"></div></div>';
+    }
+    // Card 3 — Interactive Textbook Figure
+    if (d.figure && d.figure.src) {
+      var pins = Array.isArray(d.figure.pins) ? d.figure.pins : [];
+      var activePin = pins.length ? Math.min(Math.max(0, ui.pin || 0), pins.length - 1) : -1;
+      h += '<div class="card fig-exp-card"><h2>' + esc(d.figure.caption || "Interactive Textbook Figure") + "</h2>" +
+        (d.figure.ref ? '<p class="small muted">' + esc(d.figure.ref) + " · Tap any numbered pin to inspect</p>" : "") +
+        '<div class="fig-stage"><img class="fig-img" src="' + esc(d.figure.src) + '" alt="' + esc(d.figure.caption || "Textbook figure") + '" loading="lazy">' +
+        pins.map(function (p, idx) {
+          var on = idx === activePin;
+          return '<button type="button" class="fig-pin' + (on ? " on" : "") + '" style="left:' + (+p.x || 50) + "%;top:" + (+p.y || 50) + '%" data-act="fig-pin" data-stop="' + esc(s.id) + '" data-idx="' + idx + '" aria-pressed="' + on + '">' + (idx + 1) + "</button>";
+        }).join("") + "</div>";
+      if (activePin >= 0) {
+        var ap = pins[activePin];
+        h += '<div class="fig-note"><b>' + (activePin + 1) + ". " + esc(ap.label || "") + "</b>" +
+          (ap.note ? "<p>" + fm(ap.note) + "</p>" : "") + "</div>";
+      }
+      if (s.driveUrl) {
+        h += '<div class="chips">' + bookChip(CH.book, s.page, "View original " + (d.figure.ref || "figure") + " in Section PDF", "", CH, s.driveUrl, s.pageRange) + "</div>";
+      }
+      h += "</div>";
+    }
+    // Card 4 — Guided Worked Example
+    if (d.example && Array.isArray(d.example.steps) && d.example.steps.length) {
+      var steps = d.example.steps;
+      var shown = Math.min(Math.max(1, ui.steps || 1), steps.length);
+      h += '<div class="card"><h2>Guided Worked Example</h2><p class="small muted">Tap each step to see WHY</p>' +
+        (d.example.prompt ? '<p class="step-prompt">' + fm(d.example.prompt) + "</p>" : "") +
+        '<div class="step-list">' + steps.slice(0, shown).map(function (st, idx) {
+          return '<div class="step-card"><div class="step-math"><b>Step ' + (idx + 1) + ":</b> " + fm(st.math) + "</div>" +
+            (st.why ? '<div class="step-why">💡 ' + fm(st.why) + "</div>" : "") + "</div>";
+        }).join("") + '</div><div class="step-acts">' +
+        (shown < steps.length ? '<button type="button" class="btn primary sm" data-act="deep-step-next" data-stop="' + esc(s.id) + '">Reveal Next Step →</button>' : "") +
+        (shown < steps.length ? '<button type="button" class="btn ghost sm" data-act="deep-step-all" data-stop="' + esc(s.id) + '">Show All</button>' : "") +
+        (shown > 1 ? '<button type="button" class="btn ghost sm" data-act="deep-step-reset" data-stop="' + esc(s.id) + '">Reset</button>' : "") +
+        "</div></div>";
+    }
+    // Card 5 — Why Students Lose Marks (Myth vs Reality) + Quick Intuition Check
+    if (d.trap || d.check) {
+      h += '<div class="card"><h2>Why Students Lose Marks</h2>';
+      if (d.trap) {
+        h += '<div class="trap-grid">' +
+          '<div class="trap-myth"><b>✗ Common Myth</b><p>' + fm(d.trap.myth) + "</p></div>" +
+          '<div class="trap-real"><b>✓ Reality</b><p>' + fm(d.trap.reality) + "</p></div></div>";
+      }
+      if (d.check && Array.isArray(d.check.options)) {
+        var picked = typeof ui.picked === "number" ? ui.picked : -1;
+        h += '<div class="gut-box"><h3 class="gut-h">Quick Intuition Check</h3><p class="gut-q">' + fm(d.check.q) + '</p><div class="gut-opts">' +
+          d.check.options.map(function (opt, idx) {
+            var cls = "opt";
+            if (picked >= 0) {
+              if (idx === d.check.answer) cls += " right";
+              else if (idx === picked) cls += " wrong";
+            }
+            return '<button type="button" class="' + cls + '" data-act="deep-check" data-stop="' + esc(s.id) + '" data-idx="' + idx + '"' + (picked >= 0 ? " disabled" : "") + '><span class="ltr">' + "ABCD".charAt(idx) + "</span><span>" + fm(opt) + "</span></button>";
+          }).join("") + "</div>";
+        if (picked >= 0) {
+          var right = picked === d.check.answer;
+          h += '<div class="gut-fb ' + (right ? "good" : "bad") + '"><b>' + (right ? "Spot on!" : "Not quite —") + "</b> " + fm(d.check.why) + "</div>";
+        }
+        h += "</div>";
+      }
+      h += "</div>";
+    }
+    return h;
+  }
   function stopView(stopId) {
     var i = stopIndex(stopId);
     if (i < 0) return errorView("That stop doesn't exist.");
     var s = CH.stops[i], done = isDone(s.id), qr = load().quest[K(s.id)], sq = restoreQuest(s);
     setHeader((i + 1) + ". " + s.title, BASE, { xp: true, tab: "map" });
-    var h = '<div class="card"><h2>In short</h2><p>' + fm(s.inShort) + "</p></div>";
+    var h = "";
+    var ui = s.deep ? getDeepUI(s.id) : null;
+    if (s.deep) {
+      h += '<div class="deep-tabs" role="group" aria-label="Study depth">' +
+        '<button type="button" class="deep-tab' + (ui.mode === "deep" ? " on" : "") + '" data-act="deep-mode" data-stop="' + esc(s.id) + '" data-mode="deep" aria-pressed="' + (ui.mode === "deep") + '">Understand It Deeply</button>' +
+        '<button type="button" class="deep-tab' + (ui.mode === "short" ? " on" : "") + '" data-act="deep-mode" data-stop="' + esc(s.id) + '" data-mode="short" aria-pressed="' + (ui.mode === "short") + '">In Short</button></div>';
+    }
+    if (s.deep && ui.mode === "deep") {
+      h += deepStopHTML(s, ui);
+    } else {
+      h += '<div class="card"><h2>In short</h2><p>' + fm(s.inShort) + "</p></div>";
+    }
     if (s.quest) {
       var nChecks = s.quest.checks.length, req = Math.min(PASS_MARK, nChecks);
       h += '<div class="card quest-card"><div class="row"><div class="grow"><h2>Quest' + (done ? ' <span class="pill ok">' + ICON.checkS + " Done</span>" : "") + "</h2>" +
@@ -1592,7 +1698,7 @@
     }
     h += '<div class="card"><h2>Textbook sections</h2><ul class="sections">' +
       s.sections.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      '<div class="chips">' + bookChip(CH.book, s.page, (catalog.books[CH.book] && catalog.books[CH.book].label) || "Std XII") +
+      '<div class="chips">' + bookChip(CH.book, s.page, (catalog.books[CH.book] && catalog.books[CH.book].label) || "Std XII", "", CH, s.driveUrl, s.pageRange) +
       (s.figs || []).map(function (f) { return '<span class="chip">' + esc(f) + "</span>"; }).join("") + "</div></div>";
     if (s.xi && s.xi.length) {
       h += '<div class="card"><h2>Builds on Std XI</h2><p class="muted small">Quick revision if this feels unfamiliar.</p><div class="chips">' +
@@ -1612,6 +1718,10 @@
       (prev ? '<a class="btn ghost" href="' + BASE + "/" + prev.id + '">‹ Previous</a>' : "<span></span>") +
       (next ? '<a class="btn ghost" href="' + BASE + "/" + next.id + '">Next ›</a>' : '<a class="btn ghost" href="' + BASE + '">Chapter map</a>') + "</div>";
     app.innerHTML = h;
+    if (s.deep && ui && ui.mode === "deep" && s.deep.lab && HAS_WIN && window.HSCLabs) {
+      var mountEl = document.getElementById("lab-mount-box");
+      if (mountEl) window.HSCLabs.mount(mountEl, s.deep.lab);
+    }
   }
 
   /* ---------- check engine (quests and review) ---------- */
@@ -2930,6 +3040,49 @@
           save();
         }
         return stopView(rsid);
+      }
+      case "deep-mode": {
+        var dsid = t.getAttribute("data-stop"), dmode = t.getAttribute("data-mode");
+        if (dsid && (dmode === "deep" || dmode === "short")) {
+          getDeepUI(dsid).mode = dmode;
+          stopView(dsid);
+        }
+        return;
+      }
+      case "deep-step-next":
+      case "deep-step-all":
+      case "deep-step-reset": {
+        var stSid = t.getAttribute("data-stop"), stObj = stopById(stSid);
+        if (stSid && stObj && stObj.deep && stObj.deep.example && Array.isArray(stObj.deep.example.steps)) {
+          var dui = getDeepUI(stSid), maxS = stObj.deep.example.steps.length;
+          if (act === "deep-step-next") dui.steps = Math.min(maxS, (dui.steps || 1) + 1);
+          else if (act === "deep-step-all") dui.steps = maxS;
+          else dui.steps = 1;
+          var syD = window.scrollY;
+          stopView(stSid);
+          window.scrollTo(0, syD);
+        }
+        return;
+      }
+      case "deep-check": {
+        var cSid = t.getAttribute("data-stop"), cIdx = parseInt(t.getAttribute("data-idx"), 10);
+        if (cSid && !isNaN(cIdx)) {
+          getDeepUI(cSid).picked = cIdx;
+          var syC = window.scrollY;
+          stopView(cSid);
+          window.scrollTo(0, syC);
+        }
+        return;
+      }
+      case "fig-pin": {
+        var pSid = t.getAttribute("data-stop"), pIdx = parseInt(t.getAttribute("data-idx"), 10);
+        if (pSid && !isNaN(pIdx)) {
+          getDeepUI(pSid).pin = pIdx;
+          var syP = window.scrollY;
+          stopView(pSid);
+          window.scrollTo(0, syP);
+        }
+        return;
       }
       case "card-next":
         if (Q.ci < Q.stop.quest.cards.length - 1) Q.ci++; else { Q.phase = "check"; Q.ki = 0; Q.ce = newCE(Q.stop.quest.checks[0], "quest"); }

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Series LCR AC circuit phasor diagram and impedance triangle">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Left: Phasor Diagram (origin at 68, 128) -->
+  <text x="20" y="22" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Voltage Phasors</text>
+  <!-- Current & V_R along +x -->
+  <line x1="68" y1="128" x2="176" y2="128" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-g)"/>
+  <!-- V_L along +y -->
+  <line x1="68" y1="128" x2="68" y2="34" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <!-- V_C along -y -->
+  <line x1="68" y1="128" x2="68" y2="188" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-a)"/>
+  <!-- Net reactive voltage V_L - V_C -->
+  <line x1="68" y1="128" x2="68" y2="66" stroke="#4f46e5" stroke-width="3.2"/>
+  <!-- Dashed rectangle to resultant V -->
+  <line x1="68" y1="66" x2="162" y2="66" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="162" y1="128" x2="162" y2="66" stroke="#1e1b4b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Resultant e (V) -->
+  <line x1="68" y1="128" x2="162" y2="66" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-r)"/>
+  <!-- Phase angle phi arc -->
+  <path d="M 102 128 A 34 34 0 0 0 96 110" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <!-- Phasor labels -->
+  <text x="140" y="146" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V_R, I</text>
+  <text x="42" y="42" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V_L</text>
+  <text x="12" y="76" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V_L−V_C</text>
+  <text x="42" y="192" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V_C</text>
+  <text x="116" y="88" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">V</text>
+  <text x="106" y="122" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">φ</text>
+
+  <!-- Divider -->
+  <line x1="196" y1="18" x2="196" y2="206" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Right: Impedance Triangle -->
+  <text x="214" y="22" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Impedance Triangle</text>
+  <polygon points="214,148 332,148 332,68" fill="#eef2ff" stroke="#1e1b4b" stroke-width="2.2"/>
+  <line x1="214" y1="148" x2="332" y2="68" stroke="#dc2626" stroke-width="2.8"/>
+  <line x1="214" y1="148" x2="332" y2="148" stroke="#059669" stroke-width="2.6"/>
+  <line x1="332" y1="148" x2="332" y2="68" stroke="#4f46e5" stroke-width="2.6"/>
+  <path d="M 244 148 A 30 30 0 0 0 238 132" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <!-- Triangle labels -->
+  <text x="268" y="164" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">R</text>
+  <text x="252" y="102" fill="#dc2626" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Z</text>
+  <text x="282" y="60" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">X_L − X_C</text>
+  <text x="248" y="142" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">φ</text>
+  <!-- Formulas -->
+  <text x="206" y="186" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Z = √[R² + (X_L−X_C)²]</text>
+  <text x="206" y="205" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">cos φ = R / Z</text>
+</svg>

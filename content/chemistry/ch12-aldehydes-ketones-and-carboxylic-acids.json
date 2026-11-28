@@ -20,7 +20,9 @@
       "sections": [
         "12.4 Preparation of Aldehydes and Ketones"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1yQWYbPni1FG7z8h9MppSqhzi3bunBBbe/view",
+      "pageRange": "254–264"
     },
     {
       "id": "s02",
@@ -31,7 +33,9 @@
         "12.8 Chemical Properties of Aldehydes and Ketones",
         "12.8.3 Oxidation & Reduction"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1QPDWneujK7Uc6c5cvVsEhoWi7HgCBzLN/view",
+      "pageRange": "264–274"
     },
     {
       "id": "s03",
@@ -42,7 +46,9 @@
         "12.5 Preparation of Carboxylic Acids",
         "12.9 Chemical Properties of Carboxylic Acids"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1rRYz5OaWxN6EwdeZpEkGLpm4SNN7pclr/view",
+      "pageRange": "274–281"
     }
   ],
   "formulas": [
@@ -154,5 +160,6 @@
   "number": 12,
   "printedPages": "254–281",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/10xKP6bpcmIiiigy0V9hsXetw9cf8w23c/view"
 }

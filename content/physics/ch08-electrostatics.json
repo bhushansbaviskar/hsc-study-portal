@@ -23,7 +23,9 @@
         "8.2.2 Straight Wire",
         "8.2.3 Infinite Plane Sheet"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1vj__CuKmlAwgXXTdoSWQt2JIY_QrkYRQ/view",
+      "pageRange": "186–190"
     },
     {
       "id": "s02",
@@ -36,7 +38,9 @@
         "8.5 Equipotential Surfaces",
         "8.6 Potential Energy"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1lCPQNeIdgJeRVOBJxKYbtfbQgbzmw6sL/view",
+      "pageRange": "190–196"
     },
     {
       "id": "s03",
@@ -47,7 +51,9 @@
         "8.7 Conductors and Insulators",
         "8.8 Dielectrics and Electric Polarisation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1VUh0mfft1lCShG7_eCcU_3lLm6GWRxQA/view",
+      "pageRange": "196–201"
     },
     {
       "id": "s04",
@@ -59,7 +65,9 @@
         "8.10 Parallel Plate Capacitor",
         "8.12 Energy Stored in a Capacitor"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1-1eLjd2CgPgbB5qRIPaDrB_TLoTF-kM4/view",
+      "pageRange": "201–207"
     },
     {
       "id": "s05",
@@ -70,7 +78,9 @@
         "8.11 Displacement Current",
         "8.13 Van de Graaff Generator"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1I0vmhLS-3wIAiphv3uxxRUvpWL-cObaW/view",
+      "pageRange": "207–213"
     }
   ],
   "formulas": [
@@ -199,5 +209,6 @@
   "number": 8,
   "printedPages": "186–213",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1uMD6kQoegL3sJX8Qk0TkogmKn_rkqt33/view"
 }

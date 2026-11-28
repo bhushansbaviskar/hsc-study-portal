@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Polarization by reflection and Brewster's angle 90 degree condition">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Glass medium (n2) below y=118 -->
+  <rect x="20" y="118" width="320" height="90" fill="#eef2ff" rx="4"/>
+  <line x1="20" y1="118" x2="340" y2="118" stroke="#1e1b4b" stroke-width="2.2"/>
+  <!-- Normal line at x=180 -->
+  <line x1="180" y1="18" x2="180" y2="206" stroke="#1e1b4b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- Incident unpolarized ray (angle ~56 deg from normal: dx=-110, dy=-74 -> from 70,44 to 180,118) -->
+  <line x1="66" y1="41" x2="180" y2="118" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-p)"/>
+  <!-- Unpolarized markers (dots + cross bars) -->
+  <circle cx="104" cy="67" r="3" fill="#4f46e5"/>
+  <line x1="116" y1="84" x2="128" y2="68" stroke="#4f46e5" stroke-width="1.8"/>
+  <circle cx="138" cy="90" r="3" fill="#4f46e5"/>
+  <!-- Reflected completely plane-polarized ray (from 180,118 to 294,41) -->
+  <line x1="180" y1="118" x2="294" y2="41" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-r)"/>
+  <!-- Dots only (perpendicular polarization) -->
+  <circle cx="218" cy="92" r="3.5" fill="#dc2626"/>
+  <circle cx="242" cy="76" r="3.5" fill="#dc2626"/>
+  <circle cx="266" cy="60" r="3.5" fill="#dc2626"/>
+  <!-- Refracted partially polarized ray (perpendicular to reflected ray: slope dy/dx = 114/77 -> from 180,118 to 236,201) -->
+  <line x1="180" y1="118" x2="236" y2="201" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-g)"/>
+  <!-- Cross bars (mostly parallel) -->
+  <line x1="194" y1="154" x2="210" y2="143" stroke="#059669" stroke-width="1.8"/>
+  <line x1="208" y1="175" x2="224" y2="164" stroke="#059669" stroke-width="1.8"/>
+  <!-- 90 degree right-angle symbol between reflected and refracted rays -->
+  <path d="M 197 107 L 208 123 L 191 134" fill="none" stroke="#d97706" stroke-width="2"/>
+  <!-- Angle arcs -->
+  <path d="M 158 103 A 26 26 0 0 1 180 92" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+  <path d="M 180 144 A 26 26 0 0 0 195 140" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <!-- Labels -->
+  <text x="26" y="34" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Unpolarized light</text>
+  <text x="158" y="84" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">θ_B</text>
+  <text x="242" y="32" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Plane polarized</text>
+  <text x="215" y="128" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">90°</text>
+  <text x="184" y="160" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">r</text>
+  <text x="244" y="196" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Refracted</text>
+  <text x="28" y="110" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12">Air (n₁)</text>
+  <text x="28" y="138" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12">Glass (n₂)</text>
+  <rect x="26" y="164" width="128" height="32" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <text x="36" y="184" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">tan θ_B = n₂ / n₁</text>
+</svg>

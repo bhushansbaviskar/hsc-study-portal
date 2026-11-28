@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Gaussian spherical surface enclosing a uniformly charged spherical shell">
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-ds" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Outer Gaussian Sphere (center 145, 112, r = 82) -->
+  <circle cx="145" cy="112" r="82" fill="#f8fafc" stroke="#4f46e5" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Charged Spherical Shell (center 145, 112, R = 42) -->
+  <circle cx="145" cy="112" r="42" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <!-- Center dot O -->
+  <circle cx="145" cy="112" r="3" fill="#1e1b4b"/>
+  <!-- Positive charges on shell -->
+  <g fill="#dc2626" font-family="system-ui,sans-serif" font-size="13" font-weight="700">
+    <text x="141" y="76">+</text>
+    <text x="141" y="158">+</text>
+    <text x="106" y="116">+</text>
+    <text x="176" y="116">+</text>
+    <text x="115" y="88">+</text>
+    <text x="167" y="88">+</text>
+    <text x="115" y="144">+</text>
+    <text x="167" y="144">+</text>
+  </g>
+  <!-- Radius R line -->
+  <line x1="145" y1="112" x2="115" y2="142" stroke="#d97706" stroke-width="2"/>
+  <text x="116" y="128" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">R</text>
+  <!-- Radius r line to patch dS on Gaussian surface (angle -25 deg -> x=219, y=77) -->
+  <line x1="145" y1="112" x2="219" y2="77" stroke="#4f46e5" stroke-width="2"/>
+  <text x="184" y="88" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">r</text>
+  <!-- Area patch dS -->
+  <ellipse cx="219" cy="77" rx="5" ry="11" transform="rotate(-25 219 77)" fill="#bbf7d0" stroke="#059669" stroke-width="1.8"/>
+  <!-- Outward E and dS vectors -->
+  <line x1="224" y1="75" x2="278" y2="49" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-e)"/>
+  <line x1="222" y1="81" x2="256" y2="65" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-ds)"/>
+  <!-- Labels -->
+  <text x="282" y="52" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">E (radial)</text>
+  <text x="256" y="76" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">dS</text>
+  <text x="148" y="126" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">O</text>
+  <text x="18" y="24" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Gaussian surface (r &gt; R)</text>
+  <!-- Key equations box -->
+  <rect x="234" y="114" width="118" height="84" rx="6" fill="#f8fafc" stroke="#1e1b4b" stroke-width="1.2"/>
+  <text x="242" y="134" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">∮ E·dS = q / ε₀</text>
+  <text x="242" y="156" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">r &gt; R: E = q/4πε₀r²</text>
+  <text x="242" y="178" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">r &lt; R: E = 0</text>
+</svg>

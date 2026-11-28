@@ -22,7 +22,9 @@
         "8.2 Binomial Distribution",
         "8.3 Mean and Variance"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1MtECLbCRgZf07cSQCjSLhvWJNXLe6gm_/view",
+      "pageRange": "245–255"
     }
   ],
   "formulas": [
@@ -91,5 +93,6 @@
   "number": 8,
   "printedPages": "245–255",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1fUZsjMlVO0L4q7ygD8w9mvaF-WiCWgiu/view"
 }

@@ -22,7 +22,9 @@
         "12.3 Lenz's Law",
         "12.4 Flux of the Field"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1VzsPRx3XMstLUKcip1YYAXTuUGRgNpPf/view",
+      "pageRange": "265–270"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "12.7 Generators",
         "12.10 Eddy Currents"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1bz15-n94KwhcYDSq-UdtV5bXhi7D2cpT/view",
+      "pageRange": "270–276"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "12.12 Energy Stored in Magnetic Field",
         "12.14 Mutual Inductance"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1J72olNfpI4gdTod3Zhg4ZTuTT7l4G3Pi/view",
+      "pageRange": "276–282"
     },
     {
       "id": "s04",
@@ -56,7 +62,9 @@
       "sections": [
         "12.15 Transformer"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1ImZwOSi78JXvhpWIUemkGZC2QNyfnvem/view",
+      "pageRange": "282–287"
     }
   ],
   "formulas": [
@@ -218,5 +226,6 @@
   "number": 12,
   "printedPages": "265–287",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1tmVSL1yHi-75WRONQmjgoMsaEOStn9Gd/view"
 }

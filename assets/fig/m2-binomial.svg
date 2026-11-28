@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Binomial probability distribution bars for B(n=6, p=0.5) with mean np">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Binomial Distribution X ~ B(n=6, p=0.5)</text>
+    <!-- Axes -->
+    <line x1="46" y1="168" x2="334" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="46" y1="36" x2="46" y2="168" stroke="#0f172a" stroke-width="1.8"/>
+    <!-- Probability bars for k=0..6 (heights proportional to C(6,k)/64, max=20/64=0.3125 -> 112px) -->
+    <rect x="64" y="162" width="26" height="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>
+    <rect x="102" y="134" width="26" height="34" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>
+    <rect x="140" y="84" width="26" height="84" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.4"/>
+    <!-- Mean bar k=3 highlighted -->
+    <rect x="178" y="56" width="26" height="112" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="216" y="84" width="26" height="84" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.4"/>
+    <rect x="254" y="134" width="26" height="34" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>
+    <rect x="292" y="162" width="26" height="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>
+    <!-- Mean vertical dashed line -->
+    <line x1="191" y1="38" x2="191" y2="168" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="191" y="34" text-anchor="middle" font-weight="700" fill="#b91c1c">Mean μ = np = 3</text>
+    <!-- X-axis tick labels -->
+    <text x="77" y="184" text-anchor="middle">0</text>
+    <text x="115" y="184" text-anchor="middle">1</text>
+    <text x="153" y="184" text-anchor="middle">2</text>
+    <text x="191" y="184" text-anchor="middle" font-weight="700" fill="#b91c1c">3</text>
+    <text x="229" y="184" text-anchor="middle">4</text>
+    <text x="267" y="184" text-anchor="middle">5</text>
+    <text x="305" y="184" text-anchor="middle">6</text>
+    <text x="18" y="106" transform="rotate(-90 18 106)" text-anchor="middle">P(X = x)</text>
+    <!-- Formula callouts -->
+    <text x="328" y="54" text-anchor="end" font-weight="700" fill="#047857">Var(X) = npq</text>
+    <text x="328" y="70" text-anchor="end" fill="#047857">= 1.5</text>
+    <text x="180" y="206" text-anchor="middle" font-weight="600" fill="#334155">P(X = x) = ⁿCₓ pˣ qⁿ⁻ˣ · p + q = 1</text>
+  </g>
+</svg>

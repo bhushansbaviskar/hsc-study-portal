@@ -22,7 +22,9 @@
         "6.3 Rate Law",
         "6.4 Order and Molecularity"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1kePHOLA7zhQzsViOs1msxNLxTpwY8XlN/view",
+      "pageRange": "120–125"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "6.5.1 First Order Reaction",
         "6.5.3 Zero Order Reaction"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1YWhwQ7-XlGkaFvslBvEbsrlRA5Ae1O8b/view",
+      "pageRange": "125–131"
     },
     {
       "id": "s03",
@@ -45,7 +49,9 @@
         "6.6 Collision Theory",
         "6.7 Temperature Dependence: Arrhenius Equation"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1eag--EKiB2zfFj7gOJKSlliZ7WeSIPO_/view",
+      "pageRange": "131–137"
     }
   ],
   "formulas": [
@@ -201,5 +207,6 @@
   "number": 6,
   "printedPages": "120–137",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1ixD-_gRhnio4UWWS9Ew7oekMye-jXeNw/view"
 }

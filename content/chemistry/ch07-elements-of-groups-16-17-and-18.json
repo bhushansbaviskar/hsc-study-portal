@@ -23,7 +23,9 @@
         "7.7 Oxoacids of Sulphur",
         "7.9 Sulphuric Acid"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/17RRc00HnyvH3L8Mo-7tuQZVhoNHjspW8/view",
+      "pageRange": "138–150"
     },
     {
       "id": "s02",
@@ -35,7 +37,9 @@
         "7.11 Chlorine & HCl",
         "7.12 Interhalogen Compounds"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1BmV6l1GnCGWcdRKVDDYmdLGoK4v-HwOH/view",
+      "pageRange": "150–159"
     },
     {
       "id": "s03",
@@ -47,7 +51,9 @@
         "7.14 Compounds of Xenon",
         "7.15 Uses of Noble Gases"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1FtHfJbA5C_1W0_jFSdNjVCQlWlJ6MqGw/view",
+      "pageRange": "159–164"
     }
   ],
   "formulas": [
@@ -163,5 +169,6 @@
   "number": 7,
   "printedPages": "138–164",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1_AFewt0bp41saIRrFCsB5pqIsWIujjdW/view"
 }

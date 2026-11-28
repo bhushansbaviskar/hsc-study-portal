@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Unit circle with ASTC quadrants and principal trigonometric solutions">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Unit Circle, ASTC &amp; Principal Solutions</text>
+    <!-- Quadrant shading inside unit circle centered at (132, 118), r=70 -->
+    <circle cx="132" cy="118" r="70" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.2"/>
+    <!-- Axes -->
+    <line x1="42" y1="118" x2="222" y2="118" stroke="#0f172a" stroke-width="1.6"/>
+    <line x1="132" y1="34" x2="132" y2="202" stroke="#0f172a" stroke-width="1.6"/>
+    <!-- Radius vector at 35 deg -->
+    <line x1="132" y1="118" x2="189" y2="78" stroke="#b91c1c" stroke-width="2.4"/>
+    <line x1="189" y1="78" x2="189" y2="118" stroke="#047857" stroke-width="1.8" stroke-dasharray="4 2"/>
+    <circle cx="189" cy="78" r="4" fill="#b91c1c"/>
+    <!-- Angle arc -->
+    <path d="M 156 118 A 24 24 0 0 0 151 104" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+    <text x="160" y="112" font-weight="700" fill="#b91c1c">θ</text>
+    <!-- ASTC quadrant labels -->
+    <text x="164" y="66" text-anchor="middle" font-weight="700" fill="#047857">I: All (+)</text>
+    <text x="96" y="76" text-anchor="middle" font-weight="700" fill="#1d4ed8">II: Sin (+)</text>
+    <text x="96" y="156" text-anchor="middle" font-weight="700" fill="#7c3aed">III: Tan (+)</text>
+    <text x="168" y="156" text-anchor="middle" font-weight="700" fill="#d97706">IV: Cos (+)</text>
+    <text x="202" y="72" font-weight="600" fill="#b91c1c">(cosθ, sinθ)</text>
+    <!-- Right reference panel -->
+    <rect x="236" y="42" width="112" height="150" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" rx="6"/>
+    <text x="292" y="62" text-anchor="middle" font-weight="700" fill="#1d4ed8">Principal Range</text>
+    <text x="292" y="84" text-anchor="middle" font-weight="600">0 ≤ θ &lt; 2π</text>
+    <line x1="248" y1="96" x2="336" y2="96" stroke="#bfdbfe" stroke-width="1.2"/>
+    <text x="292" y="114" text-anchor="middle" font-weight="700" fill="#047857">sin⁻¹x: [−π/2, π/2]</text>
+    <text x="292" y="138" text-anchor="middle" font-weight="700" fill="#d97706">cos⁻¹x: [0, π]</text>
+    <text x="292" y="162" text-anchor="middle" font-weight="700" fill="#7c3aed">tan⁻¹x: (−π/2, π/2)</text>
+    <text x="292" y="182" text-anchor="middle" fill="#475569">r = 1</text>
+  </g>
+</svg>

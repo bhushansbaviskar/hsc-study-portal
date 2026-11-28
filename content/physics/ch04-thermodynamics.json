@@ -22,7 +22,9 @@
         "4.2 Thermal Equilibrium",
         "4.3 Zeroth Law of Thermodynamics"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1lYl3cQxZlViwBnBavGJCZrh1Qb5_1Za7/view",
+      "pageRange": "75–77"
     },
     {
       "id": "s02",
@@ -33,7 +35,9 @@
         "4.4 Heat, Internal Energy and Work",
         "4.5 First Law of Thermodynamics"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1xHGk9qJDb9xjfkipu3xu_ry6jTETW7ts/view",
+      "pageRange": "77–81"
     },
     {
       "id": "s03",
@@ -44,7 +48,9 @@
         "4.6 Thermodynamic State Variables",
         "4.6.3 The p-V diagram"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1boWPhmu6sDJYp0yAXBtuPkNaEdHi5FAv/view",
+      "pageRange": "81–84"
     },
     {
       "id": "s04",
@@ -55,7 +61,9 @@
         "4.7 Thermodynamic Process",
         "4.7.3 Classification of Processes"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1h7vPygZHb98Iw_0lmrDrR0AXYXSL329O/view",
+      "pageRange": "84–93"
     },
     {
       "id": "s05",
@@ -67,7 +75,9 @@
         "4.9 Refrigerators and Heat Pumps",
         "4.10 Second Law of Thermodynamics"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1WND4zb0sTULCFiLQXZNjYJwtdhWq6N7f/view",
+      "pageRange": "93–99"
     },
     {
       "id": "s06",
@@ -78,7 +88,9 @@
         "4.11 Carnot Cycle and Carnot Engine",
         "4.12 Sterling Cycle"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1KL-FJzhPHdzLnFXKMZUWZ4M5xPuizt8Z/view",
+      "pageRange": "99–108"
     }
   ],
   "formulas": [
@@ -276,5 +288,6 @@
   "number": 4,
   "printedPages": "75–108",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/10pwtZfVKv6oh--LzE_vHENX5xcqPDJBA/view"
 }

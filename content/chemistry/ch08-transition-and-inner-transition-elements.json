@@ -22,7 +22,9 @@
         "8.3 Oxidation States",
         "8.5 Magnetic Properties & Colour"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1iCBW_NbT_eYUEKxnTHEM4jZGzb9AzKef/view",
+      "pageRange": "165–175"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "8.10 Metallurgy & Blast Furnace",
         "8.11 Alloys"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1b_fj7aRhBb8j1yOzaUi2px1MdYX7nuER/view",
+      "pageRange": "175–183"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "8.13 Lanthanoid Contraction",
         "8.15 Actinoids vs Lanthanoids"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/17QG792-64kXyAQmmL2Bv_alKfhS5DEh6/view",
+      "pageRange": "183–191"
     }
   ],
   "formulas": [
@@ -175,5 +181,6 @@
   "number": 8,
   "printedPages": "165–191",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1FMk82rUhXfDKRQYfiFBhuSlSsJ3Xzz3n/view"
 }

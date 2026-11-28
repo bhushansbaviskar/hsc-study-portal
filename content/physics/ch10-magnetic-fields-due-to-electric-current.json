@@ -22,7 +22,9 @@
         "10.3 Cyclotron Motion",
         "10.4 Helical Motion"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/155PJ-m05gKikdT1qgAPPE5X0bYaifnL-/view",
+      "pageRange": "230–234"
     },
     {
       "id": "s02",
@@ -34,7 +36,9 @@
         "10.7 Torque on Current Loop",
         "10.7.1 Moving Coil Galvanometer"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1m12CBpZIdOnZrVQc1RfnXXIcxg3MFams/view",
+      "pageRange": "234–239"
     },
     {
       "id": "s03",
@@ -46,7 +50,9 @@
         "10.11 Parallel Currents",
         "10.12 Circular Loop"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1yHFpUFeKmRN_7LEMsHWqe5UIj11OvWU1/view",
+      "pageRange": "239–244"
     },
     {
       "id": "s04",
@@ -57,7 +63,9 @@
         "10.15 Ampere's Law",
         "10.16 Solenoid and Toroid"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1aoZHkSsLkhxor3Tx8cHYHKHQiRev3DWC/view",
+      "pageRange": "244–250"
     }
   ],
   "formulas": [
@@ -189,5 +197,6 @@
   "number": 10,
   "printedPages": "230–250",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1_YMgULa4hjCYIw5jDyMlY0gCdZ2SJQ6o/view"
 }

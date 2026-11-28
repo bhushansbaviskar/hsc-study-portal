@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Contact process for H2SO4 and bent structures of SO2 and O3">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Contact Process &amp; SO₂ / O₃ Geometry</text>
+    <!-- Left panel: Contact Process flow -->
+    <rect x="14" y="34" width="168" height="172" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="6"/>
+    <text x="98" y="52" text-anchor="middle" font-weight="700" fill="#1d4ed8">Contact Process (H₂SO₄)</text>
+    <!-- Step boxes -->
+    <rect x="26" y="62" width="144" height="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" rx="4"/>
+    <text x="98" y="79" text-anchor="middle" font-weight="600">2SO₂ + O₂ ⇌ 2SO₃</text>
+    <text x="98" y="103" text-anchor="middle" font-weight="700" fill="#b91c1c">↓ V₂O₅, 720 K, 2 bar</text>
+    <rect x="26" y="112" width="144" height="26" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" rx="4"/>
+    <text x="98" y="129" text-anchor="middle" font-weight="600">SO₃ + H₂SO₄ → H₂S₂O₇</text>
+    <text x="98" y="153" text-anchor="middle" fill="#475569">↓ + H₂O (Dilution)</text>
+    <rect x="26" y="162" width="144" height="28" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" rx="4"/>
+    <text x="98" y="180" text-anchor="middle" font-weight="700" fill="#047857">2 H₂SO₄ (98% pure)</text>
+    <!-- Right panel: SO2 & O3 bent structures -->
+    <rect x="194" y="34" width="152" height="172" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="6"/>
+    <!-- SO2 structure -->
+    <text x="270" y="52" text-anchor="middle" font-weight="700" fill="#7c3aed">SO₂ (Angular, sp²)</text>
+    <circle cx="270" cy="74" r="11" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="270" y="78" text-anchor="middle" font-weight="700">S</text>
+    <!-- Lone pair dots -->
+    <circle cx="266" cy="59" r="2" fill="#0f172a"/><circle cx="274" cy="59" r="2" fill="#0f172a"/>
+    <line x1="258" y1="81" x2="236" y2="98" stroke="#0f172a" stroke-width="2.2"/>
+    <line x1="262" y1="85" x2="240" y2="102" stroke="#0f172a" stroke-width="2.2"/>
+    <line x1="282" y1="81" x2="304" y2="98" stroke="#0f172a" stroke-width="2.2"/>
+    <line x1="278" y1="85" x2="300" y2="102" stroke="#0f172a" stroke-width="2.2"/>
+    <circle cx="232" cy="103" r="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="232" y="107" text-anchor="middle" font-weight="700">O</text>
+    <circle cx="308" cy="103" r="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="308" y="107" text-anchor="middle" font-weight="700">O</text>
+    <text x="270" y="108" text-anchor="middle" font-weight="600" fill="#7c3aed">119.5°</text>
+    <!-- O3 structure -->
+    <text x="270" y="134" text-anchor="middle" font-weight="700" fill="#0369a1">O₃ (Resonance Hybrid)</text>
+    <circle cx="270" cy="154" r="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+    <text x="270" y="158" text-anchor="middle" font-weight="700">O</text>
+    <line x1="260" y1="160" x2="238" y2="178" stroke="#0369a1" stroke-width="2.2"/>
+    <line x1="280" y1="160" x2="302" y2="178" stroke="#0369a1" stroke-width="2.2"/>
+    <line x1="262" y1="165" x2="242" y2="181" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <line x1="278" y1="165" x2="298" y2="181" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <circle cx="234" cy="183" r="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+    <text x="234" y="187" text-anchor="middle" font-weight="700">O</text>
+    <circle cx="306" cy="183" r="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+    <text x="306" y="187" text-anchor="middle" font-weight="700">O</text>
+    <text x="270" y="190" text-anchor="middle" font-weight="600" fill="#0369a1">117° · 128 pm</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Increasing and decreasing intervals with local maximum and local minimum">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Local Maxima, Minima &amp; Monotonicity</text>
+    <!-- Axes -->
+    <line x1="36" y1="174" x2="334" y2="174" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="36" y1="34" x2="36" y2="174" stroke="#0f172a" stroke-width="1.8"/>
+    <!-- Cubic-like curve with local max at (126, 68) and local min at (246, 146) -->
+    <path d="M 52 152 C 78 102, 98 68, 126 68 C 166 68, 206 146, 246 146 C 276 146, 298 104, 322 52" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+    <!-- Horizontal tangents at stationary points (f'=0) -->
+    <line x1="92" y1="68" x2="160" y2="68" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
+    <line x1="212" y1="146" x2="280" y2="146" stroke="#047857" stroke-width="2" stroke-dasharray="5 3"/>
+    <!-- Vertical guides to x-axis -->
+    <line x1="126" y1="68" x2="126" y2="174" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="246" y1="146" x2="246" y2="174" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <!-- Critical points -->
+    <circle cx="126" cy="68" r="4.5" fill="#b91c1c"/>
+    <circle cx="246" cy="146" r="4.5" fill="#047857"/>
+    <!-- Labels -->
+    <text x="126" y="48" text-anchor="middle" font-weight="700" fill="#b91c1c">Local Max (f'=0, f''&lt;0)</text>
+    <text x="246" y="164" text-anchor="middle" font-weight="700" fill="#047857">Local Min (f'=0, f''&gt;0)</text>
+    <text x="64" y="106" font-weight="700" fill="#047857">f' &gt; 0 ↗</text>
+    <text x="184" y="100" text-anchor="middle" font-weight="700" fill="#b91c1c">f' &lt; 0 ↘</text>
+    <text x="292" y="114" font-weight="700" fill="#047857">f' &gt; 0 ↗</text>
+    <text x="126" y="190" text-anchor="middle" font-weight="600">c₁</text>
+    <text x="246" y="190" text-anchor="middle" font-weight="600">c₂</text>
+    <text x="180" y="210" text-anchor="middle" fill="#475569">Second Derivative Test at stationary points f'(c) = 0</text>
+  </g>
+</svg>

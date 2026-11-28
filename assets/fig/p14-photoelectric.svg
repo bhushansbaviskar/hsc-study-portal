@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Photoelectric effect stopping potential and maximum kinetic energy versus frequency graph">
+  <rect width="360" height="220" fill="#ffffff" rx="8"/>
+  <!-- Left Panel: K_max vs Frequency ν (origin at 58, 134) -->
+  <text x="20" y="18" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">K_max vs Frequency (ν)</text>
+  <line x1="58" y1="26" x2="58" y2="206" stroke="#1e1b4b" stroke-width="1.8"/>
+  <line x1="26" y1="134" x2="188" y2="134" stroke="#1e1b4b" stroke-width="1.8"/>
+  <polygon points="58,26 54,34 62,34" fill="#1e1b4b"/>
+  <polygon points="188,134 180,130 180,138" fill="#1e1b4b"/>
+  <!-- Metal A line: threshold at x=106, y=134; slope = 1.25 -> at x=178, y=44; extrapolate to x=58, y=194 -->
+  <line x1="106" y1="134" x2="178" y2="44" stroke="#4f46e5" stroke-width="2.6"/>
+  <line x1="58" y1="194" x2="106" y2="134" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- Metal B (higher work function) parallel line: threshold at x=132, y=134 -->
+  <line x1="132" y1="134" x2="184" y2="69" stroke="#059669" stroke-width="2.2"/>
+  <circle cx="106" cy="134" r="4" fill="#dc2626"/>
+  <circle cx="58" cy="194" r="4" fill="#d97706"/>
+  <!-- Slope triangle -->
+  <polyline points="130,104 154,104 154,74" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="158" y="96" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">h</text>
+  <!-- Labels left panel -->
+  <text x="16" y="42" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">K_max</text>
+  <text x="180" y="150" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">ν</text>
+  <text x="98" y="152" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">ν₀</text>
+  <text x="20" y="198" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">−φ₀</text>
+  <text x="128" y="54" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">A</text>
+  <text x="168" y="76" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">B</text>
+
+  <!-- Divider -->
+  <line x1="200" y1="16" x2="200" y2="208" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Right Panel: Photocurrent I vs Collector Potential V (origin at 272, 166) -->
+  <text x="212" y="18" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Current vs Potential</text>
+  <line x1="272" y1="28" x2="272" y2="186" stroke="#1e1b4b" stroke-width="1.8"/>
+  <line x1="210" y1="166" x2="348" y2="166" stroke="#1e1b4b" stroke-width="1.8"/>
+  <polygon points="272,28 268,36 276,36" fill="#1e1b4b"/>
+  <polygon points="348,166 340,162 340,170" fill="#1e1b4b"/>
+  <!-- High intensity I2 curve -->
+  <path d="M 226 166 C 242 166, 256 62, 294 62 L 342 62" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <!-- Low intensity I1 curve (same stopping potential -V0) -->
+  <path d="M 226 166 C 242 166, 256 108, 294 108 L 342 108" fill="none" stroke="#4f46e5" stroke-width="2.4"/>
+  <circle cx="226" cy="166" r="4" fill="#d97706"/>
+  <!-- Labels right panel -->
+  <text x="278" y="42" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I</text>
+  <text x="336" y="182" fill="#1e1b4b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">+V</text>
+  <text x="212" y="184" fill="#d97706" font-family="system-ui,sans-serif" font-size="12" font-weight="700">−V₀</text>
+  <text x="304" y="55" fill="#dc2626" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I₂ &gt; I₁</text>
+  <text x="304" y="101" fill="#4f46e5" font-family="system-ui,sans-serif" font-size="12" font-weight="700">I₁</text>
+  <text x="212" y="206" fill="#059669" font-family="system-ui,sans-serif" font-size="12" font-weight="700">eV₀ = hν − φ₀</text>
+</svg>

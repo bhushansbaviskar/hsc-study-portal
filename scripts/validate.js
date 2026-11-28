@@ -4,11 +4,21 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const STRICT = process.argv.includes("--strict");
+const REQUIRE_DEEP = process.argv.includes("--require-deep");
 
 const CANONICAL_KINDS = new Set([
   "mcq", "vsa", "define", "distinguish", "numerical",
   "derivation", "proof", "theory", "diagram", "problem"
 ]);
+
+const CANONICAL_LABS = new Set([
+  "banked_road", "wave_shm", "thermo_pv", "wave_optics", "circuit_em", "quantum_logic",
+  "chem_solid_sol", "chem_thermo_echem", "chem_structure_rxn",
+  "maths_logic_matrix", "maths_vec_lpp", "maths_calc_prob"
+]);
+
+const DRIVE_URL_RE = /^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view$/;
+const LAZY_WHY_RE = /^(simplify|solve|step \d+|calculate|done|answer|hence proved)\.?$/i;
 
 let errors = 0;
 let warnings = 0;
@@ -129,6 +139,13 @@ function main() {
       if (!ch.examMarks || typeof ch.examMarks !== "object" || typeof ch.examMarks.avg !== "number" || !Number.isFinite(ch.examMarks.avg) || ch.examMarks.avg <= 0) {
         err(`${chKey}: examMarks must be an object with positive numeric avg`);
       }
+      if (ch.driveUrl !== undefined) {
+        if (typeof ch.driveUrl !== "string" || !DRIVE_URL_RE.test(ch.driveUrl)) {
+          err(`${chKey}: invalid ch.driveUrl "${ch.driveUrl}"`);
+        }
+      } else if (REQUIRE_DEEP) {
+        err(`${chKey}: missing ch.driveUrl`);
+      }
 
       // Counts match catalog
       const stops = Array.isArray(ch.stops) ? ch.stops : [];
@@ -139,10 +156,71 @@ function main() {
 
       // Stops & quests
       const stopIds = new Set();
+      let chLabCount = 0;
       for (const s of stops) {
         if (!s.id) err(`${chKey}: stop missing id`);
         else stopIds.add(s.id);
         if (s.fig) checkFig(s.fig, `${chKey}/${s.id}`);
+        if (s.driveUrl !== undefined) {
+          if (typeof s.driveUrl !== "string" || !DRIVE_URL_RE.test(s.driveUrl)) {
+            err(`${chKey}/${s.id}: invalid stop.driveUrl "${s.driveUrl}"`);
+          }
+        } else if (REQUIRE_DEEP) {
+          err(`${chKey}/${s.id}: missing stop.driveUrl`);
+        }
+        if (s.pageRange !== undefined && (typeof s.pageRange !== "string" || !s.pageRange.trim())) {
+          err(`${chKey}/${s.id}: invalid stop.pageRange`);
+        }
+        if (s.deep !== undefined) {
+          const d = s.deep;
+          if (!d || typeof d !== "object") {
+            err(`${chKey}/${s.id}: deep must be an object`);
+          } else {
+            if (!d.hook || String(d.hook).trim().length < 40) err(`${chKey}/${s.id}: deep.hook too short or missing`);
+            if (!d.aha || String(d.aha).trim().length < 20) err(`${chKey}/${s.id}: deep.aha too short or missing`);
+            if (!d.example || typeof d.example !== "object" || !d.example.prompt || !Array.isArray(d.example.steps) || d.example.steps.length < 2) {
+              err(`${chKey}/${s.id}: deep.example must have prompt and >= 2 steps`);
+            } else {
+              d.example.steps.forEach((st, idx) => {
+                if (!st || !String(st.math || "").trim()) err(`${chKey}/${s.id}: deep.example.steps[${idx}] missing math`);
+                const w = String(st && st.why || "").trim();
+                if (w.length < 15 || LAZY_WHY_RE.test(w)) err(`${chKey}/${s.id}: deep.example.steps[${idx}] weak/missing why`);
+              });
+            }
+            if (!d.trap || !String(d.trap.myth || "").trim() || !String(d.trap.reality || "").trim()) {
+              err(`${chKey}/${s.id}: deep.trap must have myth and reality`);
+            }
+            if (!d.check || !String(d.check.q || "").trim() || !Array.isArray(d.check.opts) || d.check.opts.length < 3 || typeof d.check.ans !== "number" || d.check.ans < 0 || d.check.ans >= d.check.opts.length || !String(d.check.why || "").trim()) {
+              err(`${chKey}/${s.id}: deep.check invalid (needs q, >=3 opts, valid ans, why)`);
+            }
+            if (d.lab !== undefined) {
+              chLabCount++;
+              if (!d.lab || typeof d.lab !== "object" || !CANONICAL_LABS.has(d.lab.type)) {
+                err(`${chKey}/${s.id}: deep.lab.type "${d.lab && d.lab.type}" is not a registered lab engine`);
+              }
+            }
+            if (d.figure !== undefined) {
+              const fg = d.figure;
+              if (!fg || typeof fg !== "object" || !fg.src) {
+                err(`${chKey}/${s.id}: deep.figure missing src`);
+              } else {
+                checkFig(fg.src, `${chKey}/${s.id}/deep.figure`);
+                if (!fg.ref || !String(fg.ref).trim()) err(`${chKey}/${s.id}: deep.figure missing ref`);
+                if (!Array.isArray(fg.hotspots) || fg.hotspots.length < 2) {
+                  err(`${chKey}/${s.id}: deep.figure must have >= 2 hotspots`);
+                } else {
+                  fg.hotspots.forEach((hp, hi) => {
+                    if (!hp || typeof hp.x !== "number" || hp.x < 0 || hp.x > 100 || typeof hp.y !== "number" || hp.y < 0 || hp.y > 100 || !String(hp.label || "").trim() || !String(hp.note || "").trim()) {
+                      err(`${chKey}/${s.id}: deep.figure.hotspots[${hi}] invalid x/y/label/note`);
+                    }
+                  });
+                }
+              }
+            }
+          }
+        } else if (REQUIRE_DEEP) {
+          err(`${chKey}/${s.id}: missing stop.deep`);
+        }
         if (!isLite && !s.quest) {
           err(`${chKey}/${s.id}: missing quest on non-lite chapter`);
         }
@@ -177,6 +255,9 @@ function main() {
             });
           }
         }
+      }
+      if (REQUIRE_DEEP && chLabCount < 1) {
+        err(`${chKey}: must include at least 1 interactive micro-lab (deep.lab)`);
       }
 
       // Derivations

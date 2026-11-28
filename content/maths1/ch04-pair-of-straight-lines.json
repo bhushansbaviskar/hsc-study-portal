@@ -22,7 +22,9 @@
         "4.2 Homogeneous Equation of Degree Two",
         "4.3 Angle between Lines"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1FY9wxRQ6qdIJ2UvW9AjB5JfAFspiEdXY/view",
+      "pageRange": "112–124"
     },
     {
       "id": "s02",
@@ -32,7 +34,9 @@
       "sections": [
         "4.4 General Second Degree Equation in x and y"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1RND33jhBwT_9edkG8rXan9-668izaxFm/view",
+      "pageRange": "124–132"
     }
   ],
   "formulas": [
@@ -128,5 +132,6 @@
   "number": 4,
   "printedPages": "112–132",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1bkg6ZQTwK-0_Ho6qB0CURIdGT_JLMzvl/view"
 }

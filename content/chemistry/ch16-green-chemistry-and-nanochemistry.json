@@ -22,7 +22,9 @@
         "16.3 Principles of Green Chemistry",
         "16.4 Role of Green Chemistry"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/19KWf_oMAXpJwUHGzREWg9a9tZvQlCpQ4/view",
+      "pageRange": "340–345"
     },
     {
       "id": "s02",
@@ -35,7 +37,9 @@
         "16.7 Synthesis (Sol-Gel)",
         "16.9 Applications"
       ],
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1W4gR5cfm_cOzomReL2z-XJ67u64kBMR5/view",
+      "pageRange": "345–352"
     }
   ],
   "formulas": [
@@ -167,5 +171,6 @@
   "number": 16,
   "printedPages": "340–352",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022–2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1FuKS4D2wemrt1pDwfMP6vMBGaCRJJ8IU/view"
 }

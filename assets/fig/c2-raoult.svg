@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Raoult's Law vapour pressure diagram for ideal binary solution">
+  <rect width="360" height="220" fill="#ffffff"/>
+  <g font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#0f172a">
+    <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="13">Raoult's Law — Ideal Solution</text>
+    <!-- Axes -->
+    <line x1="58" y1="32" x2="58" y2="178" stroke="#0f172a" stroke-width="2"/>
+    <line x1="302" y1="32" x2="302" y2="178" stroke="#0f172a" stroke-width="2"/>
+    <line x1="58" y1="178" x2="302" y2="178" stroke="#0f172a" stroke-width="2"/>
+    <!-- Partial pressure lines -->
+    <line x1="58" y1="102" x2="302" y2="178" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="58" y1="178" x2="302" y2="54" stroke="#047857" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Total vapour pressure line -->
+    <line x1="58" y1="102" x2="302" y2="54" stroke="#b91c1c" stroke-width="2.5"/>
+    <!-- Vertical composition guide at x2 = 0.5 -->
+    <line x1="180" y1="78" x2="180" y2="178" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <!-- Key points -->
+    <circle cx="58" cy="102" r="4" fill="#0284c7"/>
+    <circle cx="302" cy="54" r="4" fill="#047857"/>
+    <circle cx="180" cy="78" r="4" fill="#b91c1c"/>
+    <!-- Labels -->
+    <text x="50" y="106" text-anchor="end" font-weight="700" fill="#0284c7">P₁°</text>
+    <text x="310" y="58" text-anchor="start" font-weight="700" fill="#047857">P₂°</text>
+    <text x="172" y="64" text-anchor="middle" font-weight="700" fill="#b91c1c">P = P₁ + P₂</text>
+    <text x="108" y="138" fill="#0284c7" font-weight="600">P₁ = P₁°x₁</text>
+    <text x="208" y="128" fill="#047857" font-weight="600">P₂ = P₂°x₂</text>
+    <text x="20" y="108" transform="rotate(-90 20 108)" text-anchor="middle" fill="#334155">Vapour Pressure</text>
+    <text x="58" y="195" text-anchor="middle">x₁=1, x₂=0</text>
+    <text x="180" y="195" text-anchor="middle" fill="#475569">Mole Fraction</text>
+    <text x="302" y="195" text-anchor="middle">x₁=0, x₂=1</text>
+    <text x="180" y="212" text-anchor="middle" font-size="12" fill="#475569">ΔH_mix = 0, ΔV_mix = 0</text>
+  </g>
+</svg>

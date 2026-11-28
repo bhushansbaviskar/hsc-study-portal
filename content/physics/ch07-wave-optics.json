@@ -75,7 +75,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1dsRtMQ26ihdXHDuThKT7M3yCINDLJQco/view",
+      "pageRange": "158–165"
     },
     {
       "id": "s02",
@@ -140,7 +142,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1azDIBv4fs6kBGMu_mWxdgvkrLrqxYxvM/view",
+      "pageRange": "165–168"
     },
     {
       "id": "s03",
@@ -211,7 +215,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/13Ikx9F-31ewoT_vZ04YxJ-uPpQGM5S4L/view",
+      "pageRange": "168–175"
     },
     {
       "id": "s04",
@@ -275,7 +281,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1vt2TPmsuKKN9UPVljaYie9HVI-LRAVNb/view",
+      "pageRange": "175–180"
     },
     {
       "id": "s05",
@@ -339,7 +347,9 @@
           }
         ]
       },
-      "figs": []
+      "figs": [],
+      "driveUrl": "https://drive.google.com/file/d/1cq0IBQbaVuC-qstq-OesRXMHaYAw27uU/view",
+      "pageRange": "180–185"
     }
   ],
   "formulas": [
@@ -529,5 +539,6 @@
   "number": 7,
   "printedPages": "158–185",
   "pdfPageOffset": 10,
-  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions."
+  "boardNote": "Includes 2022, 2023 & 2025 HSC board PYQs and high-yield Balbharati questions.",
+  "driveUrl": "https://drive.google.com/file/d/1gbq_aFofUUnBLYv2Qk8d4HHh_2b9Tch-/view"
 }
