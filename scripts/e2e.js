@@ -422,6 +422,11 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   await page.waitForSelector(".deep-tabs");
   await page.waitForSelector("#lab-mount-box svg");
   await page.waitForSelector(".fig-pin");
+  await page.$eval(".fig-stage .fig-img", (el) => el.scrollIntoView({ block: "center" }));
+  await page.waitForFunction(() => {
+    const img = document.querySelector(".fig-stage .fig-img");
+    return img && img.complete && img.naturalWidth > 0;
+  });
   const deepCheck = await page.evaluate(() => {
     const txt = document.querySelector("#app").textContent;
     const img = document.querySelector(".fig-stage .fig-img");
@@ -438,9 +443,12 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   assert.ok(deepCheck.hasAha && deepCheck.hasLabSvg && deepCheck.imgOk && deepCheck.pinCount >= 2 && !deepCheck.bad, "Physics Ch1 s05 Deep view must render Aha, Lab SVG, Figure & Hotspots with zero NaN");
   assert.ok(deepCheck.exactHref.startsWith("https://drive.google.com/file/d/") && deepCheck.exactHref !== "https://drive.google.com/file/d/1qNIdDxwykUw9iDD38k5HBPWNuuZbEVss/view", "Stop PDF chip must link to exact section Drive PDF, not whole-book PDF");
   // Click hotspot pin #2, reveal next guided step, and answer intuition check
+  await page.$eval('.fig-pin[data-idx="1"]', (el) => el.scrollIntoView({ block: "center" }));
   await page.click('.fig-pin[data-idx="1"]');
+  await page.$eval('[data-act="deep-step-next"]', (el) => el.scrollIntoView({ block: "center" }));
   await page.click('[data-act="deep-step-next"]');
   assert.strictEqual(await page.$$eval(".step-card", (els) => els.length), 2, "Reveal Next Step must show 2 guided steps");
+  await page.$eval('[data-act="deep-check"][data-idx="0"]', (el) => el.scrollIntoView({ block: "center" }));
   await page.click('[data-act="deep-check"][data-idx="0"]');
   await page.waitForSelector(".gut-fb");
   await checkLayout(page, "Deep Stop physics/ch01/s05");
