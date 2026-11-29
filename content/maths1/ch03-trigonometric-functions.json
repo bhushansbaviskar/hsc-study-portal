@@ -22,7 +22,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1f7aol2NjQk00opPecdW-oWVuQhT-3S65/view",
-      "pageRange": "65–76"
+      "pageRange": "65–76",
+      "deep": {
+        "hook": "Think of a clock hand spinning around a unit circle. If the hand reaches height sin θ = 1/2 at 30°, it hits that exact same height again at 150°, and again after every full 360° (2π) lap! Principal solutions live in one single lap [0, 2π), while the general solution captures every infinite lap using an integer n ∈ Z.",
+        "aha": "Because sine, cosine, and tangent repeat periodically around the unit circle, a single equation has infinitely many solutions packaged neatly by n ∈ Z.",
+        "example": {
+          "prompt": "Find the principal and general solutions of sin θ = √3/2.",
+          "steps": [
+            {
+              "math": "sin θ = √3/2 = sin(π/3)  and  sin(π − π/3) = sin(2π/3)",
+              "why": "Sine is positive in Quadrants I and II (ASTC rule), giving two principal angles inside [0, 2π)."
+            },
+            {
+              "math": "Principal solutions: θ = π/3  and  θ = 2π/3",
+              "why": "Both angles satisfy 0 ≤ θ < 2π and give sin θ = √3/2."
+            },
+            {
+              "math": "General solution: θ = nπ + (−1)^{n}(π/3),  n ∈ Z",
+              "why": "Apply the standard identity sin θ = sin α => θ = nπ + (−1)^{n}α with α = π/3."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to write 'n ∈ Z' after the general solution, or including 2π as a principal solution.",
+          "reality": "Principal solutions MUST satisfy 0 ≤ θ < 2π (never 2π itself), and omitting 'n ∈ Z' in the general solution loses ½ mark in HSC exams."
+        },
+        "check": {
+          "q": "What is the general solution of cos θ = cos α?",
+          "opts": [
+            "θ = nπ + α, n ∈ Z",
+            "θ = 2nπ ± α, n ∈ Z",
+            "θ = nπ + (−1)^{n}α, n ∈ Z"
+          ],
+          "ans": 1,
+          "why": "Cosine is positive in Quadrants I (+α) and IV (−α) and repeats every 2π, so θ = 2nπ ± α."
+        },
+        "lab": {
+          "type": "maths_logic_matrix",
+          "title": "Unit Circle & ASTC Quadrant Explorer",
+          "params": {
+            "preset": "trig",
+            "th": 35
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m1-unit-circle.svg",
+          "ref": "Balbharati Maths I Ch 3 · §3.1–3.3",
+          "caption": "Unit circle showing ASTC sign quadrants, (cos θ, sin θ) coordinates, and inverse trig principal ranges.",
+          "hotspots": [
+            {
+              "x": 52,
+              "y": 35,
+              "label": "Point (cos θ, sin θ)",
+              "note": "Every angle θ on the unit circle r = 1 gives x = cos θ and y = sin θ."
+            },
+            {
+              "x": 27,
+              "y": 35,
+              "label": "ASTC Sign Rule",
+              "note": "All (+) in Q-I, Sin (+) in Q-II, Tan (+) in Q-III, Cos (+) in Q-IV."
+            },
+            {
+              "x": 81,
+              "y": 56,
+              "label": "Principal Value Branches",
+              "note": "Restricted intervals make sin⁻¹, cos⁻¹, and tan⁻¹ single-valued functions."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +104,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Lw4EmCDGNKmVxu5vUX5t0E2efmg1VhF8/view",
-      "pageRange": "76–89"
+      "pageRange": "76–89",
+      "deep": {
+        "hook": "Imagine a surveyor measuring a mountain valley who can't walk across a river. Using any three known parts of a triangle (like two sides and the included angle), the Sine Rule links each side to the sine of its opposite angle, while the Cosine Rule generalizes Pythagoras' theorem to non-right triangles!",
+        "aha": "Sine rule (a/sin A = b/sin B = c/sin C = 2R) handles opposite side–angle pairs, while Cosine rule (a^{2} = b^{2} + c^{2} − 2bc cos A) handles three sides or SAS.",
+        "example": {
+          "prompt": "In ΔABC, if a = 2, b = 3, and c = 4, find cos C.",
+          "steps": [
+            {
+              "math": "c^{2} = a^{2} + b^{2} − 2ab cos C",
+              "why": "Since all three sides are given and we want angle C, the Cosine Rule is the direct bridge."
+            },
+            {
+              "math": "cos C = (a^{2} + b^{2} − c^{2}) / (2ab) = (4 + 9 − 16) / (2 · 2 · 3)",
+              "why": "Rearrange the Cosine Rule for cos C and substitute a = 2, b = 3, c = 4 carefully."
+            },
+            {
+              "math": "cos C = −3 / 12 = −1/4",
+              "why": "Simplifying gives a negative cosine, telling us immediately that angle C is obtuse."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Writing a^{2} = b^{2} + c^{2} + 2bc cos A with a plus sign instead of a minus sign.",
+          "reality": "The Cosine Rule ALWAYS has a MINUS sign: −2bc cos A. A quick sanity check: when A = 90°, cos 90° = 0 and it reduces cleanly to Pythagoras' theorem."
+        },
+        "check": {
+          "q": "In ΔABC, the common ratio a / sin A = b / sin B = c / sin C equals what?",
+          "opts": [
+            "R (circumradius)",
+            "2R (diameter of circumcircle)",
+            "s (semi-perimeter)"
+          ],
+          "ans": 1,
+          "why": "By the Sine Rule, each side divided by the sine of its opposite angle equals 2R, the diameter of the triangle's circumcircle."
+        }
+      }
     },
     {
       "id": "s03",
@@ -48,7 +151,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1oPerqw0Y-bqT87qaObdMt6ZGv1Zu1Rc-/view",
-      "pageRange": "89–111"
+      "pageRange": "89–111",
+      "deep": {
+        "hook": "If someone asks 'Which angle has sin θ = 1/2?', there are infinitely many answers (30°, 150°, 390°...). To make sin^{-1}(x) a proper single-valued function, mathematicians lock the answer inside one official home range called the Principal Value Branch — like picking only the closest stop on a circular metro line.",
+        "aha": "Inverse trig functions return a unique angle inside their principal branch: [−π/2, π/2] for sin^{-1}, [0, π] for cos^{-1}, and (−π/2, π/2) for tan^{-1}.",
+        "example": {
+          "prompt": "Find the principal value of sin^{-1}(−1/2) + cos^{-1}(−1/2).",
+          "steps": [
+            {
+              "math": "sin^{-1}(−1/2) = −π/6   (since −π/6 ∈ [−π/2, π/2])",
+              "why": "The principal branch of sin^{-1} is [−π/2, π/2], so negative inputs return a Quadrant IV negative angle."
+            },
+            {
+              "math": "cos^{-1}(−1/2) = π − π/3 = 2π/3   (since 2π/3 ∈ [0, π])",
+              "why": "The principal branch of cos^{-1} is [0, π], so negative inputs land in Quadrant II."
+            },
+            {
+              "math": "Sum = −π/6 + 2π/3 = (−π + 4π)/6 = π/2",
+              "why": "This also confirms the famous identity sin^{-1}(x) + cos^{-1}(x) = π/2 for any x ∈ [−1, 1]."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Writing cos^{-1}(−1/2) = −π/3, or assuming sin^{-1}(sin(5π/6)) = 5π/6.",
+          "reality": "cos^{-1} is NEVER negative (its range is [0, π]), and sin^{-1}(sin θ) = θ ONLY when θ lies in [−π/2, π/2] — so sin^{-1}(sin(5π/6)) = π/6!"
+        },
+        "check": {
+          "q": "What is the principal value of cos^{-1}(−√3/2)?",
+          "opts": [
+            "−π/6",
+            "5π/6",
+            "7π/6"
+          ],
+          "ans": 1,
+          "why": "The principal range of cos^{-1} is [0, π], and cos(5π/6) = −√3/2 lies inside [0, π]."
+        },
+        "lab": {
+          "type": "maths_logic_matrix",
+          "title": "Unit Circle Principal Value Branch Explorer",
+          "params": {
+            "preset": "trig",
+            "th": 150
+          }
+        }
+      }
     }
   ],
   "formulas": [

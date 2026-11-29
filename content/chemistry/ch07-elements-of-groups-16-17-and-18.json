@@ -25,7 +25,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/17RRc00HnyvH3L8Mo-7tuQZVhoNHjspW8/view",
-      "pageRange": "138–150"
+      "pageRange": "138–150",
+      "deep": {
+        "hook": "Why is H_{2}O a life-giving liquid at room temperature while its heavier cousin H_{2}S right below it in Group 16 is a stinky gas? Tiny, super-electronegative oxygen pulls hydrogen into strong intermolecular H-bonds and forms double bonds (O=O) instead of sulfur's puckered S_{8} rings. Meanwhile, industry turns sulfur into the 'king of chemicals'—sulphuric acid (H_{2}SO_{4})—using the Contact Process where a V_{2}O_{5} catalyst speeds up SO_{2} -> SO_{3} at 720 K.",
+        "aha": "Oxygen's tiny size, high electronegativity, and lack of d-orbitals make it anomalous (H_{2}O liquid, O_{2} gas), while the Contact Process makes H_{2}SO_{4} via V_{2}O_{5}-catalysed SO_{3} -> oleum.",
+        "example": {
+          "prompt": "Trace the three key chemical steps of manufacturing H_{2}SO_{4} by the Contact Process and explain why SO_{3} is NOT dissolved directly in water.",
+          "steps": [
+            {
+              "math": "Step 1 & 2: S + O_{2} -> SO_{2};   2 SO_{2} + O_{2} <=>(V_{2}O_{5}, 720 K, 2 bar) 2 SO_{3} (Delta H = -196.6 kJ)",
+              "why": "V_{2}O_{5} lowers the activation barrier so exothermic SO_{3} formation runs fast at moderate 720 K without hurting yield."
+            },
+            {
+              "math": "Step 3: SO_{3} + H_{2}SO_{4}(conc.) -> H_{2}S_{2}O_{7} (Oleum)",
+              "why": "Dissolving SO_{3} directly in water creates a dense, corrosive acid mist that is nearly impossible to condense; absorbing it in conc. H_{2}SO_{4} avoids mist."
+            },
+            {
+              "math": "Dilution: H_{2}S_{2}O_{7} + H_{2}O -> 2 H_{2}SO_{4} (98% pure)",
+              "why": "Carefully adding calculated water to oleum yields clean, high-concentration sulphuric acid."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In the Contact Process, SO_{3} gas is simply bubbled into water to make H_{2}SO_{4}.",
+          "reality": "MSBSHSE examiners specifically check for OLEUM (H_{2}S_{2}O_{7})! Direct absorption of SO_{3} in water is violently exothermic and produces an uncondensable fog of sulphuric acid droplets."
+        },
+        "check": {
+          "q": "Why does H_{2}O have a much higher boiling point (373 K) than H_{2}S (213 K)?",
+          "opts": [
+            "H_{2}O has a higher molar mass than H_{2}S",
+            "Strong intermolecular hydrogen bonding exists between H_{2}O molecules",
+            "Oxygen has vacant d-orbitals that strengthen O–H bonds"
+          ],
+          "ans": 1,
+          "why": "Oxygen's small size and high electronegativity allow strong intermolecular H-bonds in H_{2}O, which are absent in H_{2}S."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Contact Process V₂O₅ Catalysis Lab",
+          "params": {
+            "preset": "kinetics",
+            "cat": "on",
+            "T": 420
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c7-contact.svg",
+          "ref": "Balbharati Chem Ch 7 · §7.6–7.8",
+          "caption": "Contact process for H₂SO₄ manufacture (V₂O₅ catalyst) and angular sp² structures of SO₂ and O₃.",
+          "hotspots": [
+            {
+              "x": 27,
+              "y": 40,
+              "label": "Catalytic Oxidation (V₂O₅)",
+              "note": "2SO₂ + O₂ ⇌ 2SO₃ (ΔH = −196.6 kJ/mol) at 720 K and 2 bar pressure."
+            },
+            {
+              "x": 27,
+              "y": 58,
+              "label": "Oleum Formation",
+              "note": "SO₃ is absorbed in conc. H₂SO₄ to form H₂S₂O₇ (oleum), then diluted to 98% H₂SO₄."
+            },
+            {
+              "x": 75,
+              "y": 38,
+              "label": "SO₂ & O₃ Bent Geometry",
+              "note": "Both are angular sp² resonance hybrids (SO₂: 119.5°, O₃: 117° with equal 128 pm bonds)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -39,7 +108,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1BmV6l1GnCGWcdRKVDDYmdLGoK4v-HwOH/view",
-      "pageRange": "150–159"
+      "pageRange": "150–159",
+      "deep": {
+        "hook": "Think of the halogens (F, Cl, Br, I) as four hungry cousins all desperate for 1 single electron to complete their octet. Tiny fluorine grabs electrons so fiercely it is the strongest oxidizing agent of all, yet in H–X acids, the huge, loose H–I bond snaps apart far more easily in water than the tight H–F bond—making HI the strongest hydrohalic acid! And when two different halogens pair up (like ClF_{3} or IF_{7}), they form reactive interhalogen compounds where the larger halogen sits at the centre.",
+        "aha": "Halogen hydride acidity increases down the group (HF < HCl < HBr < HI) as H–X bond length weakens, while oxoacid acidity increases with oxidation state (HOCl < HClO_{2} < HClO_{3} < HClO_{4}).",
+        "example": {
+          "prompt": "Arrange HOCl, HClO_{2}, HClO_{3}, and HClO_{4} in increasing order of acidic strength and explain why.",
+          "steps": [
+            {
+              "math": "Oxidation states of Cl: HOCl (+1), HClO_{2} (+3), HClO_{3} (+5), HClO_{4} (+7)",
+              "why": "Count oxygen atoms attached to Cl; each extra terminal =O increases the central chlorine's positive oxidation state."
+            },
+            {
+              "math": "More terminal =O atoms -> stronger electron withdrawal -> weaker O–H bond & more stabilized conjugate base",
+              "why": "Negative charge on ClO_{4}^{-} delocalizes over 4 equivalent oxygens by resonance, making ClO_{4}^{-} extremely stable."
+            },
+            {
+              "math": "Acidic strength: HOCl < HClO_{2} < HClO_{3} < HClO_{4}",
+              "why": "Easier H^{+} release and higher conjugate-base stability make perchloric acid (HClO_{4}) the strongest oxoacid."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "HF is the strongest acid among HF, HCl, HBr, and HI because fluorine is the most electronegative element.",
+          "reality": "HF is actually the WEAKEST acid in water! Bond dissociation enthalpy controls H–X acidity: the short, ultra-strong H–F bond refuses to break easily, whereas the long, weak H–I bond ionizes effortlessly."
+        },
+        "check": {
+          "q": "Why are interhalogen compounds like ICl MORE reactive than pure halogens like Cl_{2} or I_{2} (except F_{2})?",
+          "opts": [
+            "The polar X–X' bond is weaker than the non-polar X–X or X'–X' bond",
+            "Interhalogens have complete noble gas octets",
+            "Interhalogens are ionic solids at room temperature"
+          ],
+          "ans": 0,
+          "why": "Orbital size mismatch and polarity make the X–X' bond weaker and easier to cleave than homonuclear Cl–Cl or I–I bonds."
+        }
+      }
     },
     {
       "id": "s03",
@@ -53,7 +157,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1FtHfJbA5C_1W0_jFSdNjVCQlWlJ6MqGw/view",
-      "pageRange": "159–164"
+      "pageRange": "159–164",
+      "deep": {
+        "hook": "For decades, Group 18 noble gases (He, Ne, Ar, Kr, Xe) were called 'inert gases'—like guests at a party with full plates (ns^{2}np^{6}) who refuse to trade food with anyone. Then in 1962, Neil Bartlett noticed that heavy xenon's outer electrons sit so far from its nucleus that its ionization enthalpy almost matches O_{2}'s! Super-greedy fluorine pried those outer electrons open, creating real xenon compounds (XeF_{2}, XeF_{4}, XeF_{6}) with textbook VSEPR shapes.",
+        "aha": "Noble gases are chemically unreactive due to stable ns^{2}np^{6} shells, yet heavy Xe has low enough ionization energy to react with F_{2} and O_{2}, forming predictable VSEPR geometries.",
+        "example": {
+          "prompt": "Predict the hybridization, lone pairs, and molecular shape of XeF_{2}, XeF_{4}, and XeOF_{4} using VSEPR theory.",
+          "steps": [
+            {
+              "math": "XeF_{2}: 8 valence e^{-} -> 2 bond pairs + 3 lone pairs (sp^{3}d) -> Linear",
+              "why": "Five electron domains adopt a trigonal bipyramid; placing all 3 bulky lone pairs on the equator leaves the two F atoms 180 deg apart (linear)."
+            },
+            {
+              "math": "XeF_{4}: 8 valence e^{-} -> 4 bond pairs + 2 lone pairs (sp^{3}d^{2}) -> Square planar",
+              "why": "Six electron domains form an octahedron; putting the 2 lone pairs opposite each other (axial) leaves 4 F atoms in a flat square plane."
+            },
+            {
+              "math": "XeOF_{4}: 5 sigma bonds + 1 lone pair (sp^{3}d^{2}) -> Square pyramidal",
+              "why": "One double-bonded =O and four –F atoms occupy 5 octahedral positions while the 1 lone pair sits at the sixth corner."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "XeF_{4} is tetrahedral like CH_{4} because it has 4 fluorine atoms bonded to xenon.",
+          "reality": "Never ignore LONE PAIRS on xenon! Xe has 8 valence electrons; using 4 for Xe–F bonds leaves 4 electrons = 2 lone pairs, making the steric number 6 (octahedral) and the molecular shape SQUARE PLANAR."
+        },
+        "check": {
+          "q": "Which noble gas is widely used in bright red-orange advertising signs and airport beacon lights?",
+          "opts": [
+            "Helium (He)",
+            "Neon (Ne)",
+            "Radon (Rn)"
+          ],
+          "ans": 1,
+          "why": "Neon emits an intense reddish-orange glow in electrical discharge tubes that penetrates fog well, ideal for signs and beacons."
+        }
+      }
     }
   ],
   "formulas": [

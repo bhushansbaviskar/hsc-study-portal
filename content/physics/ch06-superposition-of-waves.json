@@ -23,7 +23,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Eyzl1Hi3UaHajq7_i5CNtw1yb9a7Tswm/view",
-      "pageRange": "131–135"
+      "pageRange": "131–135",
+      "deep": {
+        "hook": "Flick a long clothesline tied to a wall and watch a crisp hump race down the rope: energy travels forward while each piece of rope only bobs up and down! When that hump hits the rigid wall, the wall yanks it downward, flipping the crest into a trough (a π radian phase reversal). By contrast, if the rope end is tied to a loose ring that can slide freely, the hump bounces back right-side up with zero phase flip!",
+        "aha": "A progressive wave y = A sin(ωt − kx) carries energy forward at v = ω/k = nλ; reflection from a denser/rigid boundary flips phase by π rad, while a rarer/free boundary causes no phase flip.",
+        "example": {
+          "prompt": "A progressive wave is given by y = 0.05 sin(20πt − 4πx) in SI units. Find its amplitude A, frequency n, wavelength λ, and wave speed v.",
+          "steps": [
+            {
+              "math": "Compare with y = A sin(2πnt − 2πx/λ)  ⇒  A = 0.05 m",
+              "why": "Match the given equation term-by-term with the standard progressive wave equation."
+            },
+            {
+              "math": "2πn = 20π ⇒ n = 10 Hz;   2π/λ = 4π ⇒ λ = 0.5 m",
+              "why": "Extract frequency from the coefficient of t and wavelength from the coefficient of x."
+            },
+            {
+              "math": "v = n λ = 10 × 0.5 = 5 m/s (along +x direction)",
+              "why": "The minus sign between t and x confirms the wave travels in the positive x-direction."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A wave y = A sin(ωt + kx) travels in the positive x-direction because of the '+' sign.",
+          "reality": "It is the OPPOSITE! A '+' sign between ωt and kx means the wave travels along the NEGATIVE x-direction, while a '−' sign means the POSITIVE x-direction. Always check the relative sign of t and x!"
+        },
+        "check": {
+          "q": "A transverse crest on a stretched string hits a rigid wall and reflects back. What does the reflected pulse look like?",
+          "opts": [
+            "A crest (zero phase change)",
+            "A trough (π radian phase reversal)",
+            "It disappears completely"
+          ],
+          "ans": 1,
+          "why": "By Newton's third law, the rigid wall exerts an opposite downward reaction on the upward crest, inverting it into a trough (phase change π)."
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +72,49 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1i5pSv1wlHUe3rKA_A18zCeMl0sAhHbIt/view",
-      "pageRange": "135–141"
+      "pageRange": "135–141",
+      "deep": {
+        "hook": "Pluck a sitar or guitar string and it looks like a glowing stationary loop—it does not seem to travel left or right at all! In reality, two identical waves are racing in opposite directions along the string and overlapping (superposing) every instant. At certain fixed spots called nodes the two waves always cancel to zero, while halfway between them at antinodes they reinforce to double amplitude!",
+        "aha": "Two identical opposing progressive waves superpose into a stationary wave y = (2A cos kx) sin ωt, with adjacent nodes or antinodes spaced λ/2 apart and zero net energy flow.",
+        "example": {
+          "prompt": "A stationary wave on a string is given by y = 0.04 cos(πx) sin(50πt) in SI units. Find the distance between two consecutive nodes and the wave speed.",
+          "steps": [
+            {
+              "math": "k = 2π / λ = π  ⇒  λ = 2 m",
+              "why": "Compare cos(πx) with cos(kx) to find the wave number k and wavelength λ."
+            },
+            {
+              "math": "Distance between consecutive nodes = λ / 2 = 2 / 2 = 1 m",
+              "why": "Each stationary loop spans exactly half a wavelength between adjacent zero-displacement nodes."
+            },
+            {
+              "math": "n = ω / (2π) = 50π / (2π) = 25 Hz  ⇒  v = nλ = 50 m/s",
+              "why": "Read frequency from sin(ωt) and multiply by λ to find the speed of the component waves."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In a stationary wave, the distance between a node and the nearest antinode is λ/2.",
+          "reality": "Node-to-Node = λ/2 and Antinode-to-Antinode = λ/2, so Node-to-nearest-Antinode is HALF of that: λ/4! Mixing up λ/2 and λ/4 is the #1 error in Chapter 6 numericals."
+        },
+        "check": {
+          "q": "In a stationary wave, how does the net energy transfer across a node behave?",
+          "opts": [
+            "Energy flows continuously from left to right",
+            "Energy is trapped locally between nodes with zero net transfer",
+            "Energy is destroyed at every node"
+          ],
+          "ans": 1,
+          "why": "Because nodes remain permanently at rest, no mechanical work passes across them; energy simply oscillates between KE and PE inside each loop."
+        },
+        "lab": {
+          "type": "wave_shm",
+          "title": "Explore Stationary Wave Nodes & Antinodes",
+          "params": {
+            "preset": "standing"
+          }
+        }
+      }
     },
     {
       "id": "s03",
@@ -50,7 +127,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1gJoPZBNuhwn1jBMQeki0Jamp7ikSGa1m/view",
-      "pageRange": "141–142"
+      "pageRange": "141–142",
+      "deep": {
+        "hook": "Why does a flute playing the note 'Sa' sound completely different from a violin playing the exact same 'Sa'? Both vibrate at the same lowest pitch (the fundamental frequency), yet each instrument mixes in its own unique recipe of higher overtones! Think of harmonics as the whole-number ladder (1n, 2n, 3n, 4n...) and overtones as whichever rungs above the fundamental the instrument actually plays.",
+        "aha": "Harmonics are integral multiples of the fundamental frequency (n, 2n, 3n...), whereas overtones are the higher frequencies actually present above the fundamental.",
+        "example": {
+          "prompt": "A closed organ pipe has fundamental frequency n = 200 Hz and produces only odd harmonics (n, 3n, 5n...). Identify its first overtone and second overtone.",
+          "steps": [
+            {
+              "math": "Fundamental (1st harmonic) = 200 Hz",
+              "why": "The lowest natural frequency is always the 1st harmonic and is never counted as an overtone."
+            },
+            {
+              "math": "1st overtone = 3n = 3 × 200 = 600 Hz (3rd harmonic)",
+              "why": "Because 2n is missing in a closed pipe, the very next available frequency is the 3rd harmonic."
+            },
+            {
+              "math": "2nd overtone = 5n = 5 × 200 = 1000 Hz (5th harmonic)",
+              "why": "Overtones are numbered sequentially by what is actually emitted, even when some harmonics are absent."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "The 1st overtone is always the 2nd harmonic.",
+          "reality": "That is true ONLY when all harmonics are present (open pipe or stretched string)! For a pipe closed at one end, even harmonics are missing, so 1st overtone = 3rd harmonic and 2nd overtone = 5th harmonic. Write this distinction clearly in MSBSHSE exams!"
+        },
+        "check": {
+          "q": "Which statement correctly distinguishes harmonics from overtones?",
+          "opts": [
+            "All overtones are always harmonics, and all harmonics are overtones",
+            "Harmonics are exact integer multiples of the fundamental, while overtones are the actual higher frequencies emitted above the fundamental",
+            "Overtones always have lower frequency than the fundamental"
+          ],
+          "ans": 1,
+          "why": "Overtones are simply all frequencies above the fundamental that a system actually produces (and in complex bodies like bells, overtones need not even be exact integer harmonics)."
+        }
+      }
     },
     {
       "id": "s04",
@@ -65,7 +177,86 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Qi2tMvmH1RQ09-LePmxn0N0w73GRqxXt/view",
-      "pageRange": "142–146"
+      "pageRange": "142–146",
+      "deep": {
+        "hook": "Blow gently across the mouth of an empty glass water bottle and you hear a deep, hollow hum—you just turned the bottle into a closed organ pipe! Because the bottom is sealed, air cannot move there (a node), while air at the open mouth vibrates freely (an antinode). Uncork both ends like a bamboo bansuri flute (an open pipe), and suddenly both ends are antinodes, doubling the pitch and unlocking every harmonic for a richer musical tone!",
+        "aha": "A closed pipe supports only odd harmonics with n_{c} = v/(4L), while an open pipe supports all harmonics with n_{o} = v/(2L), where effective length includes end correction e = 0.3d per open end.",
+        "example": {
+          "prompt": "An open organ pipe of length L = 0.5 m resonates in air where sound speed v = 340 m/s (neglect end correction). Find its fundamental frequency and 1st overtone.",
+          "steps": [
+            {
+              "math": "n_{1} = v / (2 L) = 340 / (2 × 0.5) = 340 Hz",
+              "why": "In the fundamental mode of an open pipe, two antinodes at the ends fit half a wavelength (L = λ/2)."
+            },
+            {
+              "math": "n_{2} = 2 n_{1} = 2 × 340 = 680 Hz",
+              "why": "An open pipe supports all integer harmonics, so the 1st overtone is the 2nd harmonic."
+            },
+            {
+              "math": "Note: With end correction e, L_{eff} = L + 2e (open) or L + e (closed)",
+              "why": "The antinode forms slightly outside each open rim by e = 0.3d, slightly lowering the real pitch."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students use L + e for BOTH closed and open pipes when applying end correction.",
+          "reality": "End correction e = 0.3d occurs at every OPEN end! So a closed pipe (1 open end) has L_{eff} = l + e, whereas an open pipe (2 open ends) has L_{eff} = l + 2e. Check the pipe type twice before substituting!"
+        },
+        "check": {
+          "q": "If you close one end of an open organ pipe of length L (ignoring end correction), what happens to its fundamental frequency?",
+          "opts": [
+            "It doubles",
+            "It becomes half",
+            "It stays unchanged"
+          ],
+          "ans": 1,
+          "why": "Open pipe fundamental is v/(2L) and closed pipe fundamental is v/(4L), so closing one end cuts the fundamental frequency in half."
+        },
+        "lab": {
+          "type": "wave_shm",
+          "title": "Explore Harmonics & Overtones",
+          "params": {
+            "preset": "standing"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p6-organ-pipes.svg",
+          "ref": "Balbharati Physics Ch. 6, Fig. 6.13",
+          "caption": "Fundamental and first overtone stationary wave modes in closed and open organ pipes.",
+          "hotspots": [
+            {
+              "x": 16,
+              "y": 80,
+              "label": "Closed-end displacement node (N)",
+              "note": "Rigid closed end restricts air motion, always forming a displacement node."
+            },
+            {
+              "x": 16,
+              "y": 19,
+              "label": "Open-end antinode (A)",
+              "note": "Air vibrates with maximum amplitude at the open end (plus end correction e = 0.3d)."
+            },
+            {
+              "x": 38,
+              "y": 40,
+              "label": "Closed pipe 1st overtone (3n)",
+              "note": "Closed pipes produce only odd harmonics (1 : 3 : 5) because one end is a node and the other an antinode."
+            },
+            {
+              "x": 64,
+              "y": 50,
+              "label": "Open pipe fundamental (n = v/2L)",
+              "note": "Antinodes at both ends with a single central node; frequency is twice that of a closed pipe of equal length."
+            },
+            {
+              "x": 87,
+              "y": 50,
+              "label": "Open pipe 1st overtone (2n)",
+              "note": "Open pipes support all harmonics (1 : 2 : 3 : ...), producing a richer musical timbre."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s05",
@@ -79,7 +270,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1aOYD2G5WBepQ6N6BIVGVJC39nFNhrV8K/view",
-      "pageRange": "146–150"
+      "pageRange": "146–150",
+      "deep": {
+        "hook": "Watch a guitarist tune their instrument before a concert: twisting the peg tightens the string to raise the pitch, pressing a fret shortens the vibrating length to play higher notes, and the thick brass bass strings naturally sound deeper than the thin steel treble strings! Every one of those three musical tricks is captured in the single sonometer formula for a stretched string.",
+        "aha": "A stretched string of length l, tension T, and linear mass density m vibrates with fundamental frequency n = (1/2l)√(T/m), obeying the three laws of vibrating strings.",
+        "example": {
+          "prompt": "A sonometer wire of length l = 0.5 m and mass per unit length m = 0.004 kg/m is stretched by tension T = 160 N. Find its fundamental frequency.",
+          "steps": [
+            {
+              "math": "v = √(T / m) = √(160 / 0.004) = √(40000) = 200 m/s",
+              "why": "Transverse wave speed along a stretched string depends on tension T and linear density m (kg/m)."
+            },
+            {
+              "math": "n = v / (2 l) = 200 / (2 × 0.5)",
+              "why": "In the fundamental mode, the entire string length l forms one loop of length λ/2."
+            },
+            {
+              "math": "n = 200 Hz",
+              "why": "At 200 Hz, a paper rider on the wire flies off vigorously when a 200 Hz tuning fork touches the sound box."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In n = (1/2l)√(T/m), 'm' stands for the total mass of the wire.",
+          "reality": "'m' is LINEAR MASS DENSITY (mass per unit length = M/L, in kg/m), NOT total mass! Also remember tension T = Mg when a hanging mass M stretches the wire—never forget to multiply by g = 9.8 m/s^{2}."
+        },
+        "check": {
+          "q": "To double the fundamental frequency of a guitar string without changing its length or thickness, how must you change the tension T?",
+          "opts": [
+            "Double the tension (2T)",
+            "Quadruple the tension (4T)",
+            "Halve the tension (T/2)"
+          ],
+          "ans": 1,
+          "why": "Since n ∝ √T, raising frequency by a factor of 2 requires increasing tension by 2^{2} = 4 times."
+        }
+      }
     },
     {
       "id": "s06",
@@ -93,7 +319,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1JMvzncdiCrfHM-0nwHhTmM-gIgilhSTk/view",
-      "pageRange": "150–157"
+      "pageRange": "150–157",
+      "deep": {
+        "hook": "Strike two nearly identical tuning forks—say 256 Hz and 260 Hz—at the same time, and you hear a rhythmic 'wah-wah-wah-wah' throbbing 4 times every second! Those periodic swells (waxing) and dips (waning) are called beats, created as the two waves drift smoothly in and out of phase. Musicians listen for these beats while tuning a tabla or guitar: when the throbbing slows down and vanishes, the two notes are in perfect tune!",
+        "aha": "Superposing two sound waves of slightly different frequencies n_{1} and n_{2} produces beats of beat frequency N = |n_{1} − n_{2}|, audible up to about 10 Hz.",
+        "example": {
+          "prompt": "Tuning fork A (known frequency 320 Hz) produces 4 beats/s with fork B. When a tiny drop of wax is put on fork B, the beat frequency drops to 2 beats/s. Find the original frequency of B.",
+          "steps": [
+            {
+              "math": "n_{B} = 320 ± 4 = 324 Hz or 316 Hz",
+              "why": "Since N = |n_{A} − n_{B}| = 4, fork B could be either 4 Hz higher or 4 Hz lower than A."
+            },
+            {
+              "math": "Waxing increases inertia ⇒ lowers frequency n_{B}",
+              "why": "Adding wax makes the prongs heavier, so fork B vibrates slightly slower than before."
+            },
+            {
+              "math": "Beats decreased (4 → 2), so n_{B} moved CLOSER to 320 Hz ⇒ n_{B} = 324 Hz",
+              "why": "If n_{B} had been 316 Hz, lowering it further would have widened the gap and increased beats!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Filing a tuning fork lowers its frequency just like waxing it.",
+          "reality": "WAXING adds mass and LOWERS frequency; FILING removes mass near the tip and RAISES frequency! Draw a quick number line around the known frequency in MSBSHSE beat problems to pick the right sign with 100% certainty."
+        },
+        "check": {
+          "q": "Why can human ears NOT hear beats when two tuning forks of frequencies 256 Hz and 300 Hz are sounded together?",
+          "opts": [
+            "Because 44 beats/s exceeds the ~10 beats/s persistence-of-hearing limit of the human ear",
+            "Because beats only occur for identical frequencies",
+            "Because sound waves above 250 Hz do not superpose"
+          ],
+          "ans": 0,
+          "why": "The human ear retains a sound impression for about 0.1 s, so more than ~10 waxings per second blur together into a continuous sound."
+        }
+      }
     }
   ],
   "formulas": [

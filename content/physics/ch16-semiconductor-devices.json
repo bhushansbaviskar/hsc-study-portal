@@ -25,7 +25,81 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1cPNZP9izQ7-bC0K7gAbUFVqpXNtUvgMo/view",
-      "pageRange": "344–349"
+      "pageRange": "344–349",
+      "deep": {
+        "hook": "Your wall outlet delivers back-and-forth AC, but your laptop and phone demand smooth, one-way DC! A p-n junction diode acts like a one-way turnstile at a metro station — letting current pass forward while blocking reverse flow. Pair two diodes in a full-wave rectifier and add a capacitor 'water tank' filter, and bumpy AC turns into steady DC!",
+        "aha": "A full-wave rectifier uses two diodes (D_1 and D_2) conducting on alternate half-cycles to deliver unidirectional DC at ripple frequency 2f_in, which a parallel capacitor smooths by filling the valleys.",
+        "example": {
+          "prompt": "A 50 Hz AC mains supply feeds (a) a half-wave rectifier and (b) a centre-tapped full-wave rectifier. Compare their output ripple frequencies and explain why a capacitor connected across the load resistor R_L reduces ripple.",
+          "steps": [
+            {
+              "math": "f_{ripple, HWR} = f_{in} = 50 Hz",
+              "why": "A half-wave rectifier passes only one pulse per AC cycle and wastes the negative half, so output pulses repeat once every cycle (50 Hz)."
+            },
+            {
+              "math": "f_{ripple, FWR} = 2 f_{in} = 2 × 50 = 100 Hz",
+              "why": "In a full-wave rectifier, D_1 conducts during the positive half and D_2 flips the negative half upright, doubling the pulse rate to 100 Hz."
+            },
+            {
+              "math": "τ = R_{L} C ≫ T_{ripple}",
+              "why": "During each pulse peak the capacitor charges rapidly; as voltage dips it discharges slowly through R_L, bridging the gap into smooth DC."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students draw both diodes pointing in opposite directions in a centre-tapped full-wave rectifier, or forget to double the ripple frequency for FWR.",
+          "reality": "Both D_1 and D_2 must point the SAME way toward the load so both half-cycles send current through R_L in the same direction! Remember: FWR ripple frequency = 2f_in (100 Hz for 50 Hz mains)."
+        },
+        "check": {
+          "q": "In a centre-tapped full-wave rectifier during the negative half-cycle of the AC input, what are diodes D₁ and D₂ doing?",
+          "opts": [
+            "D₁ is reverse-biased (OFF) while D₂ is forward-biased (ON), driving current through R_L in the same direction",
+            "Both D₁ and D₂ are OFF, so output drops to zero",
+            "Both D₁ and D₂ are ON simultaneously, short-circuiting the transformer"
+          ],
+          "ans": 0,
+          "why": "The centre tap makes the two ends of the secondary 180° out of phase, so exactly one diode conducts each half-cycle and keeps current unidirectional through R_L."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "capacitor",
+          "title": "Capacitor Filter: See How Capacitance Stores Charge to Smooth Ripple",
+          "params": {
+            "preset": "capacitor"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p16-rectifier.svg",
+          "ref": "Balbharati Physics Ch. 16, Fig. 16.4",
+          "caption": "Center-tapped full-wave rectifier converting both halves of an AC cycle into pulsating DC.",
+          "hotspots": [
+            {
+              "x": 20,
+              "y": 50,
+              "label": "Center-tap (CT)",
+              "note": "Provides the zero-reference return path so the two secondary halves are 180° out of phase."
+            },
+            {
+              "x": 41,
+              "y": 28,
+              "label": "Diode D₁",
+              "note": "Forward-biased during the positive half-cycle of AC input, conducting current through R_L."
+            },
+            {
+              "x": 41,
+              "y": 72,
+              "label": "Diode D₂",
+              "note": "Forward-biased during the negative half-cycle, sending current through R_L in the same direction."
+            },
+            {
+              "x": 74,
+              "y": 50,
+              "label": "Load resistor (R_L)",
+              "note": "Receives unidirectional pulsating DC at ripple frequency 2f_AC."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -41,7 +115,81 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1oTrD95kZpCTEp35vqxqt8GLHxa4eGPYv/view",
-      "pageRange": "349–354"
+      "pageRange": "349–354",
+      "deep": {
+        "hook": "Ordinary diodes are just one-way valves, but tweak their doping and packaging and they become everyday superpowers! A Zener diode acts like a pressure-relief valve that clamps voltage rock-steady against power surges; a solar cell turns sunlight directly into electricity; a photodiode senses TV remotes; and an LED turns tiny currents into bright, cool light!",
+        "aha": "Special diodes exploit tailored p-n junctions: Zener regulates voltage in reverse breakdown (V_out = V_Z), photodiode senses light in reverse bias, solar cell generates emf without bias, and LED emits photons in forward bias.",
+        "example": {
+          "prompt": "A Zener diode of breakdown voltage V_Z = 6 V is used to regulate an unregulated DC input V_in = 15 V with a series resistor R_s = 300 Ω and load resistor R_L = 600 Ω. Find the total current I, load current I_L, and Zener current I_Z.",
+          "steps": [
+            {
+              "math": "I = (V_{in} - V_{Z}) / R_{s} = (15 - 6) / 300 = 0.03 A = 30 mA",
+              "why": "The Zener clamps the output at 6 V, so the excess voltage (15 − 6 = 9 V) drops across series resistor R_s, setting the total supply current."
+            },
+            {
+              "math": "I_{L} = V_{Z} / R_{L} = 6 / 600 = 0.01 A = 10 mA",
+              "why": "Because the load R_L is connected in parallel with the Zener diode, it receives the steady regulated voltage V_Z = 6 V."
+            },
+            {
+              "math": "I_{Z} = I - I_{L} = 30 - 10 = 20 mA",
+              "why": "By Kirchhoff's Current Law, the Zener absorbs the leftover 20 mA; if V_in rises or dips, I_Z adjusts automatically to hold V_out fixed at 6 V!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students connect a Zener diode in forward bias for voltage regulation, or forget why a photodiode is operated in reverse bias.",
+          "reality": "A Zener diode regulates ONLY in REVERSE breakdown (with a series resistor R_s to limit current). A photodiode is reverse-biased because fractional change in tiny dark current due to light is huge and easy to detect!"
+        },
+        "check": {
+          "q": "Which special-purpose diode is operated in FORWARD bias so electrons and holes recombine across the junction to emit visible light?",
+          "opts": [
+            "Light Emitting Diode (LED)",
+            "Zener voltage regulator diode",
+            "Photodiode light detector"
+          ],
+          "ans": 0,
+          "why": "Forward bias pushes electrons and holes into the junction where they recombine and release their band-gap energy as light photons (LED)."
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "photoelectric",
+          "title": "Photon Energy & Light Sensing in Photodiodes / Solar Cells",
+          "params": {
+            "preset": "photoelectric"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p16-zener.svg",
+          "ref": "Balbharati Physics Ch. 16, Fig. 16.10",
+          "caption": "Zener diode voltage regulator circuit maintaining constant output V_Z across load R_L.",
+          "hotspots": [
+            {
+              "x": 13,
+              "y": 52,
+              "label": "Unregulated DC input (V_in)",
+              "note": "Fluctuating DC supply voltage (must exceed breakdown voltage V_Z for regulation)."
+            },
+            {
+              "x": 38,
+              "y": 28,
+              "label": "Series resistor (R_s)",
+              "note": "Drops excess voltage (V_in − V_Z) and limits total current I = (V_in − V_Z)/R_s to protect the diode."
+            },
+            {
+              "x": 59,
+              "y": 51,
+              "label": "Reverse-biased Zener diode",
+              "note": "Operates in Zener breakdown; absorbs changes in current (I_Z = I − I_L) while clamping voltage at V_Z."
+            },
+            {
+              "x": 83,
+              "y": 52,
+              "label": "Regulated load (R_L)",
+              "note": "Connected in parallel with the Zener diode so output stays constant at V_out = V_Z."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -55,7 +203,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1EEOrFI_KLCGQq1eNnOOLCXI2ovvpWKga/view",
-      "pageRange": "354–359"
+      "pageRange": "354–359",
+      "deep": {
+        "hook": "Think of a garden tap controlling a firehose: a tiny twist of your wrist (microampere base current I_B) opens a valve that controls a torrent of water (milliampere collector current I_C)! That is how a Bipolar Junction Transistor (BJT) works as an amplifier — letting the whisper-weak signal from your phone microphone drive a booming speaker.",
+        "aha": "In a BJT, emitter current splits as I_E = I_B + I_C with large common-emitter current gain β = I_C/I_B = α/(1 − α), enabling a CE amplifier to boost weak AC signals with a 180° phase inversion.",
+        "example": {
+          "prompt": "For a transistor in common-emitter configuration, the current gain α_dc = 0.98 and base current is I_B = 40 μA. Calculate β_dc, collector current I_C, and emitter current I_E.",
+          "steps": [
+            {
+              "math": "β_{dc} = α_{dc} / (1 - α_{dc}) = 0.98 / (1 - 0.98) = 0.98 / 0.02 = 49",
+              "why": "Because 98% of emitter charge reaches the collector and only 2% leaks out the base, the collector-to-base ratio β is huge (49)."
+            },
+            {
+              "math": "I_{C} = β_{dc} I_{B} = 49 × 40 μA = 1960 μA = 1.96 mA",
+              "why": "A tiny 40 μA base current controls a nearly 2 mA collector current — almost 50× current amplification!"
+            },
+            {
+              "math": "I_{E} = I_{B} + I_{C} = 0.04 + 1.96 = 2.00 mA",
+              "why": "By charge conservation at the transistor, emitter current always equals the exact sum of base and collector currents."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students swap α and β, getting α > 1 or β < 1, or forget that a CE amplifier flips the output waveform upside down (180° phase shift).",
+          "reality": "Remember: α = I_C/I_E is ALWAYS slightly LESS than 1 (0.95–0.99), while β = I_C/I_B is ALWAYS LARGE (20–500)! Also check that emitter-base is forward-biased and collector-base is reverse-biased in active mode."
+        },
+        "check": {
+          "q": "In a Common-Emitter (CE) transistor amplifier, what is the phase difference between the input AC signal and the amplified output AC signal?",
+          "opts": [
+            "180° (output is inverted relative to input)",
+            "0° (output is in exact phase with input)",
+            "90° (output leads input by a quarter cycle)"
+          ],
+          "ans": 0,
+          "why": "When input voltage rises, I_B and I_C increase, causing a larger voltage drop I_C R_L across the collector resistor so V_out = V_CC − I_C R_L drops — a 180° phase reversal!"
+        }
+      }
     },
     {
       "id": "s04",
@@ -67,7 +250,81 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1ACU57bYajfP4F4WSi6oySe214RzgVoyV/view",
-      "pageRange": "359–364"
+      "pageRange": "359–364",
+      "deep": {
+        "hook": "Every smartphone, calculator, and ATM makes millions of decisions per second using nothing more than tiny electronic switches that answer YES (1) or NO (0)! Imagine a bank vault that opens ONLY if BOTH the manager AND the guard turn their keys (AND gate), or a home alarm that rings if EITHER the door OR the window opens (OR gate). Stack these simple gates together and you can build an entire computer!",
+        "aha": "Logic gates implement Boolean algebra on binary signals (0/1) — AND (A·B), OR (A+B), NOT (Ā), X-OR (A⊕B) — and universal gates NAND and NOR can construct any digital circuit on Earth.",
+        "example": {
+          "prompt": "Inputs A = 1 and B = 0 are applied to (a) an AND gate, (b) an OR gate, and (c) a NAND gate. Find the output Y for each gate and show how a NAND gate acts as a NOT gate when both inputs are tied together.",
+          "steps": [
+            {
+              "math": "Y_{AND} = A · B = 1 · 0 = 0,  Y_{OR} = A + B = 1 + 0 = 1",
+              "why": "AND requires ALL inputs to be 1 to output 1, whereas OR outputs 1 as soon as AT LEAST ONE input is 1."
+            },
+            {
+              "math": "Y_{NAND} = NOT(A · B) = NOT(1 · 0) = NOT(0) = 1",
+              "why": "NAND is an AND gate followed by a NOT bubble, so it flips the AND output 0 into 1."
+            },
+            {
+              "math": "Y = NOT(A · A) = NOT(A)",
+              "why": "Tying both inputs of a NAND gate together to a single signal A turns it into a NOT inverter — the first step in proving NAND is a universal gate!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students confuse NOR (output 1 only when BOTH inputs are 0) with NAND (output 0 only when BOTH inputs are 1), or forget the inversion bubble in circuit diagrams.",
+          "reality": "Always check the little circle (bubble) at the gate tip — it means NOT! In MSBSHSE truth-table questions, list all 4 input rows (00, 01, 10, 11) cleanly and write the Boolean expression beside the symbol."
+        },
+        "check": {
+          "q": "Why are NAND and NOR called 'universal gates' in digital electronics?",
+          "opts": [
+            "Any basic gate (NOT, AND, OR) and any complex logic circuit can be built using only NAND (or only NOR) gates",
+            "They are the only gates that work with both AC and DC voltages",
+            "They always output 1 regardless of their inputs"
+          ],
+          "ans": 0,
+          "why": "Chipmakers can manufacture billions of identical NAND or NOR gates and wire them into NOT, AND, OR, adders, and full CPUs!"
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "gates",
+          "title": "Interactive Digital Logic Gate Simulator",
+          "params": {
+            "preset": "gates"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p16-gates.svg",
+          "ref": "Balbharati Physics Ch. 16, Fig. 16.22",
+          "caption": "Standard logic gate symbols for AND, OR, and universal NAND gates.",
+          "hotspots": [
+            {
+              "x": 21,
+              "y": 28,
+              "label": "AND gate (Y = A · B)",
+              "note": "Output is HIGH (1) only when all inputs are HIGH (1)."
+            },
+            {
+              "x": 21,
+              "y": 67,
+              "label": "OR gate (Y = A + B)",
+              "note": "Output is HIGH (1) if at least one input is HIGH (1)."
+            },
+            {
+              "x": 70,
+              "y": 47,
+              "label": "NAND gate (Y = (A · B)')",
+              "note": "Universal gate — any Boolean function (NOT, AND, OR) can be built solely from NAND gates."
+            },
+            {
+              "x": 79,
+              "y": 47,
+              "label": "Inversion bubble",
+              "note": "Represents logical NOT at the output of the AND stage."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

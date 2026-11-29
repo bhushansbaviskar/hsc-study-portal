@@ -91,7 +91,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1bALQSxmiemuYKFBr1g5JddeHKCB-SCoS/view",
-      "pageRange": "1–2"
+      "pageRange": "1–2",
+      "deep": {
+        "hook": "Watch the blades of a ceiling fan on a hot afternoon: every mark on a blade traces a circle, while the Earth goes around the Sun in a giant orbit. Even when the fan spins at a steady speed, each point on the blade keeps changing direction every instant. In physics, changing direction means you are accelerating even if your speedometer never budges!",
+        "aha": "Uniform circular motion has constant speed yet continuous inward acceleration because the velocity vector keeps turning: v = rω and a_{r} = v^{2}/r = rω^{2}.",
+        "example": {
+          "prompt": "A ceiling fan blade tip is at radius r = 0.6 m and rotates at 300 rpm. Find its angular speed ω and linear speed v.",
+          "steps": [
+            {
+              "math": "n = 300 / 60 = 5 rps",
+              "why": "Convert revolutions per minute to revolutions per second so all quantities are in SI units."
+            },
+            {
+              "math": "ω = 2πn = 2 × 3.142 × 5 = 31.42 rad/s",
+              "why": "Each full revolution covers 2π radians, so multiplying frequency by 2π gives angular speed."
+            },
+            {
+              "math": "v = rω = 0.6 × 31.42 = 18.85 m/s",
+              "why": "Linear speed grows proportionally with distance from the axis, so the blade tip moves fastest."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In uniform circular motion, speed is constant, so acceleration must be zero.",
+          "reality": "Velocity is a vector; its direction changes continuously, creating centripetal acceleration a_{r} = ω^{2}r toward the center. In MSBSHSE papers, always mention 'changing direction of velocity' to earn the full 1-mark reason."
+        },
+        "check": {
+          "q": "Two ants sit on a spinning vinyl record: Ant A near the center and Ant B near the rim. Which statement is true?",
+          "opts": [
+            "Both have the same linear speed v",
+            "Both have the same angular speed ω, but Ant B has larger linear speed v",
+            "Ant A has larger angular speed ω than Ant B"
+          ],
+          "ans": 1,
+          "why": "A rigid disc rotates together so every point sweeps the same angle per second (same ω), while v = rω is larger at the rim."
+        }
+      }
     },
     {
       "id": "s02",
@@ -173,7 +208,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1oy9RG5w0Z2cvMiCaCLHIoyWAIvaSMjtg/view",
-      "pageRange": "2–3"
+      "pageRange": "2–3",
+      "deep": {
+        "hook": "When your bus takes a sharp left turn on a highway, you feel mysteriously thrown toward the right window. Nobody actually pushed you outward — your body simply wanted to keep moving straight while the bus seat pulled you inward! That inward pull is a real centripetal force, while the outward 'push' you feel inside the turning bus is a pseudo force called centrifugal force.",
+        "aha": "Centripetal force (F_{cp} = mv^{2}/r) is a real inward force supplied by tension, friction, or gravity, whereas centrifugal force is an equal outward pseudo force seen only in a rotating frame.",
+        "example": {
+          "prompt": "A 0.5 kg stone tied to a 1 m string is whirled in a horizontal circle at 4 m/s. Find the tension providing the centripetal force.",
+          "steps": [
+            {
+              "math": "F_{cp} = m v^{2} / r",
+              "why": "Any object moving in a circle of radius r at speed v requires this exact inward force."
+            },
+            {
+              "math": "T = 0.5 × 4^{2} / 1 = 0.5 × 16",
+              "why": "Here the string tension is the sole real horizontal force pulling the stone toward the center."
+            },
+            {
+              "math": "T = 8 N",
+              "why": "If the string snaps, this 8 N inward pull disappears and the stone flies off along the tangent."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Centripetal and centrifugal forces are an action-reaction pair that cancel each other out.",
+          "reality": "Action-reaction forces act on two different bodies, whereas centripetal and centrifugal forces are descriptions in different frames (inertial vs rotating). In MSBSHSE 'Distinguish between' questions, always write at least 4 clear paired points (frame, real/pseudo, direction, cause) for 2 marks."
+        },
+        "check": {
+          "q": "If the string whirling a stone in a horizontal circle suddenly snaps, how does the stone move (ignoring gravity)?",
+          "opts": [
+            "Straight radially outward away from the center",
+            "Along the straight tangent at the point of release",
+            "In a smaller spiral toward the center"
+          ],
+          "ans": 1,
+          "why": "Without the inward centripetal force, Newton's first law keeps the stone moving in the exact tangential direction of its instantaneous velocity."
+        }
+      }
     },
     {
       "id": "s03",
@@ -247,7 +317,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1IVMmwVGRg4CT35szvspEQQIgpZZZR_8b/view",
-      "pageRange": "3–4"
+      "pageRange": "3–4",
+      "deep": {
+        "hook": "Ever noticed how a scooter or car slows down before a sharp flat turn, especially during the monsoon when the road is wet? On a flat road, only the sideways grip (static friction) between the tyres and asphalt bends your path into a circle. If you go too fast or the road is oily, friction hits its ceiling and the vehicle skids straight out of the curve.",
+        "aha": "On a horizontal curved road, maximum static friction supplies the centripetal force, capping safe speed at v_{max} = √(μ_{s} r g).",
+        "example": {
+          "prompt": "A flat curved road has radius r = 50 m and coefficient of static friction μ_{s} = 0.5 between tyres and road. Find the maximum safe speed (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "f_{s,max} = μ_{s} N = μ_{s} m g = m v_{max}^{2} / r",
+              "why": "On a flat road normal reaction equals weight mg, and max static friction supplies the needed centripetal force."
+            },
+            {
+              "math": "v_{max} = √(μ_{s} r g) = √(0.5 × 50 × 9.8)",
+              "why": "Mass m cancels out from both sides, showing the speed limit is the same for a scooter or a heavy truck."
+            },
+            {
+              "math": "v_{max} = √(245) ≈ 15.65 m/s",
+              "why": "Exceeding 15.65 m/s demands more inward force than friction can offer, causing an outward skid."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A heavier truck has a higher safe turning speed on a flat road because it has more friction.",
+          "reality": "Both friction (μ_{s}mg) and required centripetal force (mv^{2}/r) are proportional to mass m, so m cancels completely. In board numericals, remember to convert km/h to m/s by multiplying by 5/18 before using v_{max} = √(μ_{s}rg)."
+        },
+        "check": {
+          "q": "During rain, μ_{s} on a flat turn drops to one-fourth of its dry value. What happens to the maximum safe speed?",
+          "opts": [
+            "It becomes one-fourth",
+            "It becomes half",
+            "It stays unchanged"
+          ],
+          "ans": 1,
+          "why": "Since v_{max} = √(μ_{s}rg) varies as √μ_{s}, reducing μ_{s} by a factor of 4 cuts the safe speed by √4 = 2."
+        }
+      }
     },
     {
       "id": "s04",
@@ -314,7 +419,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1fMPxFdxQSD6mWpO-yoYFx9iKaJJboFQS/view",
-      "pageRange": "4–5"
+      "pageRange": "4–5",
+      "deep": {
+        "hook": "At a village fair ('mela'), you may have seen a motorcyclist riding horizontally around the vertical wooden wall of a 'Maut ka Kuan' (Well of Death) without falling! How do they defy gravity? By riding fast enough so the wall pushes hard inward on the tyres, creating enough upward static friction to hold their weight.",
+        "aha": "In a Well of Death, the wall's normal reaction supplies the centripetal force (N = mv^{2}/r) while upward static friction balances weight (f_{s} = mg), requiring v_{min} = √(rg/μ_{s}).",
+        "example": {
+          "prompt": "A vertical cylindrical well of death has radius r = 5 m and μ_{s} = 0.4 between tyres and wall. Find the minimum speed so the rider does not slip down (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "N = m v^{2} / r  and  f_{s} = m g ≤ μ_{s} N",
+              "why": "The horizontal wall reaction provides centripetal force, while upward friction must at least match the rider's weight."
+            },
+            {
+              "math": "m g ≤ μ_{s} (m v^{2} / r)  ⇒  v_{min} = √(r g / μ_{s})",
+              "why": "Eliminating N and cancelling mass m gives the threshold speed needed to generate enough friction."
+            },
+            {
+              "math": "v_{min} = √(5 × 9.8 / 0.4) = √(122.5) ≈ 11.07 m/s",
+              "why": "Below 11.07 m/s the normal reaction weakens too much, friction drops below mg, and the bike slides down."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students mix up the flat-road formula √(μ_{s}rg) with the well-of-death formula √(rg/μ_{s}).",
+          "reality": "On a flat road, higher friction allows a higher MAXIMUM speed (μ_{s} in numerator). In a well of death, higher friction lowers the MINIMUM speed needed to stay up (μ_{s} in denominator). Check this physics sense in the exam to never flip μ_{s}!"
+        },
+        "check": {
+          "q": "If the rider in a Well of Death rides faster than v_{min}, what happens to the upward static friction force f_{s}?",
+          "opts": [
+            "It increases indefinitely as speed increases",
+            "It stays equal to the rider's weight mg",
+            "It drops to zero"
+          ],
+          "ans": 1,
+          "why": "Static friction is self-adjusting: although maximum possible friction μ_{s}N grows with speed, the actual upward friction only needs to balance mg."
+        }
+      }
     },
     {
       "id": "s05",
@@ -383,7 +523,86 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1ZRj7wl2rVE_bmdc9YMThhZckcmh0ozFp/view",
-      "pageRange": "5–7"
+      "pageRange": "5–7",
+      "deep": {
+        "hook": "Drive along the Mumbai-Pune Expressway and you will notice the outer edge of every curved highway ramp is raised higher than the inner edge. Engineers do this so you do not have to gamble on tyre friction during monsoon rain! Tilting the road tilts the normal reaction inward, letting the road itself push your car around the bend.",
+        "aha": "Banking a curve at angle θ tilts the normal reaction so N sinθ supplies the centripetal force, giving an optimum zero-friction speed v_{0} = √(r g tanθ).",
+        "example": {
+          "prompt": "A curved highway of radius r = 100 m is banked at θ = 15° (tan 15° = 0.268). Calculate the optimum speed v_{0} at which no friction is needed (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "N cosθ = m g  and  N sinθ = m v_{0}^{2} / r",
+              "why": "Resolve the tilted normal reaction vertically to balance weight and horizontally to supply centripetal force."
+            },
+            {
+              "math": "tanθ = v_{0}^{2} / (r g)  ⇒  v_{0} = √(r g tanθ)",
+              "why": "Dividing the horizontal equation by the vertical equation eliminates both N and mass m."
+            },
+            {
+              "math": "v_{0} = √(100 × 9.8 × 0.268) = √(262.64) ≈ 16.21 m/s",
+              "why": "At 16.21 m/s (~58 km/h), tyres experience zero sideways friction and minimum wear."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "On a banked road, static friction always points down the slope.",
+          "reality": "Friction points down the slope only when v > v_{0} (car tends to skid outward); when v < v_{0}, the car tends to slide inward so friction points UP the slope. In MSBSHSE 3-mark derivations, draw a clean FBD showing N, N cosθ, N sinθ, and mg — the diagram carries 1 full mark."
+        },
+        "check": {
+          "q": "If a car drives slower than the optimum speed v_{0} on a banked road, which way does static friction act?",
+          "opts": [
+            "Down the slope toward the center",
+            "Up the slope away from the center",
+            "Friction is zero"
+          ],
+          "ans": 1,
+          "why": "When v < v_{0}, N sinθ is larger than the required mv^{2}/r, so the car tends to slip down-slope and friction acts up-slope to oppose it."
+        },
+        "lab": {
+          "type": "banked_road",
+          "title": "Explore Banked Road Forces",
+          "params": {
+            "preset": "banked"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p1-banking.svg",
+          "ref": "Balbharati Physics Ch. 1, Fig. 1.7",
+          "caption": "Free-body diagram of a vehicle negotiating a banked curved road.",
+          "hotspots": [
+            {
+              "x": 44,
+              "y": 22,
+              "label": "Normal reaction (N)",
+              "note": "Perpendicular to the banked road surface; resolved into vertical and horizontal components."
+            },
+            {
+              "x": 50,
+              "y": 23,
+              "label": "Vertical component (N cosθ)",
+              "note": "Balances the weight mg of the vehicle when friction is absent: N cosθ = mg."
+            },
+            {
+              "x": 34,
+              "y": 54,
+              "label": "Centripetal component (N sinθ)",
+              "note": "Provides the necessary horizontal centripetal force: N sinθ = mv²/r."
+            },
+            {
+              "x": 50,
+              "y": 86,
+              "label": "Weight (mg)",
+              "note": "Acts vertically downward through the center of mass of the vehicle."
+            },
+            {
+              "x": 25,
+              "y": 78,
+              "label": "Angle of banking (θ)",
+              "note": "Optimum speed without friction satisfies tan θ = v² / (rg)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s06",
@@ -450,7 +669,80 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1rneX_hFotRkCM-uUqqdRAGiN2HiD0AaK/view",
-      "pageRange": "7–9"
+      "pageRange": "7–9",
+      "deep": {
+        "hook": "Tie a key to a thread and whirl it so the key moves in a neat horizontal circle while the thread sweeps out an ice-cream cone in the air. That simple toy is a conical pendulum! Just like a banked road tilts the normal reaction, here the tilted string tension holds the bob up against gravity while simultaneously pulling it into a horizontal circle.",
+        "aha": "Resolving string tension into T cosθ = mg and T sinθ = mrω^{2} yields the conical pendulum period T = 2π√(L cosθ / g), which depends only on vertical height h = L cosθ.",
+        "example": {
+          "prompt": "A conical pendulum of length L = 1.0 m revolves with semi-vertical angle θ = 60° (cos 60° = 0.5). Find its time period T (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "h = L cosθ = 1.0 × 0.5 = 0.5 m",
+              "why": "The vertical distance from the suspension point to the horizontal circle controls the restoring geometry."
+            },
+            {
+              "math": "T = 2π √(L cosθ / g) = 2 × 3.142 × √(0.5 / 9.8)",
+              "why": "Substitute h = L cosθ and g into the standard conical pendulum period formula."
+            },
+            {
+              "math": "T = 6.284 × √(0.0510) ≈ 1.42 s",
+              "why": "Notice the period is independent of the bob's mass and decreases as the cone opens wider."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "If you spin a conical pendulum fast enough, the string can become completely horizontal (θ = 90°).",
+          "reality": "Since T cosθ = mg, at θ = 90° we have cos 90° = 0, which would require infinite tension T = mg/cos 90° = ∞! Thus the string can never be strictly horizontal. In board answers, state 'T = mg/cosθ → ∞ as θ → 90°' for full marks."
+        },
+        "check": {
+          "q": "As you whirl a conical pendulum faster so the angle θ increases, what happens to its time period T?",
+          "opts": [
+            "T increases because the circle is wider",
+            "T decreases because L cosθ becomes smaller",
+            "T stays constant because L and g are unchanged"
+          ],
+          "ans": 1,
+          "why": "In T = 2π√(L cosθ / g), increasing θ shrinks cosθ, reducing the vertical height h and making each revolution faster."
+        },
+        "lab": {
+          "type": "banked_road",
+          "title": "Explore Conical Pendulum",
+          "params": {
+            "preset": "conical"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p1-conical.svg",
+          "ref": "Balbharati Physics Ch. 1, Fig. 1.11",
+          "caption": "Forces acting on the bob of a conical pendulum moving in a horizontal circle.",
+          "hotspots": [
+            {
+              "x": 52,
+              "y": 28,
+              "label": "Semi-vertical angle (θ)",
+              "note": "Angle made by the string of length L with the vertical axis; radius r = L sinθ."
+            },
+            {
+              "x": 61,
+              "y": 39,
+              "label": "String tension (T)",
+              "note": "Directed along the string toward the fixed point of suspension."
+            },
+            {
+              "x": 54,
+              "y": 69,
+              "label": "Centripetal force (T sinθ)",
+              "note": "Horizontal component directed toward the center of the circular path: T sinθ = mrω²."
+            },
+            {
+              "x": 71,
+              "y": 93,
+              "label": "Weight (mg)",
+              "note": "Balanced by vertical tension component T cosθ = mg, giving T = 2π√(L cosθ / g)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s07",
@@ -518,7 +810,74 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1JPU13gbJmm1haXwIducI1SyCAq--A1AT/view",
-      "pageRange": "9–11"
+      "pageRange": "9–11",
+      "deep": {
+        "hook": "Swing a bucket of water swiftly in a vertical circle overhead and—amazingly—not a drop spills even when the bucket is upside down at the top! Gravity slows the bucket as it climbs and speeds it up as it plunges, so vertical circular motion is non-uniform. At the top, gravity helps pull the water inward, while at the bottom the handle must fight gravity AND pull the bucket upward into the curve.",
+        "aha": "To complete a vertical loop on a string without slacking, minimum speeds are √(rg) at the top, √(3rg) midway, and √(5rg) at the bottom, with T_{bottom} − T_{top} = 6mg.",
+        "example": {
+          "prompt": "A stone of mass 0.2 kg tied to a 0.9 m string is whirled in a vertical circle. Find the minimum speed needed at the lowest point to just complete the loop (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "v_{top} = √(r g)",
+              "why": "At the highest point, minimum speed occurs when string tension just reaches zero and gravity alone provides centripetal force."
+            },
+            {
+              "math": "½ m v_{bottom}^{2} = ½ m v_{top}^{2} + m g (2r)  ⇒  v_{bottom} = √(5 r g)",
+              "why": "By conservation of mechanical energy, the stone gains 2mgr of kinetic energy dropping through diameter 2r."
+            },
+            {
+              "math": "v_{bottom} = √(5 × 0.9 × 9.8) = √(44.1) ≈ 6.64 m/s",
+              "why": "Launching slower than 6.64 m/s at the bottom causes the string to go slack before reaching the top."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "The minimum speed at the top of a vertical circle is zero for both a string and a rigid rod.",
+          "reality": "For a string (which cannot push), v_{top,min} = √(rg) and v_{bottom,min} = √(5rg). For a rigid massless rod (which can support the bob at the top), v_{top,min} = 0 and v_{bottom,min} = √(4rg). MSBSHSE MCQs love testing this exact string-vs-rod distinction!"
+        },
+        "check": {
+          "q": "A bob completes a vertical circle on a string. What is the difference in string tension between the lowest and highest points (T_{L} − T_{H})?",
+          "opts": [
+            "2mg",
+            "4mg",
+            "6mg"
+          ],
+          "ans": 2,
+          "why": "Between bottom and top, gravity changes direction relative to the center (contributing 2mg) and speed drops via 2mgr energy loss (contributing 4mg), totalling 6mg."
+        },
+        "lab": {
+          "type": "banked_road",
+          "title": "Explore Vertical Circular Motion",
+          "params": {
+            "preset": "vcm"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p1-vcm.svg",
+          "ref": "Balbharati Physics Ch. 1, Fig. 1.14",
+          "caption": "Minimum speeds at the top, midway, and bottom positions in vertical circular motion.",
+          "hotspots": [
+            {
+              "x": 50,
+              "y": 16,
+              "label": "Highest point (v_min = √rg)",
+              "note": "String tension approaches zero here; gravity alone supplies the centripetal force."
+            },
+            {
+              "x": 72,
+              "y": 50,
+              "label": "Midway horizontal (v = √3rg)",
+              "note": "By energy conservation from the top, kinetic energy increases by mgr; tension T = 3mg."
+            },
+            {
+              "x": 50,
+              "y": 84,
+              "label": "Lowest point (v = √5rg)",
+              "note": "Maximum speed and maximum tension (T_bottom − T_top = 6mg) required to complete the loop."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s08",
@@ -586,7 +945,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1_XKPwhDh19gfAeBnYkABRVfHSAz0NKKZ/view",
-      "pageRange": "11–12"
+      "pageRange": "11–12",
+      "deep": {
+        "hook": "When a car zips fast over a humped railway over-bridge, your stomach gets that sudden 'weightless' tickle right at the crest! At the top of a convex bridge, gravity pulls you toward the center of the curve while the road pushes up, so the normal reaction drops below your true weight. Go faster than √(rg) and the tyres actually lift off the bridge!",
+        "aha": "At the crest of a convex over-bridge, mg − N = mv^{2}/r lowers the apparent weight N, so the vehicle loses contact if v > √(rg); in a sphere of death, the rider needs v ≥ √(rg) at the top.",
+        "example": {
+          "prompt": "A convex over-bridge has radius of curvature r = 40 m. Find the maximum speed at which a car can cross the highest point without losing contact with the road (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "m g − N = m v^{2} / r",
+              "why": "At the top of a convex curve, the net downward force toward the center of curvature equals the centripetal force."
+            },
+            {
+              "math": "Set N = 0  ⇒  v_{max} = √(r g)",
+              "why": "The car is just about to lift off the road when the normal reaction N from the surface drops to zero."
+            },
+            {
+              "math": "v_{max} = √(40 × 9.8) = √(392) ≈ 19.8 m/s",
+              "why": "Above 19.8 m/s (~71 km/h), gravity alone cannot bend the car's trajectory sharply enough to follow the bridge."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "On a concave dip (valley), the car feels lighter just like on a convex bridge.",
+          "reality": "At the bottom of a concave dip, the center of curvature is ABOVE the car, so N − mg = mv^{2}/r ⇒ N = mg + mv^{2}/r, making the car press HARDER against the road. Check the center-of-curvature direction before writing the sign of N!"
+        },
+        "check": {
+          "q": "A 1000 kg car crosses the top of a convex bridge of radius 50 m at 10 m/s (g = 9.8 m/s^{2}). How does the normal force N compare with its weight mg?",
+          "opts": [
+            "N is smaller than mg by 2000 N",
+            "N is larger than mg by 2000 N",
+            "N is exactly equal to mg"
+          ],
+          "ans": 0,
+          "why": "N = mg − mv^{2}/r = mg − 1000(100)/50 = mg − 2000 N, so the car pushes less hard on the bridge crest."
+        }
+      }
     },
     {
       "id": "s09",
@@ -663,7 +1057,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1Inb4SYfMKoKt2uXnkwuRCT-814M9jn0h/view",
-      "pageRange": "12–14"
+      "pageRange": "12–14",
+      "deep": {
+        "hook": "Try spinning a heavy bicycle wheel versus a small metal disc of the exact same mass: the wheel is much harder to start and stop spinning! Why? Because its mass is packed far out at the rim rather than near the axle. In rotational motion, mass alone does not decide inertia—how far that mass sits from the axis of rotation matters even more.",
+        "aha": "Moment of inertia I = Σ m_{i}r_{i}^{2} is the rotational analogue of mass, scaling with the square of distance from the axis, and stores rotational kinetic energy KE_{rot} = ½ I ω^{2}.",
+        "example": {
+          "prompt": "A uniform solid disc of mass M = 4 kg and radius R = 0.5 m rotates about its central axis at ω = 10 rad/s. Find its moment of inertia I, radius of gyration K, and rotational KE.",
+          "steps": [
+            {
+              "math": "I = ½ M R^{2} = 0.5 × 4 × 0.5^{2} = 0.5 kg·m^{2}",
+              "why": "For a uniform disc about its central perpendicular axis, mass is spread from 0 to R giving factor ½."
+            },
+            {
+              "math": "K = √(I / M) = √(0.5 / 4) = 0.354 m",
+              "why": "Radius of gyration K is the single equivalent distance where all mass could sit to produce the same I."
+            },
+            {
+              "math": "KE_{rot} = ½ I ω^{2} = 0.5 × 0.5 × 10^{2} = 25 J",
+              "why": "Rotational kinetic energy mirrors ½mv^{2} with I replacing m and ω replacing v."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Moment of inertia is a fixed property of a body, like its mass.",
+          "reality": "Moment of inertia changes whenever you change the axis of rotation (for example, disc about central axis is ½MR^{2}, but about a diameter is ¼MR^{2}). Always state the exact axis in MSBSHSE definitions and numericals!"
+        },
+        "check": {
+          "q": "A hollow ring and a solid disc have the same mass M and same radius R. Which one has a larger moment of inertia about its central axis?",
+          "opts": [
+            "The solid disc (½MR^{2})",
+            "The hollow ring (MR^{2})",
+            "Both have the same moment of inertia"
+          ],
+          "ans": 1,
+          "why": "All of the ring's mass sits at the maximum distance R from the axis, whereas the disc has mass distributed closer to the center."
+        }
+      }
     },
     {
       "id": "s10",
@@ -733,7 +1162,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1Sy2JMCgu9HqAOogrk2hq2FE75iOdOamE/view",
-      "pageRange": "14–16"
+      "pageRange": "14–16",
+      "deep": {
+        "hook": "Suppose you already know how hard it is to spin a cricket bat or a ceiling-fan disc about its center, and now someone asks you to swing it about its edge instead. Do you have to re-integrate every particle from scratch? No! Two brilliant geometric shortcuts—the Parallel Axes and Perpendicular Axes theorems—let you shift or tilt the axis in one single line of algebra.",
+        "aha": "The parallel axes theorem shifts any axis by distance h via I_{o} = I_{c} + Mh^{2}, while the perpendicular axes theorem relates three orthogonal axes of a flat lamina via I_{z} = I_{x} + I_{y}.",
+        "example": {
+          "prompt": "Given I_{c} = ½MR^{2} for a uniform disc about its central perpendicular axis, find its moment of inertia about a tangent perpendicular to its plane (M = 2 kg, R = 0.5 m).",
+          "steps": [
+            {
+              "math": "I_{c} = ½ M R^{2} = 0.5 × 2 × 0.5^{2} = 0.25 kg·m^{2}",
+              "why": "Start with the known moment of inertia about the parallel axis passing through the center of mass."
+            },
+            {
+              "math": "I_{tangent} = I_{c} + M R^{2} = (3/2) M R^{2}",
+              "why": "The tangent axis is parallel to the central axis at distance h = R, so apply the parallel axes theorem."
+            },
+            {
+              "math": "I_{tangent} = 0.25 + 2 × 0.25 = 0.75 kg·m^{2}",
+              "why": "Moving the axis away from the center of mass always increases the moment of inertia."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "The perpendicular axes theorem (I_{z} = I_{x} + I_{y}) can be applied to a solid sphere or cylinder.",
+          "reality": "Perpendicular axes theorem applies ONLY to a flat (2D planar) lamina with the x and y axes lying in its plane! Using it on a 3D sphere is a classic board error—instead, use I_{x} = I_{y} = I_{z} by symmetry for spheres."
+        },
+        "check": {
+          "q": "For a thin uniform ring of mass M and radius R (I_{z} = MR^{2} perpendicular to plane), what is its moment of inertia about any diameter in its plane?",
+          "opts": [
+            "MR^{2}",
+            "½ MR^{2}",
+            "2 MR^{2}"
+          ],
+          "ans": 1,
+          "why": "By perpendicular axes theorem I_{z} = I_{x} + I_{y}, and by symmetry I_{x} = I_{y} = I_{d}, so 2I_{d} = MR^{2} gives I_{d} = ½MR^{2}."
+        }
+      }
     },
     {
       "id": "s11",
@@ -802,7 +1266,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1b_4Db5hm7bvYX7V-wAqpoUpkI4HqkQIm/view",
-      "pageRange": "16–18"
+      "pageRange": "16–18",
+      "deep": {
+        "hook": "Push a heavy wooden door near its hinges and it barely budges; push the exact same door at the handle far from the hinges and it swings open effortlessly! The turning effect of a force is called torque, and it depends on both how hard you push and how far from the hinge you push. Torque changes a spinning object's angular momentum just as force changes linear momentum.",
+        "aha": "Torque τ = r × F = Iα is the rotational equivalent of force, and equals the time rate of change of angular momentum L = Iω: τ = dL/dt.",
+        "example": {
+          "prompt": "A flywheel of moment of inertia I = 2 kg·m^{2} starts from rest and reaches ω = 20 rad/s in 4 s under a constant torque. Find the angular acceleration α and applied torque τ.",
+          "steps": [
+            {
+              "math": "α = (ω − ω_{0}) / t = (20 − 0) / 4 = 5 rad/s^{2}",
+              "why": "Constant torque produces uniform angular acceleration, found from the change in angular speed per second."
+            },
+            {
+              "math": "τ = I α = 2 × 5 = 10 N·m",
+              "why": "Multiply moment of inertia by angular acceleration using the rotational form of Newton's second law."
+            },
+            {
+              "math": "L_{final} = I ω = 2 × 20 = 40 kg·m^{2}/s",
+              "why": "Check consistency: τ × t = 10 × 4 = 40 equals the total change in angular momentum ΔL."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Torque has the same SI unit (N·m) as work/energy, so you can write torque in Joules (J).",
+          "reality": "Even though N·m and Joule have identical dimensions [M^{1}L^{2}T^{-2}], torque is a vector (r × F) and MUST be written as N·m, never J. MSBSHSE examiners deduct ½ mark if you write J for torque!"
+        },
+        "check": {
+          "q": "If you double the distance of a spanner handle from a stubborn nut while applying the same perpendicular force, what happens to the torque?",
+          "opts": [
+            "Torque stays the same",
+            "Torque doubles",
+            "Torque becomes four times"
+          ],
+          "ans": 1,
+          "why": "Since τ = r F sin 90° = rF, doubling the lever arm r directly doubles the turning torque."
+        }
+      }
     },
     {
       "id": "s12",
@@ -872,7 +1371,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1_LTQ0DyT4h3ZmdLFjyC5Y62qPYKELMzi/view",
-      "pageRange": "18–19"
+      "pageRange": "18–19",
+      "deep": {
+        "hook": "Watch a classical Kathak dancer or an Olympic ice skater spinning with outstretched arms: the moment they pull their arms tightly to their chest, they suddenly whirl blazingly fast! No hidden motor kicked in—pulling mass closer to the spin axis shrank their moment of inertia I, so their spin speed ω had to jump up to keep angular momentum constant.",
+        "aha": "When net external torque on a system is zero (τ_{ext} = 0), total angular momentum is conserved: L = I_{1}ω_{1} = I_{2}ω_{2} = constant.",
+        "example": {
+          "prompt": "A turntable with a child sitting on it has moment of inertia I_{1} = 6 kg·m^{2} and spins at 20 rpm. The child pulls in their arms, reducing I_{2} to 4 kg·m^{2}. Find the new spin speed n_{2}.",
+          "steps": [
+            {
+              "math": "I_{1} ω_{1} = I_{2} ω_{2}  ⇒  I_{1} n_{1} = I_{2} n_{2}",
+              "why": "With no external friction torque, angular momentum is conserved and the 2π factor cancels from both sides."
+            },
+            {
+              "math": "6 × 20 = 4 × n_{2}",
+              "why": "Substitute initial and final moments of inertia along with initial spin speed in rpm."
+            },
+            {
+              "math": "n_{2} = 120 / 4 = 30 rpm",
+              "why": "Reducing I by one-third automatically boosts the spin rate by 50% to keep L constant."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Because angular momentum Iω is conserved when a skater pulls in their arms, rotational kinetic energy ½Iω^{2} must also stay constant.",
+          "reality": "Rotational KE = L^{2}/(2I) actually INCREASES when I decreases! That extra kinetic energy comes from the internal muscular work the skater does pulling their arms inward against centrifugal tendency."
+        },
+        "check": {
+          "q": "If a spinning planet were to shrink to half its radius without losing any mass, what would happen to its rotational speed ω?",
+          "opts": [
+            "It would double",
+            "It would become four times faster",
+            "It would drop to one-fourth"
+          ],
+          "ans": 1,
+          "why": "For a sphere I ∝ R^{2}, so halving R reduces I to ¼ of its value; by I_{1}ω_{1} = I_{2}ω_{2}, ω must quadruple."
+        }
+      }
     },
     {
       "id": "s13",
@@ -945,7 +1479,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1pwL7bIymPyO7npAfSvN5frJwZeWvoI_Z/view",
-      "pageRange": "19–23"
+      "pageRange": "19–23",
+      "deep": {
+        "hook": "Race a solid marble, a wooden cylinder, and a hollow bangle down a sloped textbook at the same instant: the solid marble always wins and the bangle always finishes last! Why does shape beat mass and radius? Because rolling objects must split their gravitational energy between moving forward (translation) and spinning (rotation), and a bangle wastes half its energy just spinning its heavy rim.",
+        "aha": "In pure rolling (v = Rω), total kinetic energy is KE = ½Mv^{2}(1 + K^{2}/R^{2}) and incline acceleration is a = g sinθ / (1 + K^{2}/R^{2}), so smaller K^{2}/R^{2} wins.",
+        "example": {
+          "prompt": "A solid sphere (K^{2}/R^{2} = 2/5) rolls without slipping down a 30° incline (sin 30° = 0.5). Find its linear acceleration a (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "a = g sinθ / (1 + K^{2}/R^{2})",
+              "why": "Use the standard pure-rolling acceleration formula where K^{2}/R^{2} accounts for the rotational inertia drag."
+            },
+            {
+              "math": "a = (9.8 × 0.5) / (1 + 2/5) = 4.9 / 1.4",
+              "why": "Substitute g sin 30° = 4.9 m/s^{2} and the solid sphere's shape factor 2/5 = 0.4."
+            },
+            {
+              "math": "a = 3.5 m/s^{2}",
+              "why": "This is smaller than the frictionless sliding acceleration (4.9 m/s^{2}) because part of the energy spins the sphere."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Pure rolling down an incline happens only on a completely frictionless surface.",
+          "reality": "On a frictionless incline, a sphere would just SLIDE without spinning! Static friction is essential to provide the torque that causes rotation, and because the contact point is instantaneously at rest, static friction does zero work."
+        },
+        "check": {
+          "q": "A hollow ring (K^{2}/R^{2} = 1), a solid disc (½), and a solid sphere (2/5) are released together from the top of an incline. Which reaches the bottom first?",
+          "opts": [
+            "The hollow ring",
+            "The solid disc",
+            "The solid sphere"
+          ],
+          "ans": 2,
+          "why": "Acceleration a = g sinθ / (1 + K^{2}/R^{2}) is largest when K^{2}/R^{2} is smallest, so the solid sphere (2/5 = 0.4) wins every time."
+        }
+      }
     },
     {
       "id": "s14",
@@ -1014,7 +1583,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1UKfz_IqAlql8FZKNP3sRAhRQUuDd3iVV/view",
-      "pageRange": "23–25"
+      "pageRange": "23–25",
+      "deep": {
+        "hook": "Board numericals in Rotational Dynamics love combining two ideas from the chapter—like banking plus friction, or energy conservation plus moment of inertia in rolling. Treat this stop as your final gym workout: spot whether the motion is circular (use F_{cp} = mv^{2}/r) or rigid-body rotation (use τ = Iα and L = Iω), convert rpm to rad/s, and watch every problem fall into place.",
+        "aha": "Mastering rotational dynamics comes down to translating linear laws into rotational twins: m → I, v → ω, F → τ, and ½mv^{2} → ½Iω^{2}.",
+        "example": {
+          "prompt": "A ring of mass 1 kg and radius 0.2 m rolls without slipping at v = 2 m/s. Find its total kinetic energy.",
+          "steps": [
+            {
+              "math": "KE_{total} = ½ M v^{2} (1 + K^{2}/R^{2})",
+              "why": "Combine translational kinetic energy and rotational kinetic energy in one clean rolling expression."
+            },
+            {
+              "math": "For a ring, K^{2}/R^{2} = 1  ⇒  KE_{total} = ½ × 1 × 2^{2} × (1 + 1)",
+              "why": "A thin ring has I = MR^{2}, meaning its rotational KE equals its translational KE."
+            },
+            {
+              "math": "KE_{total} = 2 × 2 = 4 J",
+              "why": "Total rolling energy is 4 J (2 J translational + 2 J rotational)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students forget to convert rpm to rad/s or diameter to radius before squaring in I = ½MR^{2}.",
+          "reality": "In MSBSHSE numericals, always list 'Given' in SI units first (r = d/2, ω = 2πn/60, v in m/s). Half a mark is awarded for the correct formula and another half for SI unit substitution."
+        },
+        "check": {
+          "q": "Which pair correctly matches a linear quantity with its rotational analogue?",
+          "opts": [
+            "Mass m ↔ Angular momentum L",
+            "Force F ↔ Torque τ",
+            "Momentum p ↔ Moment of inertia I"
+          ],
+          "ans": 1,
+          "why": "Force causes linear acceleration (F = ma) just as torque causes angular acceleration (τ = Iα), while m ↔ I and p ↔ L."
+        }
+      }
     }
   ],
   "board": [

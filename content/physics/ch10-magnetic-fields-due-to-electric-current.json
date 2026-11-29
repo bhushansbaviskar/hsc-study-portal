@@ -24,7 +24,87 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/155PJ-m05gKikdT1qgAPPE5X0bYaifnL-/view",
-      "pageRange": "230–234"
+      "pageRange": "230–234",
+      "deep": {
+        "hook": "When a fast proton enters an MRI magnet or a hospital cyclotron, the magnetic field never pushes it faster or slower — it only nudges it sideways, just like a leash pulling a running dog into a circle. Because the push is always perpendicular to the motion, the particle curls into a neat circle whose lap time surprisingly does not depend on its speed!",
+        "aha": "A perpendicular magnetic force F = qvB supplies pure centripetal force (mv²/r), doing zero work and locking the particle into circular motion with speed-independent cyclotron frequency f = qB/(2πm).",
+        "example": {
+          "prompt": "A proton (m = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C) moves perpendicular to a uniform magnetic field B = 0.5 T at speed v = 2 × 10⁶ m/s. Find the radius of its circular path and its cyclotron frequency.",
+          "steps": [
+            {
+              "math": "q v B = (m v^{2}) / r ⇒ r = (m v) / (q B)",
+              "why": "Equate the magnetic Lorentz force to the required centripetal force because the magnetic force acts radially inward."
+            },
+            {
+              "math": "r = (1.67 × 10^{-27} × 2 × 10^{6}) / (1.6 × 10^{-19} × 0.5) = 4.175 × 10^{-2} m ≈ 4.18 cm",
+              "why": "Substituting the proton's mass, speed, charge, and field strength gives a compact circular orbit of about 4.2 cm."
+            },
+            {
+              "math": "f = (q B) / (2π m) = (1.6 × 10^{-19} × 0.5) / (2 × 3.142 × 1.67 × 10^{-27}) ≈ 7.62 × 10^{6} Hz = 7.62 MHz",
+              "why": "Notice v cancels out of the frequency formula — faster protons travel a wider circle in the exact same time, which is why a fixed-frequency cyclotron works!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think a stronger magnetic field speeds up a charged particle or does positive work on it.",
+          "reality": "Because F = q(v × B) is always perpendicular to v, work done W = F·ds is strictly ZERO and kinetic energy stays constant! In a cyclotron, only the electric field in the Dee gap speeds up the ion."
+        },
+        "check": {
+          "q": "If a proton's speed v is doubled while moving perpendicular to the same uniform magnetic field B, what happens to its orbit radius r and cyclotron frequency f?",
+          "opts": [
+            "Radius r doubles, while frequency f stays exactly the same",
+            "Both radius r and frequency f double",
+            "Radius r stays the same, while frequency f halves"
+          ],
+          "ans": 0,
+          "why": "Since r = mv/(qB), doubling v doubles the circle's radius, so the proton travels twice the circumference at twice the speed — keeping f = qB/(2πm) unchanged."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "lorentz",
+          "title": "Interactive Cyclotron & Lorentz Force Simulator",
+          "params": {
+            "preset": "lorentz"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p10-cyclotron.svg",
+          "ref": "Balbharati Physics Ch. 10, Fig. 10.6",
+          "caption": "Cyclotron accelerator showing hollow D-shaped electrodes (Dees), perpendicular B-field, and spiral ion path.",
+          "hotspots": [
+            {
+              "x": 39,
+              "y": 47,
+              "label": "Central ion source",
+              "note": "Injects positively charged ions into the narrow gap between the two Dees."
+            },
+            {
+              "x": 24,
+              "y": 47,
+              "label": "Hollow Dee D₁",
+              "note": "Shielded from the electric field; uniform B-field bends the ion in a semicircle of radius r = mv/(qB)."
+            },
+            {
+              "x": 54,
+              "y": 47,
+              "label": "Hollow Dee D₂",
+              "note": "Each gap crossing accelerates the ion, increasing speed and orbital radius while cyclotron frequency f_c = qB/(2πm) stays constant."
+            },
+            {
+              "x": 39,
+              "y": 91,
+              "label": "High-frequency AC oscillator",
+              "note": "Reverses polarity at resonance frequency f_osc = f_c so ions accelerate every half-cycle."
+            },
+            {
+              "x": 66,
+              "y": 61,
+              "label": "Deflector & exit beam",
+              "note": "Extracts ions at maximum radius R with kinetic energy K_max = q²B²R² / (2m)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +118,73 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1m12CBpZIdOnZrVQc1RfnXXIcxg3MFams/view",
-      "pageRange": "234–239"
+      "pageRange": "234–239",
+      "deep": {
+        "hook": "Think of a revolving door pushed equally on opposite sides: one edge is pushed forward while the other is pulled back, making it twist smoothly. Inside a Moving Coil Galvanometer (MCG), current running up one side of a wire rectangle and down the other feels opposite magnetic forces — twisting the pointer until a delicate spring pushes back equally.",
+        "aha": "A radial magnetic field keeps the coil plane always parallel to B, so deflecting torque τ = NIAB stays linear and directly proportional to current (I ∝ θ).",
+        "example": {
+          "prompt": "A moving coil galvanometer has N = 100 turns, coil area A = 2 × 10⁻⁴ m², radial magnetic field B = 0.25 T, and torsional spring constant k = 5 × 10⁻⁷ N·m/rad. Find the deflection θ for a current I = 0.1 mA.",
+          "steps": [
+            {
+              "math": "τ_{d} = N I A B = 100 × (10^{-4}) × (2 × 10^{-4}) × 0.25 = 5 × 10^{-7} N·m",
+              "why": "Calculate the magnetic deflecting torque; because the field is radial, the angle between the coil normal and B is always 90° (sin 90° = 1)."
+            },
+            {
+              "math": "τ_{d} = τ_{r} ⇒ N I A B = k θ",
+              "why": "The pointer comes to rest when the restoring twist of the suspension fibre balances the magnetic deflecting torque."
+            },
+            {
+              "math": "θ = (5 × 10^{-7}) / (5 × 10^{-7}) = 1 rad ≈ 57.3^{°}",
+              "why": "Dividing deflecting torque by the spring constant gives the steady deflection angle, directly proportional to the current."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students confuse the angle in τ = NIAB sin θ (normal to B) with the angle between the plane of the coil and B.",
+          "reality": "In a radial field, the PLANE of the coil is always parallel to B (so its normal is perpendicular to B, making sin θ = 1 everywhere). State 'concave poles + soft-iron core produce a radial field' in MSBSHSE answers for full marks!"
+        },
+        "check": {
+          "q": "Why does a Moving Coil Galvanometer use concave cylindrical magnetic poles and a soft-iron core?",
+          "opts": [
+            "To create a radial magnetic field so torque is always maximum (NIAB) and scale is linear",
+            "To reduce the weight of the magnet",
+            "To make the coil spin continuously like a DC motor"
+          ],
+          "ans": 0,
+          "why": "A radial field ensures the magnetic lines always lie in the plane of the coil at every angle, keeping τ = NIAB constant per unit current so θ ∝ I."
+        },
+        "figure": {
+          "src": "assets/fig/p10-mcg.svg",
+          "ref": "Balbharati Physics Ch. 10, Fig. 10.10",
+          "caption": "Top view of a suspended moving-coil galvanometer with concave magnetic poles and soft-iron core.",
+          "hotspots": [
+            {
+              "x": 16,
+              "y": 50,
+              "label": "Concave North pole (N)",
+              "note": "Cylindrically shaped pole pieces produce a radial magnetic field."
+            },
+            {
+              "x": 50,
+              "y": 50,
+              "label": "Soft-iron cylindrical core",
+              "note": "Concentrates magnetic flux lines radially so the plane of the coil is always parallel to B."
+            },
+            {
+              "x": 50,
+              "y": 31,
+              "label": "Current-carrying coil",
+              "note": "Experiences deflecting torque τ = nIAB balanced by suspension spring torque cθ ⇒ I ∝ θ."
+            },
+            {
+              "x": 84,
+              "y": 50,
+              "label": "Concave South pole (S)",
+              "note": "Completes the radial field geometry, ensuring a linear deflection scale."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +198,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1yHFpUFeKmRN_7LEMsHWqe5UIj11OvWU1/view",
-      "pageRange": "239–244"
+      "pageRange": "239–244",
+      "deep": {
+        "hook": "Just as a single raindrop makes a tiny ripple and a million raindrops together make a wave, every tiny slice of a current-carrying wire contributes a small magnetic field around it. Biot-Savart law tells us how to add up those tiny magnetic ripples, which immediately explains why coiling a wire into a loop concentrates the magnetic field right at its centre!",
+        "aha": "Biot-Savart law dB = (μ_0/4π)(I dl sin θ / r²) sums every current slice to give B = μ_0 I θ/(4πR) for an arc and B = μ_0 NI/(2R) at the centre of a circular coil.",
+        "example": {
+          "prompt": "A circular coil of N = 50 turns and radius R = 10 cm carries a steady current I = 2 A. Calculate the magnetic induction B at the centre of the coil (μ_0 = 4π × 10⁻⁷ T·m/A).",
+          "steps": [
+            {
+              "math": "R = 10 cm = 0.10 m",
+              "why": "Convert the radius from centimetres to metres so all quantities are in standard SI units."
+            },
+            {
+              "math": "B = (μ_{0} N I) / (2 R)",
+              "why": "At the centre of a circular loop, every element dl is perpendicular to radius R, so integrating Biot-Savart over 2πR yields this compact formula."
+            },
+            {
+              "math": "B = (4π × 10^{-7} × 50 × 2) / (2 × 0.10) = 2π × 10^{-4} ≈ 6.284 × 10^{-4} T",
+              "why": "Substituting the values gives the magnetic field perpendicular to the coil plane (direction found by right-hand thumb rule)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students forget that parallel currents in the SAME direction ATTRACT each other (confusing it with like charges repelling).",
+          "reality": "Like charges repel, but parallel currents in the same direction ATTRACT with force per unit length f/L = μ_0 I_1 I_2/(2πd), while opposite currents repel. Double-check with right-hand rule!"
+        },
+        "check": {
+          "q": "Two long parallel wires carry equal currents in the SAME direction. What magnetic force acts between them?",
+          "opts": [
+            "They attract each other",
+            "They repel each other",
+            "There is no magnetic force between neutral wires"
+          ],
+          "ans": 0,
+          "why": "The magnetic field of wire 1 points into the page at wire 2, and applying I(L × B) pulls wire 2 directly toward wire 1."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "lorentz",
+          "title": "See How a Current-Generated B Field Bends Moving Charges",
+          "params": {
+            "preset": "lorentz"
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -65,7 +254,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1aoZHkSsLkhxor3Tx8cHYHKHQiRev3DWC/view",
-      "pageRange": "244–250"
+      "pageRange": "244–250",
+      "deep": {
+        "hook": "Calculating a magnetic field by slicing a thousand-turn coil with Biot-Savart law would take forever — like counting every brick in a stadium one by one. Ampere's circuital law is the smart shortcut for symmetric shapes: just draw a closed loop around the currents, count how much total current pokes through your loop, and the magnetic field pops right out!",
+        "aha": "Ampere's circuital law ∮ B·dl = μ_0 I_enclosed turns symmetric coils like a long solenoid or doughnut-shaped toroid into the simple one-line formula B = μ_0 n I.",
+        "example": {
+          "prompt": "A toroid of mean radius R = 15 cm has N = 1500 closely wound turns and carries a current I = 2 A. Find the magnetic induction inside the core of the toroid.",
+          "steps": [
+            {
+              "math": "n = N / (2π R) = 1500 / (2 × 3.142 × 0.15) ≈ 1591.5 turns/m",
+              "why": "First find the number of turns per unit length along the circular core of circumference 2πR."
+            },
+            {
+              "math": "∮ B  dl = μ_{0} N I ⇒ B(2π R) = μ_{0} N I ⇒ B = μ_{0} n I",
+              "why": "Apply Ampere's circuital law to a concentric circular path inside the toroid where B is uniform and tangent everywhere."
+            },
+            {
+              "math": "B = (4π × 10^{-7}) × 1591.5 × 2 ≈ 4.0 × 10^{-3} T = 4 mT",
+              "why": "Multiplying μ_0, turn density n, and current I gives the trapped magnetic field inside the toroid core (outside, B = 0)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students plug total turns N directly into B = μ_0 n I without dividing by length L (solenoid) or circumference 2πR (toroid).",
+          "reality": "Lowercase n ALWAYS means turns per unit length (m⁻¹), NOT total turns N! Write n = N/L or n = N/(2πR) explicitly in MSBSHSE board derivations to secure every step mark."
+        },
+        "check": {
+          "q": "For an ideal long solenoid carrying steady current I, where is the magnetic field strongest and most uniform?",
+          "opts": [
+            "Deep inside along the axis (B = μ₀nI), while it is nearly zero outside",
+            "Just outside the outer surface of the wire windings",
+            "Exactly at the two open ends, where B = 2μ₀nI"
+          ],
+          "ans": 0,
+          "why": "Inside a long solenoid, field lines are densely packed and parallel (B = μ₀nI), whereas at each open end the field drops to half (½μ₀nI)."
+        }
+      }
     }
   ],
   "formulas": [

@@ -550,8 +550,9 @@
     if (customUrl) {
       var lbl = label || (b && b.label) || "Textbook";
       var pgTxt = pageRange ? "pp. " + esc(pageRange) : (page != null && page !== "" ? "p. " + esc(page) : "");
+      var pfx = /^(Exact|View)\b/i.test(lbl) ? "" : "Exact ";
       return '<a class="chip ' + (cls || "") + '" href="' + esc(customUrl) + '" target="_blank" rel="noopener noreferrer" ' +
-        'title="Opens exact textbook pages in Google Drive">Exact ' + esc(lbl) + (pgTxt ? " · " + pgTxt : "") + "</a>";
+        'title="Opens exact textbook pages in Google Drive">' + pfx + esc(lbl) + (pgTxt ? " · " + pgTxt : "") + "</a>";
     }
     if (!b) return "";
     var pdf = pdfOf(page, bookId, ch);
@@ -1601,7 +1602,7 @@
     }
     // Card 3 — Interactive Textbook Figure
     if (d.figure && d.figure.src) {
-      var pins = Array.isArray(d.figure.pins) ? d.figure.pins : [];
+      var pins = Array.isArray(d.figure.hotspots) ? d.figure.hotspots : (Array.isArray(d.figure.pins) ? d.figure.pins : []);
       var activePin = pins.length ? Math.min(Math.max(0, ui.pin || 0), pins.length - 1) : -1;
       h += '<div class="card fig-exp-card"><h2>' + esc(d.figure.caption || "Interactive Textbook Figure") + "</h2>" +
         (d.figure.ref ? '<p class="small muted">' + esc(d.figure.ref) + " · Tap any numbered pin to inspect</p>" : "") +
@@ -1643,19 +1644,21 @@
           '<div class="trap-myth"><b>✗ Common Myth</b><p>' + fm(d.trap.myth) + "</p></div>" +
           '<div class="trap-real"><b>✓ Reality</b><p>' + fm(d.trap.reality) + "</p></div></div>";
       }
-      if (d.check && Array.isArray(d.check.options)) {
+      var chkOpts = d.check ? (Array.isArray(d.check.opts) ? d.check.opts : (Array.isArray(d.check.options) ? d.check.options : null)) : null;
+      var chkAns = d.check ? (typeof d.check.ans === "number" ? d.check.ans : d.check.answer) : -1;
+      if (chkOpts && chkOpts.length) {
         var picked = typeof ui.picked === "number" ? ui.picked : -1;
         h += '<div class="gut-box"><h3 class="gut-h">Quick Intuition Check</h3><p class="gut-q">' + fm(d.check.q) + '</p><div class="gut-opts">' +
-          d.check.options.map(function (opt, idx) {
+          chkOpts.map(function (opt, idx) {
             var cls = "opt";
             if (picked >= 0) {
-              if (idx === d.check.answer) cls += " right";
+              if (idx === chkAns) cls += " right";
               else if (idx === picked) cls += " wrong";
             }
             return '<button type="button" class="' + cls + '" data-act="deep-check" data-stop="' + esc(s.id) + '" data-idx="' + idx + '"' + (picked >= 0 ? " disabled" : "") + '><span class="ltr">' + "ABCD".charAt(idx) + "</span><span>" + fm(opt) + "</span></button>";
           }).join("") + "</div>";
         if (picked >= 0) {
-          var right = picked === d.check.answer;
+          var right = picked === chkAns;
           h += '<div class="gut-fb ' + (right ? "good" : "bad") + '"><b>' + (right ? "Spot on!" : "Not quite —") + "</b> " + fm(d.check.why) + "</div>";
         }
         h += "</div>";

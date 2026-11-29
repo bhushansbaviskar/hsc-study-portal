@@ -24,7 +24,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1MtECLbCRgZf07cSQCjSLhvWJNXLe6gm_/view",
-      "pageRange": "245–255"
+      "pageRange": "245–255",
+      "deep": {
+        "hook": "Toss a coin 10 times, or take 10 penalty kicks where each shot has the exact same chance p of scoring. Each try is an independent yes/no Bernoulli trial! To get exactly x goals out of n shots, there are ^{n}C_{x} ways to pick WHICH shots go in, each way having probability p^{x} q^{n−x} — and the average number of goals is simply np!",
+        "aha": "For X ~ B(n, p) with q = 1 − p, P(X = x) = ^{n}C_{x} p^{x} q^{n−x}, Mean E(X) = np, and Variance Var(X) = npq (always strictly less than the mean!).",
+        "example": {
+          "prompt": "A fair coin is tossed 6 times. Find the probability of getting (i) exactly 4 heads, and (ii) Mean and Variance.",
+          "steps": [
+            {
+              "math": "n = 6,  p = 1/2,  q = 1 − p = 1/2  =>  X ~ B(6, 1/2)",
+              "why": "Identify the number of independent trials n and constant success/failure probabilities p and q."
+            },
+            {
+              "math": "P(X = 4) = ^{6}C_{4} (1/2)^{4} (1/2)^{2} = 15 × (1/64) = 15/64",
+              "why": "Use P(X = x) = ^{n}C_{x} p^{x} q^{n−x} with ^{6}C_{4} = (6 × 5)/2 = 15."
+            },
+            {
+              "math": "Mean E(X) = np = 6(1/2) = 3 ;   Var(X) = npq = 6(1/2)(1/2) = 1.5",
+              "why": "Apply the direct binomial mean and variance formulas without building a full 7-row table."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Computing P(X ≥ 1) by adding P(1) + P(2) + ... + P(n) slowly, or forgetting that Variance < Mean for every Binomial distribution.",
+          "reality": "Use the complement shortcut P(X ≥ 1) = 1 − P(X = 0) = 1 − q^{n}! And in board questions asking 'Comment on Mean = 4, Var = 5', immediately spot it's IMPOSSIBLE because q = Var/Mean = 5/4 > 1."
+        },
+        "check": {
+          "q": "If a Binomial distribution has Mean = 6 and Variance = 4, what is the probability of success p?",
+          "opts": [
+            "2/3",
+            "1/3",
+            "1/2"
+          ],
+          "ans": 1,
+          "why": "Since Var/Mean = (npq)/(np) = q = 4/6 = 2/3, we get p = 1 − q = 1 − 2/3 = 1/3."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Binomial Distribution B(n, p) Simulator",
+          "params": {
+            "preset": "binomial",
+            "n": 8,
+            "p": 0.5
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m2-binomial.svg",
+          "ref": "Balbharati Maths II Ch 8 · §8.2",
+          "caption": "Binomial probability distribution B(n=6, p=0.5) showing symmetry around mean μ = np = 3 and variance npq.",
+          "hotspots": [
+            {
+              "x": 53,
+              "y": 32,
+              "label": "Mean & Mode μ = np = 3",
+              "note": "Peak probability P(X=3) = ⁶C₃(0.5)⁶ = 20/64 = 0.3125."
+            },
+            {
+              "x": 31,
+              "y": 68,
+              "label": "Probability Mass P(X=x)",
+              "note": "Given by ⁿCₓ pˣ qⁿ⁻ˣ for x = 0, 1, ..., n with q = 1 − p."
+            },
+            {
+              "x": 85,
+              "y": 28,
+              "label": "Variance Var(X) = npq",
+              "note": "Spread around mean: Var(X) = 6 × 0.5 × 0.5 = 1.5; standard deviation √(npq)."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

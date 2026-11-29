@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1MPMI6FA0z1mF311HZZ5JUSJzwMP_BvU4/view",
-      "pageRange": "214–217"
+      "pageRange": "214–217",
+      "deep": {
+        "hook": "Imagine a busy road junction where cars arrive from two lanes and leave through three lanes — no car magically appears or vanishes at the crossing. Now imagine hiking a hilly loop trail and returning to your exact starting spot: every metre you climbed up must equal every metre you walked back down. Electric circuits obey these exact same two common-sense bookkeeping rules!",
+        "aha": "Kirchhoff's Current Law (∑I = 0) is conservation of charge at every junction, while Kirchhoff's Voltage Law (∑IR + ∑E = 0) is conservation of energy around every closed loop.",
+        "example": {
+          "prompt": "At a circuit junction P, currents of 4 A and 2.5 A enter along two wires, while 1.8 A leaves along a third wire. Find the current leaving through the fourth wire, and check the voltage drop across a 5 Ω resistor carrying that current.",
+          "steps": [
+            {
+              "math": "I_{in} = 4 + 2.5 = 6.5 A",
+              "why": "First add all currents flowing into junction P so we know the total rate of charge arriving every second."
+            },
+            {
+              "math": "I_{4} = I_{in} - I_{3} = 6.5 - 1.8 = 4.7 A",
+              "why": "By Kirchhoff's Current Law (charge cannot pile up at a junction), the remaining current must exit through the fourth wire."
+            },
+            {
+              "math": "V = I_{4} R = 4.7 × 5 = 23.5 V",
+              "why": "Using Ohm's law for that branch gives the potential drop we would include with a minus sign when tracing a KVL loop along the current."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students often think a junction can 'store' extra current or forget to flip the sign of IR when tracing a loop opposite to the assumed current.",
+          "reality": "Charge never accumulates at a node, so ∑I = 0 always holds. For MSBSHSE full marks on KVL problems, clearly draw your loop arrow on the diagram and state your sign convention before writing equations."
+        },
+        "check": {
+          "q": "If you trace a closed circuit loop in the direction of current through a resistor R, what sign do you assign to the potential change IR in KVL?",
+          "opts": [
+            "Negative (−IR), because current flows from higher to lower potential",
+            "Positive (+IR), because resistors always boost voltage",
+            "Zero, because potential only changes across batteries"
+          ],
+          "ans": 0,
+          "why": "Current flows downhill in potential through a resistor, so moving along the current means a drop in potential (−IR)."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "wheatstone",
+          "title": "Test Kirchhoff's Laws on a Bridge Network",
+          "params": {
+            "preset": "wheatstone"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +80,87 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1cAetRdZwm5w-y3wSocOKXQfR9qYRteit/view",
-      "pageRange": "217–220"
+      "pageRange": "217–220",
+      "deep": {
+        "hook": "Think of an old-fashioned two-pan balance scale at a vegetable stall: you don't need to read a spring gauge — you just adjust weights until the beam sits perfectly level. A Wheatstone bridge is the electrical twin of that balance scale, comparing four resistors until zero current sneaks across the middle!",
+        "aha": "When the bridge is balanced (I_g = 0), opposite voltage drops match perfectly, locking the four resistances in the clean ratio P/Q = R/S.",
+        "example": {
+          "prompt": "In a metre bridge experiment, an unknown resistance X is in the left gap and a known resistance R = 12 Ω is in the right gap. The null point is found at l_X = 40 cm from the left end. Calculate X.",
+          "steps": [
+            {
+              "math": "l_{R} = 100 - l_{X} = 100 - 40 = 60 cm",
+              "why": "Since the metre bridge wire is exactly 100 cm long and uniform, the remaining length balances the known resistor R."
+            },
+            {
+              "math": "X / R = l_{X} / l_{R} ⇒ X = R · l_{X} / l_{R}",
+              "why": "Resistance of a uniform wire is proportional to its length, so the Wheatstone balance condition P/Q = R/S becomes a simple length ratio."
+            },
+            {
+              "math": "X = 12 × 40 / 60 = 8 Ω",
+              "why": "Substituting the balanced lengths gives the exact unknown resistance without any error from the galvanometer's internal resistance."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students assume a metre bridge gives the same accuracy wherever the null point lands along the 100 cm wire.",
+          "reality": "Percentage error is smallest when the null point lies near the middle (between 35 cm and 65 cm). In MSBSHSE theory questions, mention interchanging X and R to eliminate end-error!"
+        },
+        "check": {
+          "q": "At the balance point of a Wheatstone bridge, what happens if you swap the battery and the galvanometer?",
+          "opts": [
+            "The bridge stays balanced because the ratio P/Q = R/S is unchanged",
+            "A huge current rushes through the galvanometer",
+            "The unknown resistance doubles in value"
+          ],
+          "ans": 0,
+          "why": "The balance condition P/Q = R/S (equivalently P/R = Q/S) is completely symmetric between the battery and galvanometer diagonals."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "wheatstone",
+          "title": "Balance the Wheatstone Bridge to Null Current",
+          "params": {
+            "preset": "wheatstone"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p9-wheatstone.svg",
+          "ref": "Balbharati Physics Ch. 9, Fig. 9.6",
+          "caption": "Balanced Wheatstone bridge network for accurate measurement of an unknown resistance.",
+          "hotspots": [
+            {
+              "x": 36,
+              "y": 32,
+              "label": "Ratio arm P",
+              "note": "Known standard resistance in the upper-left branch."
+            },
+            {
+              "x": 64,
+              "y": 32,
+              "label": "Ratio arm Q",
+              "note": "Forms the ratio P/Q with arm P at balance."
+            },
+            {
+              "x": 36,
+              "y": 68,
+              "label": "Resistance arm R",
+              "note": "Adjustable known resistance used to achieve the null condition."
+            },
+            {
+              "x": 64,
+              "y": 68,
+              "label": "Unknown resistance S",
+              "note": "Determined precisely from the balance equation P/Q = R/S."
+            },
+            {
+              "x": 50,
+              "y": 50,
+              "label": "Galvanometer (G)",
+              "note": "Zero current (I_g = 0) indicates equal potentials across the bridge diagonal."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -51,7 +174,73 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1zcUBqvjaCzcXQfkNuso52vO6LCwCGvCY/view",
-      "pageRange": "220–224"
+      "pageRange": "220–224",
+      "deep": {
+        "hook": "Imagine trying to measure the air pressure in a bicycle tyre with a leaky gauge that lets air hiss out while you measure — your reading will always be a bit too low! An ordinary voltmeter does the same thing by sipping current from a cell, whereas a potentiometer matches the cell's voltage along a uniform wire until zero current flows.",
+        "aha": "Because a potentiometer works on the null-deflection principle (I = 0) along a uniform wire with constant potential gradient K = V/L, it measures a cell's true emf with E ∝ l.",
+        "example": {
+          "prompt": "A cell balances at length l_1 = 240 cm on a potentiometer wire when open-circuited, and at l_2 = 200 cm when shunted by an external resistor R = 10 Ω. Find the internal resistance r of the cell.",
+          "steps": [
+            {
+              "math": "E = K l_{1}  and  V = K l_{2}",
+              "why": "In open circuit the potentiometer balances the full emf E, while with resistor R connected it balances only the terminal potential difference V."
+            },
+            {
+              "math": "r = R (E / V - 1) = R (l_{1} / l_{2} - 1)",
+              "why": "Dividing the two balance equations cancels the potential gradient K, leaving internal resistance purely in terms of R and the two measured lengths."
+            },
+            {
+              "math": "r = 10 (240 / 200 - 1) = 10 × 0.2 = 2 Ω",
+              "why": "Evaluating the ratio shows the cell's internal resistance is 2 Ω, notice l_1 is always greater than l_2 because V < E."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students accidentally write r = R(l_2/l_1 − 1) and end up with a negative resistance, or forget that the driver cell emf must exceed the test cell emf.",
+          "reality": "Open-circuit balance length l_1 is always larger than closed-circuit length l_2, so the ratio is l_1/l_2 > 1. In MSBSHSE exams, always state 'draws zero current at null point' as the #1 advantage over a voltmeter."
+        },
+        "check": {
+          "q": "How can you increase the sensitivity of a potentiometer so it detects even tiny potential differences?",
+          "opts": [
+            "Decrease the potential gradient K by using a longer wire or lower driver current",
+            "Increase the potential gradient K using a higher voltage battery",
+            "Use a shorter, thicker copper wire"
+          ],
+          "ans": 0,
+          "why": "A smaller potential gradient K = V/L spreads each millivolt over a longer balancing length, making tiny voltages easy to read accurately."
+        },
+        "figure": {
+          "src": "assets/fig/p9-potentiometer.svg",
+          "ref": "Balbharati Physics Ch. 9, Fig. 9.10",
+          "caption": "Potentiometer principle circuit establishing a uniform potential gradient K along wire AB.",
+          "hotspots": [
+            {
+              "x": 44,
+              "y": 22,
+              "label": "Driving battery (E)",
+              "note": "Maintains a steady current I through the uniform resistance wire AB."
+            },
+            {
+              "x": 68,
+              "y": 56,
+              "label": "Potentiometer wire (AB)",
+              "note": "Uniform cross-section and resistivity ensure constant potential gradient K = V_AB / L."
+            },
+            {
+              "x": 50,
+              "y": 56,
+              "label": "Null-point jockey (J)",
+              "note": "At balance length l, unknown EMF equals potential drop V = Kl without drawing current."
+            },
+            {
+              "x": 38,
+              "y": 81,
+              "label": "Galvanometer (G)",
+              "note": "Shows zero deflection at the exact null point, making the potentiometer an ideal voltmeter."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s04",
@@ -65,7 +254,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1RnBeLyFwSgrMmoKoGEpgejVLlUO_ACK_/view",
-      "pageRange": "224–229"
+      "pageRange": "224–229",
+      "deep": {
+        "hook": "A delicate moving-coil galvanometer is like a jeweller's scale — even a few milliamperes push its needle all the way to the end! To measure big currents in a home circuit, you build a wide bypass lane (shunt) beside it so 99% of the traffic goes around; to measure high voltages, you put a tall speed-breaker resistor in series so only a tiny trickle enters the coil.",
+        "aha": "Adding a tiny parallel shunt S = I_g G / (I − I_g) turns a galvanometer into an ammeter, while adding a large series resistance X = V/I_g − G turns it into a voltmeter.",
+        "example": {
+          "prompt": "A galvanometer of resistance G = 40 Ω gives full-scale deflection for I_g = 5 mA. Find the resistance needed to convert it into (a) an ammeter of range 2 A and (b) a voltmeter of range 20 V.",
+          "steps": [
+            {
+              "math": "I_{g} = 5 mA = 5 × 10^{-3} A",
+              "why": "Always convert milliamperes to SI amperes first so the units match ohms and volts cleanly."
+            },
+            {
+              "math": "S = (I_{g} G) / (I - I_{g}) = (5 × 10^{-3} × 40) / (2 - 0.005) = 0.2 / 1.995 ≈ 0.1003 Ω",
+              "why": "Connect this tiny shunt in parallel so it carries the excess current (I − I_g) while both branches share the same voltage I_g G."
+            },
+            {
+              "math": "X = V / I_{g} - G = 20 / (5 × 10^{-3}) - 40 = 4000 - 40 = 3960 Ω",
+              "why": "Connect this high resistance in series so the total branch resistance V/I_g limits the current to the safe full-scale value I_g."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students mix up which conversion uses parallel vs series, or forget to state 'connected in parallel / in series' in the final numerical answer.",
+          "reality": "Ammeter = low shunt in PARALLEL (ideal R = 0); Voltmeter = high resistance in SERIES (ideal R = ∞). MSBSHSE examiners deduct ½ mark if you omit the connection type!"
+        },
+        "check": {
+          "q": "What happens to the total resistance of an ammeter when you increase its measuring range from 1 A to 5 A?",
+          "opts": [
+            "Its total resistance decreases because an even smaller parallel shunt is required",
+            "Its total resistance increases to block the extra current",
+            "Its total resistance stays equal to G"
+          ],
+          "ans": 0,
+          "why": "A higher current range means more current must bypass the coil, requiring a smaller shunt S in parallel, which lowers the net resistance."
+        }
+      }
     }
   ],
   "formulas": [

@@ -24,7 +24,67 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1-q_g6nreI6jPnoKxnxQxCrQZ9461VpYb/view",
-      "pageRange": "28–33"
+      "pageRange": "28–33",
+      "deep": {
+        "hook": "Pop open a chilled soda bottle and it fizzes violently: high CO_{2} pressure inside the sealed bottle forced extra gas into the drink, and releasing the cap drops the pressure so gas escapes (Henry's law). Now mix two friendly volatile liquids like benzene and toluene: each liquid's molecules take up a share of the surface, so each contributes vapour pressure strictly in proportion to its mole fraction (Raoult's law).",
+        "aha": "Gas solubility scales linearly with pressure (S = K_{H} P), while an ideal liquid mixture's total vapour pressure is the mole-fraction weighted sum P = P_{1}^{0} x_{1} + P_{2}^{0} x_{2}.",
+        "example": {
+          "prompt": "At 298 K, vapour pressures of pure benzene (P_{1}^{0}) and toluene (P_{2}^{0}) are 75 mmHg and 22 mmHg. Find the total vapour pressure of an ideal mixture with x_{1} = 0.4.",
+          "steps": [
+            {
+              "math": "x_{2} = 1 - x_{1} = 1 - 0.4 = 0.6",
+              "why": "In a binary solution, the mole fractions of the two components always sum to unity."
+            },
+            {
+              "math": "P_{1} = P_{1}^{0} x_{1} = 75 x 0.4 = 30.0 mmHg;  P_{2} = P_{2}^{0} x_{2} = 22 x 0.6 = 13.2 mmHg",
+              "why": "Apply Raoult's law to each volatile component individually to find its partial vapour pressure above the solution."
+            },
+            {
+              "math": "P_{total} = P_{1} + P_{2} = 30.0 + 13.2 = 43.2 mmHg",
+              "why": "By Dalton's law of partial pressures, total vapour pressure equals the sum of the individual partial pressures."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Higher Henry's law constant K_{H} (when written as S = K_{H} P) means lower solubility, or vice versa.",
+          "reality": "Always check the Balbharati convention! Balbharati Std XII writes S = K_{H} P (with K_{H} in mol dm^{-3} bar^{-1}), so larger K_{H} = HIGHER solubility. State the formula S = K_{H} P explicitly in your exam answer!"
+        },
+        "check": {
+          "q": "For an ideal solution obeying Raoult's law across all concentrations, which pair of conditions MUST hold?",
+          "opts": [
+            "Delta H_{mix} = 0 and Delta V_{mix} = 0",
+            "Delta H_{mix} > 0 and Delta V_{mix} < 0",
+            "Delta H_{mix} < 0 and Delta V_{mix} = 0"
+          ],
+          "ans": 0,
+          "why": "In an ideal solution, A–B interactions match A–A and B–B interactions, so mixing neither absorbs/releases heat nor changes total volume."
+        },
+        "figure": {
+          "src": "assets/fig/c2-raoult.svg",
+          "ref": "Balbharati Chem Ch 2 · Fig 2.3",
+          "caption": "Vapour pressure vs mole fraction for an ideal binary solution obeying Raoult's Law.",
+          "hotspots": [
+            {
+              "x": 16,
+              "y": 46,
+              "label": "Pure Component 1 (P₁°)",
+              "note": "Vapour pressure of pure volatile component A₁ when x₁ = 1, x₂ = 0."
+            },
+            {
+              "x": 84,
+              "y": 25,
+              "label": "Pure Component 2 (P₂°)",
+              "note": "Higher vapour pressure P₂° > P₁° indicates component 2 is more volatile."
+            },
+            {
+              "x": 50,
+              "y": 35,
+              "label": "Total Pressure P = P₁ + P₂",
+              "note": "Linear variation P = (P₂° − P₁°)x₂ + P₁° with ΔH_mix = 0 and ΔV_mix = 0."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +98,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/18DZJrx6fxqnR1bBr7Vm32SQTwmURmK0e/view",
-      "pageRange": "33–38"
+      "pageRange": "33–38",
+      "deep": {
+        "hook": "Imagine water molecules trying to leap off the surface of a pot to escape as steam. Sprinkle in sugar or salt, and non-volatile solute particles now occupy part of the surface like bystanders blocking the exit doors. Fewer water molecules escape (lower vapour pressure), so you must heat the pot hotter than 100 deg C to force vapour pressure back up to 1 atm (boiling point elevation).",
+        "aha": "Non-volatile solute particles lower vapour pressure in proportion to solute mole fraction x_{2}, which directly elevates the boiling point by Delta T_{b} = K_{b} m.",
+        "example": {
+          "prompt": "Dissolving 18 g of a non-volatile solute in 200 g of water raises the boiling point by 0.26 K (K_{b} = 0.52 K kg mol^{-1}). Find the molar mass M_{2} of the solute.",
+          "steps": [
+            {
+              "math": "m = (W_{2} / M_{2}) / (W_{1} / 1000) = (1000 W_{2}) / (M_{2} W_{1})",
+              "why": "Express molality m in moles of solute per kilogram of solvent (converting 200 g water to 0.2 kg)."
+            },
+            {
+              "math": "M_{2} = (1000 K_{b} W_{2}) / (Delta T_{b} W_{1}) = (1000 x 0.52 x 18) / (0.26 x 200)",
+              "why": "Substitute molality into Delta T_{b} = K_{b} m and rearrange to isolate the unknown molar mass M_{2}."
+            },
+            {
+              "math": "M_{2} = 9360 / 52 = 180 g/mol (Glucose)",
+              "why": "Notice 0.52 / 0.26 = 2 and 1000 / 200 = 5, giving 2 × 5 × 18 = 180 g/mol cleanly."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Delta T_{b} depends on the mass of the solute (g) or the chemical identity of the solute.",
+          "reality": "Colligative properties depend ONLY on the NUMBER of solute particles (molality m), never their chemical identity! Also remember W_{1} in the formula is mass of SOLVENT alone, NOT total solution mass."
+        },
+        "check": {
+          "q": "Why does adding a non-volatile solute to pure water raise its boiling point?",
+          "opts": [
+            "Solute particles increase the vapour pressure of water",
+            "Solute lowers vapour pressure, so higher temperature is needed for vapour pressure to reach 1 atm",
+            "Solute forms covalent bonds with water molecules"
+          ],
+          "ans": 1,
+          "why": "A liquid boils when its vapour pressure equals external atmospheric pressure; lowering vapour pressure forces a higher temperature to reach 1 atm."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "Boiling Elevation & Freezing Depression Lab",
+          "params": {
+            "preset": "colligative",
+            "m": 1,
+            "i": 1
+          }
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +156,67 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1GABo4c1QstUAlm4Z3a76AiKpA0Yhn8k3/view",
-      "pageRange": "38–42"
+      "pageRange": "38–42",
+      "deep": {
+        "hook": "Why do workers spread salt on icy mountain roads in winter, and why do shrivelled raisins plump up in a bowl of water? Salt ions get in the way of water molecules trying to lock into an ice crystal, forcing water to freeze well below 0 deg C (Delta T_{f} = K_{f} m). Meanwhile, pure water naturally rushes through a raisin's semipermeable skin toward the sweeter inside (osmosis), and the exact back-pressure needed to stop that rush is osmotic pressure (pi = MRT).",
+        "aha": "Solute particles disrupt crystal freezing (Delta T_{f} = K_{f} m) and drive solvent flow across semipermeable membranes until balanced by osmotic pressure pi = CRT.",
+        "example": {
+          "prompt": "Calculate the osmotic pressure of a 0.05 M aqueous solution of sucrose at 300 K (R = 0.0821 L atm K^{-1} mol^{-1}).",
+          "steps": [
+            {
+              "math": "M = 0.05 mol/L,  T = 300 K,  R = 0.0821 L atm K^{-1} mol^{-1}",
+              "why": "List molarity, Kelvin temperature, and the gas constant matching atm and litre units."
+            },
+            {
+              "math": "pi = M R T = 0.05 x 0.0821 x 300",
+              "why": "Apply van't Hoff's osmotic pressure law pi = CRT for a non-electrolyte (sucrose does not ionize, so i = 1)."
+            },
+            {
+              "math": "pi = 1.2315 atm",
+              "why": "Even a dilute 0.05 M solution generates over 1.2 atm of osmotic pressure—that is why osmotic pressure is ideal for measuring huge molar masses of proteins and polymers."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Osmosis is the movement of solute particles from high concentration to low concentration.",
+          "reality": "Osmosis is the net flow of SOLVENT molecules across a semipermeable membrane from dilute solution (or pure solvent) to concentrated solution! Solute particles cannot cross the membrane. Pushing harder than pi reverses this flow (Reverse Osmosis / RO)."
+        },
+        "check": {
+          "q": "In a home RO (Reverse Osmosis) water purifier, freshwater is forced out of salty water when applied external pressure P is:",
+          "opts": [
+            "Less than osmotic pressure (P < pi)",
+            "Equal to osmotic pressure (P = pi)",
+            "Greater than osmotic pressure (P > pi)"
+          ],
+          "ans": 2,
+          "why": "Applying P > pi on the concentrated salt-water side overcomes natural osmosis and pushes pure solvent back through the membrane."
+        },
+        "figure": {
+          "src": "assets/fig/c2-osmosis.svg",
+          "ref": "Balbharati Chem Ch 2 · Fig 2.8",
+          "caption": "Osmosis across a semipermeable membrane and hydrostatic osmotic pressure π = CRT.",
+          "hotspots": [
+            {
+              "x": 31,
+              "y": 64,
+              "label": "Pure Solvent Flow",
+              "note": "Spontaneous net flow of solvent molecules from lower to higher solute concentration."
+            },
+            {
+              "x": 50,
+              "y": 55,
+              "label": "Semipermeable Membrane",
+              "note": "Allows small solvent molecules through while blocking larger solute particles."
+            },
+            {
+              "x": 69,
+              "y": 22,
+              "label": "Osmotic Pressure (π)",
+              "note": "External pressure π = CRT = (W₂RT)/(M₂V) required to just stop osmosis."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s04",
@@ -65,7 +229,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1OMDQROW6KVtaiZ11SVxibWXRmemrpqPj/view",
-      "pageRange": "42–46"
+      "pageRange": "42–46",
+      "deep": {
+        "hook": "Suppose a theatre charges per person, not per family ticket. Dissolve 1 mole of sugar and you get 1 mole of floating particles; dissolve 1 mole of table salt (NaCl) and it splits into 2 moles of ions (Na^{+} and Cl^{-}); dissolve 1 mole of CaCl_{2} and it bursts into 3 moles of ions! The van't Hoff factor i is simply that particle multiplier—it tells you how many real particles each formula unit actually produces in solution.",
+        "aha": "Electrolytes multiply colligative effects by the van't Hoff factor i = (actual particles) / (formula units), modifying every law to Delta T_{f} = i K_{f} m and pi = i M R T.",
+        "example": {
+          "prompt": "A 0.1 m aqueous solution of K_{2}SO_{4} is 80% dissociated (alpha = 0.80). Find its van't Hoff factor i and freezing point depression (K_{f} = 1.86 K kg mol^{-1}).",
+          "steps": [
+            {
+              "math": "K_{2}SO_{4} -> 2 K^{+} + SO_{4}^{2-}  =>  n = 3 ions per formula unit",
+              "why": "Count total ions formed upon complete dissociation of one K_{2}SO_{4} unit to get n = 3."
+            },
+            {
+              "math": "i = 1 + alpha (n - 1) = 1 + 0.80 (3 - 1) = 1 + 1.60 = 2.60",
+              "why": "Use alpha = (i - 1)/(n - 1) rearranged to find the effective particle multiplier i."
+            },
+            {
+              "math": "Delta T_{f} = i K_{f} m = 2.60 x 1.86 x 0.1 = 0.484 K",
+              "why": "Multiply the normal colligative depression by i = 2.60 to get the true freezing point drop."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Observed molar mass of an electrolyte like NaCl in water is larger than its normal formula mass.",
+          "reality": "Because dissociation creates MORE particles, observed Delta T_{f} is LARGER, and since M_{2} is inversely proportional to Delta T_{f}, observed molar mass is SMALLER (half for NaCl): i = M_{normal} / M_{observed} > 1!"
+        },
+        "check": {
+          "q": "Among 0.1 m aqueous solutions of urea, NaCl, and CaCl_{2} (assuming complete dissociation), which has the HIGHEST boiling point?",
+          "opts": [
+            "0.1 m urea (i = 1)",
+            "0.1 m NaCl (i = 2)",
+            "0.1 m CaCl_{2} (i = 3)"
+          ],
+          "ans": 2,
+          "why": "CaCl_{2} dissociates into 3 ions (Ca^{2+} + 2 Cl^{-}), giving the largest i * m = 0.3 m total particle concentration and greatest boiling point elevation."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "van't Hoff Factor & Electrolyte Colligative Lab",
+          "params": {
+            "preset": "colligative",
+            "m": 1,
+            "i": 3
+          }
+        }
+      }
     }
   ],
   "formulas": [

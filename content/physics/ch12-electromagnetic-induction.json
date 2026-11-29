@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1VzsPRx3XMstLUKcip1YYAXTuUGRgNpPf/view",
-      "pageRange": "265–270"
+      "pageRange": "265–270",
+      "deep": {
+        "hook": "Drop a strong magnet down a copper pipe and it floats down in slow motion as if falling through honey! Why? Nature hates sudden changes in magnetic flux through a conductor — the moment the flux changes, the metal generates its own current and magnetic field purely to push back against the change.",
+        "aha": "Faraday's law sets the size of induced emf (|e| = N dΦ_B/dt), and Lenz's law puts the minus sign (e = −N dΦ_B/dt) to obey conservation of energy by opposing the flux change.",
+        "example": {
+          "prompt": "A coil of N = 200 turns has magnetic flux linked with it changing uniformly from Φ_1 = 0.04 Wb to Φ_2 = 0.01 Wb in 0.05 s. Calculate the magnitude of induced emf in the coil.",
+          "steps": [
+            {
+              "math": "Δ Φ_{B} = Φ_{2} - Φ_{1} = 0.01 - 0.04 = -0.03 Wb",
+              "why": "Compute the net change in magnetic flux linking each turn of the coil during the time interval."
+            },
+            {
+              "math": "e = -N (Δ Φ_{B}) / (Δ t)",
+              "why": "Apply Faraday-Lenz's law: induced emf equals the negative product of turns N and the rate of change of magnetic flux."
+            },
+            {
+              "math": "e = -200 × (-0.03) / 0.05 = +120 V",
+              "why": "The two minus signs cancel, showing that a rapid flux drop across 200 turns induces a substantial 120 V emf."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think a strong, steady magnetic field sitting inside a stationary coil induces a large emf.",
+          "reality": "Only a CHANGING flux induces emf! Even a 10-Tesla magnet produces 0 V if Φ_B is constant. Also, in MSBSHSE exams, always link Lenz's law to 'conservation of energy'."
+        },
+        "check": {
+          "q": "If you push the North pole of a bar magnet rapidly toward a closed circular coil, which magnetic pole appears on the face of the coil facing the magnet?",
+          "opts": [
+            "A North pole, to repel the approaching magnet and oppose the flux increase",
+            "A South pole, to pull the magnet in faster",
+            "No pole appears until the magnet touches the wire"
+          ],
+          "ans": 0,
+          "why": "By Lenz's law, the induced current creates a North pole facing the incoming North pole, forcing you to do mechanical work that converts into electrical energy."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "lorentz",
+          "title": "See the Magnetic Force Behind Induced EMF",
+          "params": {
+            "preset": "lorentz"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +81,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1bz15-n94KwhcYDSq-UdtV5bXhi7D2cpT/view",
-      "pageRange": "270–276"
+      "pageRange": "270–276",
+      "deep": {
+        "hook": "Have you ever touched the glass top of an induction cooktop? It stays cool while the metal pan heats up in seconds! Rapidly changing magnetic fields stir swirling 'eddy currents' inside the solid metal base of the pan — the same phenomenon that powers smooth magnetic brakes on bullet trains and creates voltage across a moving aeroplane's wings.",
+        "aha": "A conductor sweeping through magnetic field lines develops motional emf e = Blv (or e = ½Bωl² when rotating), while bulk conductors develop swirling eddy currents that heat metal or damp motion.",
+        "example": {
+          "prompt": "A metal spoke of length l = 0.5 m rotates at angular speed ω = 40 rad/s about one end in a uniform perpendicular magnetic field B = 0.2 T. Calculate the rotational emf induced between its hub and rim.",
+          "steps": [
+            {
+              "math": "de = B v  dr = B (ω r)  dr",
+              "why": "Points farther from the hub move faster (v = ωr), so each small slice dr generates a slightly larger motional emf."
+            },
+            {
+              "math": "e = ∫_{0}^{l} B ω r  dr = 1 / 2 B ω l^{2}",
+              "why": "Integrating from the pivot (r = 0) to the outer tip (r = l) sums all tiny slice emfs into the exact rotational emf formula."
+            },
+            {
+              "math": "e = 1 / 2 × 0.2 × 40 × (0.5)^{2} = 1.0 V",
+              "why": "Substituting B, ω, and l shows a steady 1.0 V potential difference appears between the axle and rim."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students use e = Blv with the tip speed v = ωl for a rotating rod, getting twice the correct answer!",
+          "reality": "The average speed of points along a rotating rod is ½ωl (not ωl), so rotational emf is strictly e = ½Bωl². For MSBSHSE derivations, show the integration ∫ Bωr dr cleanly."
+        },
+        "check": {
+          "q": "Why are transformer and motor iron cores made of thin insulated laminations instead of one solid iron block?",
+          "opts": [
+            "To break up eddy-current loops, increasing resistance and cutting heat loss",
+            "To increase the weight and strength of the core",
+            "To let more DC current flow through the iron core"
+          ],
+          "ans": 0,
+          "why": "Thin insulated sheets restrict eddy currents to tiny high-resistance paths, drastically reducing I²R heating."
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +130,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1J72olNfpI4gdTod3Zhg4ZTuTT7l4G3Pi/view",
-      "pageRange": "276–282"
+      "pageRange": "276–282",
+      "deep": {
+        "hook": "Try pushing a heavy flywheel to start it spinning, or stopping it suddenly — its inertia fights every change in speed. A coil of wire (inductor) has 'electrical inertia': it opposes any sudden rise or drop in current by inducing a back-emf, storing energy right inside its magnetic field just like a flywheel stores kinetic energy!",
+        "aha": "Self-inductance L measures a coil's resistance to current change (e = −L dI/dt, energy U = ½LI²), while mutual inductance M = k√(L_1 L_2) links changing current in one coil to induced emf in a neighbour.",
+        "example": {
+          "prompt": "Current in a coil of self-inductance L = 0.4 H drops uniformly from 5 A to 1 A in 0.02 s. Find the induced emf and the initial magnetic energy stored in the coil.",
+          "steps": [
+            {
+              "math": "dI / dt = (1 - 5) / 0.02 = -200 A/s",
+              "why": "Find the rate of change of current; the minus sign shows the current is decreasing rapidly."
+            },
+            {
+              "math": "e = -L dI / dt = -0.4 × (-200) = +80 V",
+              "why": "By Lenz's law, the coil induces a positive 80 V forward emf trying to keep the dying current alive."
+            },
+            {
+              "math": "U = 1 / 2 L I_{1}^{2} = 1 / 2 × 0.4 × 5^{2} = 5 J",
+              "why": "Before the drop, 5 Joules of energy were stored in the coil's magnetic field (analogous to ½mv² in mechanics)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students forget that the coupling coefficient k in M = k√(L_1 L_2) can never exceed 1, or confuse parallel inductance with parallel capacitance.",
+          "reality": "Coils in parallel obey 1/L_p = 1/L_1 + 1/L_2 (just like resistors!), so L_p is always smaller than the smallest coil. Also, 0 ≤ k ≤ 1 always."
+        },
+        "check": {
+          "q": "If the current flowing through an inductor L is doubled, by what factor does the magnetic energy stored in it increase?",
+          "opts": [
+            "4 times, because magnetic energy U = ½LI² scales as the square of current",
+            "2 times, because flux Φ = LI is linear in current",
+            "It stays the same, since L depends only on coil geometry"
+          ],
+          "ans": 0,
+          "why": "Energy stored in an inductor is U = ½LI², so doubling I multiplies the stored magnetic energy by 2² = 4."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "ac_rlc",
+          "title": "Explore Inductor Reactance in an AC Circuit",
+          "params": {
+            "preset": "ac_rlc"
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -64,7 +185,79 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1ImZwOSi78JXvhpWIUemkGZC2QNyfnvem/view",
-      "pageRange": "282–287"
+      "pageRange": "282–287",
+      "deep": {
+        "hook": "Your phone charger plugs into a 230 V wall socket, yet your phone battery only wants 5 V — plugging it straight in would fry it instantly! Inside every charger and every street-corner power substation sits a transformer: two coils wrapped around one iron core that trade voltage for current (or vice versa) with almost no energy wasted.",
+        "aha": "Using mutual induction on AC only, an ideal transformer scales voltage in proportion to coil turns while keeping power constant: E_s/E_p = N_s/N_p = I_p/I_s.",
+        "example": {
+          "prompt": "An ideal step-down transformer steps 220 V AC down to 11 V to power a device drawing I_s = 4 A. If the primary has N_p = 2000 turns, find the secondary turns N_s and primary current I_p.",
+          "steps": [
+            {
+              "math": "N_{s} / N_{p} = E_{s} / E_{p} ⇒ N_{s} = 2000 × 11 / 220 = 100 turns",
+              "why": "Because the same alternating flux links both windings, output voltage scales directly with the number of turns."
+            },
+            {
+              "math": "E_{p} I_{p} = E_{s} I_{s} ⇒ I_{p} = I_{s} · E_{s} / E_{p}",
+              "why": "An ideal transformer cannot create energy: stepping voltage down by 20× means current steps up by 20× on the secondary side."
+            },
+            {
+              "math": "I_{p} = 4 × 11 / 220 = 0.2 A",
+              "why": "The wall socket only supplies 0.2 A at 220 V (44 W), matching the 4 A at 11 V (44 W) delivered to the device."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think a transformer can step up a steady DC battery voltage, or that a step-up transformer increases total power.",
+          "reality": "A steady DC current produces constant flux (dΦ/dt = 0), inducing ZERO emf in the secondary (and can overheat the primary!). Transformers work ONLY on AC, and P_out ≤ P_in always."
+        },
+        "check": {
+          "q": "Why do power companies step voltage UP to hundreds of thousands of volts before sending electricity over long transmission lines?",
+          "opts": [
+            "Higher voltage means lower current for the same power, drastically cutting I²R wire heat loss",
+            "High voltage makes electrons travel faster than light",
+            "Transformers cannot work at low voltages"
+          ],
+          "ans": 0,
+          "why": "Since P = VI, raising V by 100× lowers line current I by 100×, slashing resistive heat loss I²R by a factor of 10,000!"
+        },
+        "figure": {
+          "src": "assets/fig/p12-transformer.svg",
+          "ref": "Balbharati Physics Ch. 12, Fig. 12.15",
+          "caption": "Step-up AC transformer with laminated soft-iron core, primary coil (N_p), and secondary coil (N_s).",
+          "hotspots": [
+            {
+              "x": 31,
+              "y": 47,
+              "label": "Primary coil (N_p turns)",
+              "note": "Connected to the AC input e_p; produces an alternating magnetic flux in the core."
+            },
+            {
+              "x": 50,
+              "y": 47,
+              "label": "Laminated soft-iron core",
+              "note": "High permeability channels flux efficiently; thin insulated laminations minimize eddy-current losses."
+            },
+            {
+              "x": 50,
+              "y": 23,
+              "label": "Alternating magnetic flux (Φ)",
+              "note": "Links both coils equally (mutual induction), inducing e = −N dΦ/dt in each winding."
+            },
+            {
+              "x": 69,
+              "y": 47,
+              "label": "Secondary coil (N_s > N_p)",
+              "note": "More turns step up the output voltage: e_s / e_p = N_s / N_p = I_p / I_s (ideal transformer)."
+            },
+            {
+              "x": 88,
+              "y": 47,
+              "label": "Load resistor (R_L)",
+              "note": "Receives AC power P_out = e_s I_s; efficiency η = P_out / P_in."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

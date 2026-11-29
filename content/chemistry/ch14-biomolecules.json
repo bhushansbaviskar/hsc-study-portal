@@ -24,7 +24,67 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1ghPZr65kGdO6Vpg6KqjasnOCmETCUy2Q/view",
-      "pageRange": "298–311"
+      "pageRange": "298–311",
+      "deep": {
+        "hook": "Glucose is like a flexible charm bracelet that rarely stays stretched out in a straight line inside your cells—its C5 –OH tail curls around and bites the C1 aldehyde head to snap shut into a sturdy 6-membered ring (pyranose)! Depending on whether the new C1 –OH points DOWN (alpha-D-glucose) or UP (beta-D-glucose), you get two anomers—and linking alpha-glucose to beta-fructose at C1–C2 locks both reactive heads together, which is why table sugar (sucrose) is a NON-REDUCING sugar!",
+        "aha": "Glucose cyclizes into alpha/beta-D-glucopyranose anomers at C1; sucrose (alpha,beta-1,2) is non-reducing, while maltose (alpha-1,4) and lactose (beta-1,4) keep a free hemiacetal and remain reducing.",
+        "example": {
+          "prompt": "Explain the structural evidence for glucose's open-chain aldehyde and 5 –OH groups, and compare glycosidic linkages in sucrose, maltose, and lactose.",
+          "steps": [
+            {
+              "math": "Glucose + HI (heat) -> n-Hexane;  Glucose + Br_{2}/H_{2}O -> Gluconic acid",
+              "why": "n-Hexane proves all 6 carbons form an unbranched chain, while mild Br_{2} oxidation proves the carbonyl is an aldehyde (–CHO) at C1."
+            },
+            {
+              "math": "Glucose + 5 (CH_{3}CO)_{2}O -> Glucose pentaacetate",
+              "why": "Forming a stable pentaacetate proves the presence of five separate –OH groups on five different carbons."
+            },
+            {
+              "math": "Sucrose: alpha-D-glucose (C1) - beta-D-fructose (C2) [non-reducing]; Maltose: alpha-1,4; Lactose: beta-1,4 [both reducing]",
+              "why": "Because sucrose ties up BOTH anomeric carbons (C1 of glucose and C2 of fructose), it cannot open to reduce Tollen's or Fehling's reagent."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Sucrose is a reducing sugar because it is made of glucose and fructose, which are both reducing sugars.",
+          "reality": "Sucrose is a NON-REDUCING sugar! Both its aldehyde (glucose C1) and ketone (fructose C2) groups are locked inside the alpha,beta-1,2-glycosidic bond—only after acid hydrolysis (inversion) do the free monosaccharides reduce Fehling's solution."
+        },
+        "check": {
+          "q": "In the Haworth projection of D-glucopyranose, alpha-D-glucose and beta-D-glucose differ ONLY in the spatial orientation of –OH at which carbon?",
+          "opts": [
+            "C1 (the anomeric carbon)",
+            "C4",
+            "C6"
+          ],
+          "ans": 0,
+          "why": "Anomers are stereoisomers differing strictly at the newly formed hemiacetal anomeric carbon C1 (down = alpha, up = beta)."
+        },
+        "figure": {
+          "src": "assets/fig/c14-glucose.svg",
+          "ref": "Balbharati Chem Ch 14 · §14.2 & §14.3",
+          "caption": "Haworth cyclic pyranose structure of α-D-(+)-glucopyranose and planar peptide (–CO–NH–) linkage.",
+          "hotspots": [
+            {
+              "x": 41,
+              "y": 56,
+              "label": "Anomeric Carbon C1 (α)",
+              "note": "In α-D-glucose, the C1 –OH points down (trans to C6 –CH₂OH); in β-anomer it points up."
+            },
+            {
+              "x": 18,
+              "y": 29,
+              "label": "C6 –CH₂OH Group",
+              "note": "Upward orientation at C5 designates the D-configuration in the Haworth projection."
+            },
+            {
+              "x": 76,
+              "y": 49,
+              "label": "Peptide Bond (–CO–NH–)",
+              "note": "Amide linkage formed by condensation of –COOH of one amino acid with –NH₂ of the next."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +98,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1ASHbidwV1zo8954HrGe54urPxzrRxXl7/view",
-      "pageRange": "311–321"
+      "pageRange": "311–321",
+      "deep": {
+        "hook": "Think of proteins as beaded necklaces where 20 kinds of alpha-amino acid 'beads' snap together head-to-tail by kicking out one water molecule per link to form a sturdy planar peptide bond (–CO–NH–). Some chains twist into tough, water-insoluble ropes (fibrous keratin in hair), while others fold into compact water-soluble balls (globular insulin and enzymes) that act as ultra-specific biological catalysts—speeding up digestion a million-fold right at mild 37 deg C (310 K) body temperature!",
+        "aha": "Peptide bonds (–CO–NH–) build fibrous and globular proteins (including enzymes that slash activation energy E_{a} at 310 K), while DNA stores genetic code via complementary A=T and G===C H-bonded base pairs.",
+        "example": {
+          "prompt": "Write the formation of the dipeptide Glycylalanine (Gly-Ala) from glycine and alanine, and explain denaturation of proteins.",
+          "steps": [
+            {
+              "math": "H_{2}N-CH_{2}-COOH (Gly) + H_{2}N-CH(CH_{3})-COOH (Ala) -> H_{2}N-CH_{2}-CO-NH-CH(CH_{3})-COOH + H_{2}O",
+              "why": "The –COOH of glycine condenses with the –NH_{2} of alanine, eliminating H_{2}O to create one planar peptide (amide) linkage."
+            },
+            {
+              "math": "Denaturation (heat, pH change, heavy metals): destroys 2 deg, 3 deg, 4 deg structure; 1 deg sequence stays INTACT",
+              "why": "Boiling an egg breaks weak H-bonds and disulphide folds, turning soluble globular albumin into an insoluble white solid without breaking peptide bonds."
+            },
+            {
+              "math": "DNA double helix: Adenine pairs with Thymine (2 H-bonds), Guanine pairs with Cytosine (3 H-bonds); RNA replaces T with Uracil (U)",
+              "why": "Specific purine–pyrimidine H-bonding keeps the helix width uniform and allows exact replication."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Denaturation of a protein (like boiling an egg or curdling milk) breaks its primary peptide bonds.",
+          "reality": "Denaturation NEVER breaks the primary (1 deg) amino acid sequence! It only unravels the secondary (alpha-helix/beta-sheet) and tertiary 3D folding, causing loss of biological activity."
+        },
+        "check": {
+          "q": "At its isoelectric point in aqueous solution, an alpha-amino acid exists predominantly as a dipolar neutral ion called a:",
+          "opts": [
+            "Anomer",
+            "Zwitterion (^{+}H_{3}N-CHR-COO^{-})",
+            "Nucleotide"
+          ],
+          "ans": 1,
+          "why": "The acidic –COOH transfers a proton internally to the basic –NH_{2}, forming a dipolar zwitterion carrying both + and − charges with zero net charge."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Enzyme Catalysis at Body Temperature (310 K)",
+          "params": {
+            "preset": "kinetics",
+            "cat": "on",
+            "T": 310
+          }
+        }
+      }
     }
   ],
   "formulas": [

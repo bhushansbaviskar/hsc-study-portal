@@ -24,7 +24,52 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1nH8v_lo-HuiP2JY10AxDDsOIXGdbXXlL/view",
-      "pageRange": "194–208"
+      "pageRange": "194–208",
+      "deep": {
+        "hook": "Think of a straight flight path in 3D space: you only need ONE starting airport (position vector a) and ONE compass heading (direction vector b), and every point along the route is r = a + λb. Two airplanes on different altitudes may neither meet nor be parallel — those are skew lines, and their shortest gap is measured straight along the common perpendicular b_{1} × b_{2}!",
+        "aha": "A 3D line is fixed by a point a and direction b as r = a + λb, and the shortest distance between skew lines projects (a_{2} − a_{1}) onto b_{1} × b_{2}.",
+        "example": {
+          "prompt": "Find the vector and Cartesian equations of the line passing through A(1, 2, −3) parallel to b = 2î − ĵ + 4k̂.",
+          "steps": [
+            {
+              "math": "a = î + 2ĵ − 3k̂,  b = 2î − ĵ + 4k̂",
+              "why": "Identify the position vector a of the known point and the direction vector b."
+            },
+            {
+              "math": "Vector equation: r = (î + 2ĵ − 3k̂) + λ(2î − ĵ + 4k̂),  λ ∈ R",
+              "why": "Substitute a and b directly into the standard vector form r = a + λb."
+            },
+            {
+              "math": "Cartesian equation: (x − 1)/2 = (y − 2)/(−1) = (z + 3)/4",
+              "why": "Replace r by xî + yĵ + zk̂ and equate λ across all three coordinates."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Reading direction ratios from (2x − 1)/3 = (1 − y)/2 without making the coefficients of x, y, z equal to +1.",
+          "reality": "ALWAYS rewrite in standard form (x − x_{1})/a = (y − y_{1})/b = (z − z_{1})/c with +1 in front of x, y, z before reading direction ratios!"
+        },
+        "check": {
+          "q": "If two lines in 3D are skew lines, which statement is true?",
+          "opts": [
+            "They are parallel and never meet",
+            "They are neither parallel nor intersecting, and lie in different planes",
+            "They intersect at 90°"
+          ],
+          "ans": 1,
+          "why": "Skew lines exist only in 3D: they are non-coplanar, so they neither run parallel nor intersect."
+        },
+        "lab": {
+          "type": "maths_vec_lpp",
+          "title": "Direction Vector & Common Perpendicular (b₁ × b₂) Lab",
+          "params": {
+            "preset": "vectors",
+            "th": 50,
+            "la": 3.5,
+            "lb": 3
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +83,77 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1CD8NiSVtL8cZ0fLsm9eviMHkCnDklFAL/view",
-      "pageRange": "208–226"
+      "pageRange": "208–226",
+      "deep": {
+        "hook": "How do you describe a flat tabletop tilting in 3D space? You don't need to list every direction inside the table — just stick ONE pencil straight up perpendicular to the table (the normal vector n)! Knowing that normal direction and one point on the table locks the entire plane forever.",
+        "aha": "A plane is completely locked by its perpendicular normal vector n (r · n = a · n, or ax + by + cz = d), and the line–plane angle uses sin θ = |b · n|/(|b||n|).",
+        "example": {
+          "prompt": "Find the perpendicular distance of the point P(2, −1, 3) from the plane 2x − 2y + z = 5.",
+          "steps": [
+            {
+              "math": "Normal n = 2î − 2ĵ + k̂,  d = 5,  r_{1} = (2, −1, 3)",
+              "why": "Read the normal vector coefficients (a, b, c) directly from ax + by + cz = d."
+            },
+            {
+              "math": "|n| = √(2^{2} + (−2)^{2} + 1^{2}) = √9 = 3",
+              "why": "Compute the length of the normal vector to normalize the distance."
+            },
+            {
+              "math": "Distance p = |2(2) − 2(−1) + 1(3) − 5| / 3 = |4 + 2 + 3 − 5| / 3 = 4/3 units",
+              "why": "Substitute P into |ax_{1} + by_{1} + cz_{1} − d| / √(a^{2} + b^{2} + c^{2}) to get the shortest distance."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Using cos θ = |b · n|/(|b||n|) for the angle between a LINE and a PLANE.",
+          "reality": "b · n gives the angle with the NORMAL, which is (90° − θ)! So for line-to-plane angle ALWAYS use sin θ = |b · n|/(|b||n|); use cos θ only for plane-to-plane or line-to-line."
+        },
+        "check": {
+          "q": "A line with direction b is parallel to a plane with normal n if and only if:",
+          "opts": [
+            "b × n = 0",
+            "b · n = 0",
+            "b = n"
+          ],
+          "ans": 1,
+          "why": "If the line runs parallel to the plane, it must be perpendicular to the plane's normal vector n, so b · n = 0."
+        },
+        "lab": {
+          "type": "maths_vec_lpp",
+          "title": "Plane Normal Orthogonality & Projection Lab",
+          "params": {
+            "preset": "vectors",
+            "th": 90,
+            "la": 3,
+            "lb": 3
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m1-line-plane.svg",
+          "ref": "Balbharati Maths I Ch 6 · §6.4",
+          "caption": "3D Line intersecting a plane: normal vector n, angle θ with plane, and perpendicular distance p from point P.",
+          "hotspots": [
+            {
+              "x": 39,
+              "y": 25,
+              "label": "Plane Normal Vector n",
+              "note": "Plane r·n = d is completely determined by its normal vector n = ai + bj + ck."
+            },
+            {
+              "x": 52,
+              "y": 58,
+              "label": "Line–Plane Angle θ",
+              "note": "sin θ = |b·n| / (|b||n|), complementary to the angle between line direction b and normal n."
+            },
+            {
+              "x": 82,
+              "y": 42,
+              "label": "Perpendicular Distance p",
+              "note": "Shortest distance from P(x₁,y₁,z₁) to ax+by+cz=d is |ax₁+by₁+cz₁−d| / √(a²+b²+c²)."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

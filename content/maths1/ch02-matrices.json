@@ -23,7 +23,53 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1D4Kz0lfm4Kxa5N9-04mQ-_Wzoj7EUViv/view",
-      "pageRange": "36–44"
+      "pageRange": "36–44",
+      "deep": {
+        "hook": "Think of elementary row transformations like solving a Rubik's cube with three legal moves: swapping two rows, multiplying a row by a non-zero number, or adding a multiple of one row to another. If you apply the exact same sequence of moves simultaneously to A and the identity matrix I until A turns into I, then I magically transforms into A^{-1}!",
+        "aha": "Starting from A · A^{-1} = I, any sequence of row operations that reduces A to I automatically turns I into A^{-1}.",
+        "example": {
+          "prompt": "Find the inverse of A = [[1, 2], [2, 5]] using elementary row transformations.",
+          "steps": [
+            {
+              "math": "|A| = (1)(5) − (2)(2) = 1 ≠ 0  =>  A^{-1} exists; write [[1,2],[2,5]] A^{-1} = [[1,0],[0,1]]",
+              "why": "Always check |A| ≠ 0 first to confirm the matrix is non-singular, then set up A · A^{-1} = I."
+            },
+            {
+              "math": "R_{2} → R_{2} − 2R_{1}  =>  [[1,2],[0,1]] A^{-1} = [[1,0],[−2,1]]",
+              "why": "Create a 0 below the leading 1 in column 1; conveniently the bottom-right entry already becomes 1."
+            },
+            {
+              "math": "R_{1} → R_{1} − 2R_{2}  =>  [[1,0],[0,1]] A^{-1} = [[5,−2],[−2,1]]  =>  A^{-1} = [[5,−2],[−2,1]]",
+              "why": "Eliminate the 2 above the second pivot so the left matrix becomes I, revealing A^{-1} on the right."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "You can mix row operations and column operations freely in the same inverse problem.",
+          "reality": "NEVER mix row and column operations! For A · A^{-1} = I use ONLY row operations; for A^{-1} · A = I use ONLY column operations."
+        },
+        "check": {
+          "q": "When reducing a 2×2 matrix A to I using row transformations, what is the safest target order of entries?",
+          "opts": [
+            "Make diagonal 1s last",
+            "Column 1 first (a_{11}=1, then a_{21}=0), then Column 2 (a_{22}=1, then a_{12}=0)",
+            "Randomly make zeros anywhere"
+          ],
+          "ans": 1,
+          "why": "Working column-by-column prevents later operations from destroying the zeros you already created."
+        },
+        "lab": {
+          "type": "maths_logic_matrix",
+          "title": "2×2 Matrix Determinant & Invertibility Explorer",
+          "params": {
+            "preset": "matrix",
+            "a": 2,
+            "b": 0.5,
+            "c": 0,
+            "d": 1.5
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +82,78 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1rWX-Az0nHWRCMWtb6qZwLf_ly9g2E7pR/view",
-      "pageRange": "44–64"
+      "pageRange": "44–64",
+      "deep": {
+        "hook": "Picture a 2×2 matrix as a rubber-sheet machine that stretches the unit square into a parallelogram whose area is |det A|. To undo that stretch (find A^{-1}), you divide by the area scaling |A| and multiply by the adjoint adj(A). If det A = 0, the sheet got squashed flat onto a line, so no inverse can ever un-squash it!",
+        "aha": "For any non-singular matrix (|A| ≠ 0), A^{-1} = adj(A)/|A|, which solves any system AX = B directly as X = A^{-1}B.",
+        "example": {
+          "prompt": "Solve the linear system 2x + y = 5 and x + 3y = 5 using the method of inversion.",
+          "steps": [
+            {
+              "math": "A = [[2,1],[1,3]], X = [x,y]^{T}, B = [5,5]^{T}  =>  |A| = 6 − 1 = 5 ≠ 0",
+              "why": "Write the equations in matrix form AX = B and confirm |A| ≠ 0 so a unique solution exists."
+            },
+            {
+              "math": "adj(A) = [[3,−1],[−1,2]]  =>  A^{-1} = (1/5)[[3,−1],[−1,2]]",
+              "why": "For a 2×2 matrix, swap the main diagonal entries and flip signs of the off-diagonal entries to get adj(A)."
+            },
+            {
+              "math": "X = A^{-1}B = (1/5)[[3(5)−1(5)],[−1(5)+2(5)]] = (1/5)[10,5]^{T} = [2,1]^{T}  =>  x=2, y=1",
+              "why": "Pre-multiply B by A^{-1} (never B·A^{-1}) to read off x and y directly."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to take the TRANSPOSE of the cofactor matrix when finding adj(A) for a 3×3 matrix.",
+          "reality": "adj(A) = [A_{ij}]^{T}, NOT [A_{ij}]! Also remember the checkerboard sign pattern (+, −, + / −, +, − / +, −, +) for cofactors."
+        },
+        "check": {
+          "q": "If |A| = 0 for the coefficient matrix in AX = B, can we use the method of inversion X = A^{-1}B?",
+          "opts": [
+            "Yes, just drop the denominator",
+            "No, because A^{-1} does not exist when |A| = 0",
+            "Yes, use adj(A)·B instead"
+          ],
+          "ans": 1,
+          "why": "Dividing by |A| = 0 is undefined; a singular matrix has no inverse, so the method of inversion cannot be applied."
+        },
+        "lab": {
+          "type": "maths_logic_matrix",
+          "title": "Singular vs Non-Singular Matrix Transformation Lab",
+          "params": {
+            "preset": "matrix",
+            "a": 1,
+            "b": 1,
+            "c": 1,
+            "d": -1
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m1-matrix-transform.svg",
+          "ref": "Balbharati Maths I Ch 2 · §2.2",
+          "caption": "Geometric action of a 2×2 non-singular matrix A scaling unit-square area by |det A| and its inverse A⁻¹.",
+          "hotspots": [
+            {
+              "x": 20,
+              "y": 63,
+              "label": "Unit Square (Area = 1)",
+              "note": "Spanned by standard basis vectors î(1,0) and ĵ(0,1)."
+            },
+            {
+              "x": 49,
+              "y": 34,
+              "label": "Linear Map A",
+              "note": "Maps î → first column and ĵ → second column; invertible iff |A| ≠ 0."
+            },
+            {
+              "x": 80,
+              "y": 55,
+              "label": "Area = |det A|",
+              "note": "Determinant measures signed area scaling; A⁻¹ = adj(A)/|A| reverses the map."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

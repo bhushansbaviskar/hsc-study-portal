@@ -23,7 +23,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1y87taNrwjDC_UoRMRvOz9vfjxJWZBLpg/view",
-      "pageRange": "151–170"
+      "pageRange": "151–170",
+      "deep": {
+        "hook": "A definite integral ∫_{a}^{b} f(x) dx is a locked-in number — the exact net area accumulated from x = a to x = b, where '+ c' cancels right out in F(b) − F(a)! Even better, symmetry properties act like cheat codes: King's Property flips the curve horizontally from x to (a + b − x) without changing its area, often letting you add I + I = 2I and cancel horrible fractions instantly!",
+        "aha": "By FTC, ∫_{a}^{b} f(x) dx = F(b) − F(a); King's Property ∫_{a}^{b} f(x) dx = ∫_{a}^{b} f(a + b − x) dx and even/odd symmetry on [−a, a] solve tough integrals in seconds.",
+        "example": {
+          "prompt": "Evaluate I = ∫_{0}^{π/2} [sin x / (sin x + cos x)] dx using King's Property.",
+          "steps": [
+            {
+              "math": "I = ∫_{0}^{π/2} [sin(π/2 − x) / (sin(π/2 − x) + cos(π/2 − x))] dx = ∫_{0}^{π/2} [cos x / (cos x + sin x)] dx",
+              "why": "Apply ∫_{0}^{a} f(x) dx = ∫_{0}^{a} f(a − x) dx with a = π/2, turning sin into cos and cos into sin."
+            },
+            {
+              "math": "2I = ∫_{0}^{π/2} [(sin x + cos x) / (sin x + cos x)] dx = ∫_{0}^{π/2} 1 dx",
+              "why": "Add the original integral I and the transformed integral I so the numerator matches the denominator and cancels to 1."
+            },
+            {
+              "math": "2I = [x]_{0}^{π/2} = π/2  =>  I = π/4",
+              "why": "Evaluate the trivial integral of 1 and divide by 2 to obtain the exact value."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to change the limits a and b when doing a substitution t = g(x) inside a definite integral.",
+          "reality": "Whenever you substitute t = g(x), ALWAYS update the lower and upper limits to t_{1} = g(a) and t_{2} = g(b) — then you never need to convert back to x!"
+        },
+        "check": {
+          "q": "What is the value of ∫_{−π/2}^{π/2} sin^{3}x dx?",
+          "opts": [
+            "2/3",
+            "0",
+            "4/3"
+          ],
+          "ans": 1,
+          "why": "Since f(−x) = sin^{3}(−x) = −sin^{3}x = −f(x), the integrand is an ODD function on the symmetric interval [−a, a], so the integral is immediately 0."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Definite Integral Accumulation Lab",
+          "params": {
+            "preset": "integral",
+            "n": 12
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -35,7 +78,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1l9zhgeAYi92K0D4lcKTJNBwaS2LmqXhq/view",
-      "pageRange": "170–177"
+      "pageRange": "170–177",
+      "deep": {
+        "hook": "How do you measure the area of a curved lawn before calculus formulas existed? Slice it into n thin vertical rectangular strips of width h = (b − a)/n and add up their areas! As you slice thinner and thinner (n → ∞, h → 0), the jagged staircase error vanishes completely and the Riemann sum locks onto the exact definite integral.",
+        "aha": "A definite integral is literally the limit of a Riemann sum: ∫_{a}^{b} f(x) dx = lim_{n→∞} h ∑_{r=1}^{n} f(a + rh) with h = (b − a)/n, and ∫_{0}^{2a} f(x) dx folds in half when f(2a − x) = f(x).",
+        "example": {
+          "prompt": "Evaluate ∫_{0}^{2} x dx as the limit of a sum.",
+          "steps": [
+            {
+              "math": "a = 0, b = 2, h = (2 − 0)/n = 2/n  =>  f(a + rh) = rh = 2r/n",
+              "why": "Partition [0, 2] into n equal strips of width h = 2/n and evaluate height f(x) = x at x_{r} = rh."
+            },
+            {
+              "math": "∫_{0}^{2} x dx = lim_{n→∞} (2/n) ∑_{r=1}^{n} (2r/n) = lim_{n→∞} (4/n^{2}) · [n(n + 1)/2]",
+              "why": "Factor out constants and use the standard summation formula ∑r = n(n + 1)/2."
+            },
+            {
+              "math": "= lim_{n→∞} 2(1 + 1/n) = 2(1 + 0) = 2",
+              "why": "Divide numerator and denominator by n^{2} and let n → ∞ (so 1/n → 0) to recover the exact triangle area 2."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Replacing h with 0 too early before cancelling n in the numerator and denominator.",
+          "reality": "Always convert h = (b − a)/n (or nh = b − a) and simplify ∑r, ∑r^{2}, ∑r^{3} FIRST; take the limit n → ∞ only at the very last step."
+        },
+        "check": {
+          "q": "If f(2a − x) = −f(x) for all x in [0, 2a], what is ∫_{0}^{2a} f(x) dx?",
+          "opts": [
+            "2 ∫_{0}^{a} f(x) dx",
+            "0",
+            "−∫_{0}^{a} f(x) dx"
+          ],
+          "ans": 1,
+          "why": "The second half [a, 2a] is the exact negative mirror image of [0, a], so the two halves cancel completely to 0."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Riemann Sum Limit (n → ∞) Simulator",
+          "params": {
+            "preset": "integral",
+            "n": 4
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m2-riemann.svg",
+          "ref": "Balbharati Maths II Ch 4 · §4.1",
+          "caption": "Definite integral ∫_a^b f(x) dx constructed as the limit of n Riemann rectangles of width h = (b−a)/n.",
+          "hotspots": [
+            {
+              "x": 45,
+              "y": 58,
+              "label": "r-th Rectangle Strip",
+              "note": "Width h = (b−a)/n and height f(a + rh); area ≈ h · f(a + rh)."
+            },
+            {
+              "x": 45,
+              "y": 87,
+              "label": "Partition Width h",
+              "note": "As n → ∞, h → 0 and the staircase error vanishes to the exact area."
+            },
+            {
+              "x": 79,
+              "y": 24,
+              "label": "Curve y = f(x)",
+              "note": "Fundamental Theorem links this limit to antiderivative F(b) − F(a)."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

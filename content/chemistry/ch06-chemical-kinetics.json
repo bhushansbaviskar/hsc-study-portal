@@ -24,7 +24,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1kePHOLA7zhQzsViOs1msxNLxTpwY8XlN/view",
-      "pageRange": "120–125"
+      "pageRange": "120–125",
+      "deep": {
+        "hook": "Thermodynamics tells you whether a boulder WANTS to roll downhill, while kinetics tells you HOW FAST it actually rolls. Even if a balanced equation shows 5 reactant molecules, the reaction speed depends only on the slowest bottleneck step—just like a 3-lane highway narrowing to a 1-lane tollbooth! That's why reaction 'order' must be measured experimentally and can even be zero or fractional, whereas 'molecularity' simply counts how many molecules collide in one elementary step.",
+        "aha": "Order is an experimental sum of rate-law powers (x + y, can be 0 or fractional), whereas molecularity is a theoretical positive integer (1, 2, or 3) for an elementary step.",
+        "example": {
+          "prompt": "For the reaction 2 A + B -> C, doubling [A] quadruples the rate while doubling [B] leaves the rate unchanged. Write the rate law, overall order, and unit of k.",
+          "steps": [
+            {
+              "math": "Rate proportional to [A]^{2} (since 2^{x} = 4 => x = 2);  Rate proportional to [B]^{0} (since 2^{y} = 1 => y = 0)",
+              "why": "Compare how changing each concentration independently scales the observed reaction rate."
+            },
+            {
+              "math": "Rate = k [A]^{2} [B]^{0} = k [A]^{2};  Overall order = 2 + 0 = 2",
+              "why": "Overall reaction order equals the sum of the concentration exponents in the experimental rate law."
+            },
+            {
+              "math": "Units of k = (mol dm^{-3} s^{-1}) / (mol dm^{-3})^{2} = dm^{3} mol^{-1} s^{-1}",
+              "why": "General formula for n-th order rate constant is (mol dm^{-3})^{1-n} s^{-1}; plugging n = 2 gives dm^{3} mol^{-1} s^{-1}."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "You can always read the reaction order directly from the stoichiometric coefficients of the balanced chemical equation.",
+          "reality": "NEVER read order from an overall balanced equation! Order is strictly EXPERIMENTAL (only elementary single-step reactions match their stoichiometry). Molecularity can never be zero or fractional."
+        },
+        "check": {
+          "q": "Which statement is TRUE about molecularity of a reaction?",
+          "opts": [
+            "It can be zero or fractional",
+            "It is determined only by experiment for complex reactions",
+            "It is always a small positive integer (1, 2, or 3) defined only for elementary steps"
+          ],
+          "ans": 2,
+          "why": "Molecularity counts the actual number of molecules colliding simultaneously in a single elementary step, so it must be 1, 2, or 3."
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +73,67 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1YWhwQ7-XlGkaFvslBvEbsrlRA5Ae1O8b/view",
-      "pageRange": "125–131"
+      "pageRange": "125–131",
+      "deep": {
+        "hook": "Compare eating a pizza at a fixed speed of 1 slice per minute (zero-order: a bigger pizza takes proportionally longer to finish half) versus radioactive decay where every atom flips a coin each minute (first-order: whether you start with 1000 atoms or 100 atoms, the exact same half-life t_{1/2} cuts the pile in half!). That remarkable constant half-life t_{1/2} = 0.693/k is the fingerprint of every first-order reaction.",
+        "aha": "Zero-order half-life scales with starting concentration (t_{1/2} = [A]_{0}/2k), whereas first-order half-life is strictly constant (t_{1/2} = 0.693/k) with k = (2.303/t) log_{10}([A]_{0}/[A]_{t}).",
+        "example": {
+          "prompt": "A first-order reaction is 50% complete in 20 minutes. Calculate its rate constant k and the time required for 75% completion.",
+          "steps": [
+            {
+              "math": "k = 0.693 / t_{1/2} = 0.693 / 20 min = 0.03465 min^{-1}",
+              "why": "50% completion is one half-life, so we directly get the first-order rate constant k."
+            },
+            {
+              "math": "75% complete => 25% remaining => [A]_{t} = 0.25 [A]_{0} = [A]_{0} / 4",
+              "why": "Be careful: [A]_{t} is the concentration REMAINING unreacted, not the amount reacted!"
+            },
+            {
+              "math": "t_{75%} = (2.303 / k) log_{10}(4) = 2 x t_{1/2} = 2 x 20 = 40 min",
+              "why": "Dropping from 100% -> 50% -> 25% takes exactly two equal half-lives (20 + 20 = 40 min)!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Plugging the percentage REACTED (e.g., 75%) as [A]_{t} into log_{10}([A]_{0}/[A]_{t}).",
+          "reality": "[A]_{t} is ALWAYS the concentration LEFT UNREACTED at time t! If 75% has reacted, only 100 − 75 = 25% remains, so [A]_{0}/[A]_{t} = 100/25 = 4."
+        },
+        "check": {
+          "q": "For a first-order reaction, if you double the initial reactant concentration [A]_{0}, what happens to its half-life t_{1/2}?",
+          "opts": [
+            "It doubles",
+            "It halves",
+            "It remains completely unchanged"
+          ],
+          "ans": 2,
+          "why": "In a first-order reaction, t_{1/2} = 0.693 / k has no [A]_{0} term, so half-life is independent of starting concentration."
+        },
+        "figure": {
+          "src": "assets/fig/c6-firstorder.svg",
+          "ref": "Balbharati Chem Ch 6 · Fig 6.4",
+          "caption": "First-order linear plot log₁₀[A]ₜ vs t and exponential decay demonstrating constant half-life t₁/₂.",
+          "hotspots": [
+            {
+              "x": 28,
+              "y": 46,
+              "label": "Linear Slope −k/2.303",
+              "note": "Integrated rate law: log₁₀[A]ₜ = −(k/2.303)t + log₁₀[A]₀."
+            },
+            {
+              "x": 71,
+              "y": 52,
+              "label": "First Half-Life (t₁/₂)",
+              "note": "Time for [A]₀ to drop to [A]₀/2 is t₁/₂ = 0.693/k, independent of [A]₀."
+            },
+            {
+              "x": 83,
+              "y": 66,
+              "label": "Second Half-Life (2t₁/₂)",
+              "note": "Equal time interval drops concentration from [A]₀/2 to [A]₀/4."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -51,7 +146,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1eag--EKiB2zfFj7gOJKSlliZ7WeSIPO_/view",
-      "pageRange": "131–137"
+      "pageRange": "131–137",
+      "deep": {
+        "hook": "Imagine rolling a bowling ball over a steep hill to reach a valley on the other side: only balls kicked hard enough (energy >= E_{a}) AND aimed straight at the pass (proper orientation) make it over. Heating the reaction gives millions more balls enough speed to clear the hill, while a catalyst—like a catalytic converter in a car—drills a lower tunnel through the mountain without changing the starting or ending altitudes (Delta H)!",
+        "aha": "Arrhenius's law k = A e^{-E_{a}/RT} shows that raising T or using a catalyst to lower activation energy E_{a} exponentially speeds up a reaction without altering Delta H.",
+        "example": {
+          "prompt": "The rate constant of a reaction doubles when temperature rises from 300 K to 310 K. Calculate its activation energy E_{a} (R = 8.314 J K^{-1} mol^{-1}).",
+          "steps": [
+            {
+              "math": "log_{10}(k_{2} / k_{1}) = (E_{a} / 2.303 R) x [(T_{2} - T_{1}) / (T_{1} T_{2})]",
+              "why": "Use the two-temperature Arrhenius equation to relate the rate ratio k_{2}/k_{1} = 2 directly to E_{a}."
+            },
+            {
+              "math": "log_{10}(2) = [E_{a} / (2.303 x 8.314)] x [(310 - 300) / (300 x 310)]",
+              "why": "Substitute k_{2}/k_{1} = 2, T_{1} = 300 K, T_{2} = 310 K, and R = 8.314 J K^{-1} mol^{-1}."
+            },
+            {
+              "math": "0.3010 = (E_{a} / 19.147) x (10 / 93000)  =>  E_{a} = 53,600 J/mol = 53.6 kJ/mol",
+              "why": "Solve for E_{a} in joules first, then divide by 1000 to report cleanly in kJ/mol."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A catalyst increases the equilibrium yield of products or makes an endothermic reaction exothermic.",
+          "reality": "A catalyst ONLY lowers activation energy E_{a} for BOTH forward and reverse paths equally! It helps reach equilibrium faster, while Delta H, Delta G, and equilibrium constant K remain 100% unchanged."
+        },
+        "check": {
+          "q": "According to collision theory, why do most molecular collisions fail to produce a chemical reaction?",
+          "opts": [
+            "Molecules lack kinetic energy >= E_{a} or collide with improper spatial orientation",
+            "Molecules repel each other electrically at all temperatures",
+            "The catalyst blocks collisions between reactants"
+          ],
+          "ans": 0,
+          "why": "Only 'effective collisions'—those meeting BOTH the activation energy threshold E_{a} and proper steric orientation—yield products."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Catalyst & Arrhenius Activation Barrier Lab",
+          "params": {
+            "preset": "kinetics",
+            "cat": "on",
+            "T": 300
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c6-catalyst.svg",
+          "ref": "Balbharati Chem Ch 6 · Fig 6.9",
+          "caption": "Potential energy profile showing how a catalyst lowers activation energy E_a without changing ΔH.",
+          "hotspots": [
+            {
+              "x": 43,
+              "y": 34,
+              "label": "Uncatalysed Barrier (E_a)",
+              "note": "Higher activation energy barrier means fewer molecules cross per second."
+            },
+            {
+              "x": 43,
+              "y": 51,
+              "label": "Catalysed Path (E_a')",
+              "note": "Alternate pathway with lower E_a' increases rate constant k = A e^(−E_a/RT)."
+            },
+            {
+              "x": 68,
+              "y": 72,
+              "label": "Products (P)",
+              "note": "Net enthalpy change ΔH = E_P − E_R and equilibrium constant remain unchanged."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

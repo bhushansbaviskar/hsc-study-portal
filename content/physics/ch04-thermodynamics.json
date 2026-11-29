@@ -24,7 +24,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1lYl3cQxZlViwBnBavGJCZrh1Qb5_1Za7/view",
-      "pageRange": "75–77"
+      "pageRange": "75–77",
+      "deep": {
+        "hook": "Leave a steaming cup of masala chai on the study table and come back twenty minutes later: it is now at room temperature, and it stops cooling any further. Why? Because the chai and the room air have reached thermal equilibrium—net heat flow between them has dropped to zero. This everyday fact is the foundation of every thermometer: if a thermometer agrees with your forehead and with a 37 °C bath, your forehead is at 37 °C!",
+        "aha": "The Zeroth Law of Thermodynamics states that if systems A and B are each in thermal equilibrium with C, they are in thermal equilibrium with each other—defining temperature.",
+        "example": {
+          "prompt": "A metal spoon at 80 °C is dipped into a mug of water at 30 °C inside an insulated thermos. Describe the heat flow and final state using the Zeroth Law.",
+          "steps": [
+            {
+              "math": "T_{spoon} (80 °C) > T_{water} (30 °C)",
+              "why": "Heat spontaneously flows from the higher-temperature body to the lower-temperature body."
+            },
+            {
+              "math": "Q_{lost by spoon} = Q_{gained by water}",
+              "why": "Because the thermos is insulated, energy leaves the spoon and enters the water until temperatures match."
+            },
+            {
+              "math": "T_{final, spoon} = T_{final, water} = T_{eq}",
+              "why": "Once both share a common temperature T_{eq}, net heat exchange becomes zero and thermal equilibrium is reached."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Two bodies in thermal equilibrium must contain the same amount of heat energy.",
+          "reality": "Thermal equilibrium means they have the same TEMPERATURE, not the same heat or internal energy! A bucket of 30 °C water holds far more internal energy than a cup of 30 °C water, yet zero heat flows between them."
+        },
+        "check": {
+          "q": "Which fundamental physical quantity is formally defined by the Zeroth Law of Thermodynamics?",
+          "opts": [
+            "Internal energy U",
+            "Temperature T",
+            "Entropy S"
+          ],
+          "ans": 1,
+          "why": "The Zeroth Law establishes thermal equilibrium as a transitive property, allowing a universal temperature scale and thermometer calibration."
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +72,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1xHGk9qJDb9xjfkipu3xu_ry6jTETW7ts/view",
-      "pageRange": "77–81"
+      "pageRange": "77–81",
+      "deep": {
+        "hook": "Put a pressure cooker on a gas stove: the flame pumps heat Q into the trapped steam. Part of that energy raises the steam's temperature (increasing its internal energy ΔU), and the rest pushes the heavy whistle weight upward (doing mechanical work W)! You cannot get extra energy out of thin air—every single Joule of heat entering a system must show up either as stored internal energy or as work done.",
+        "aha": "The First Law of Thermodynamics is energy conservation for thermal systems: Q = ΔU + W, where W = ∫ P dV is the expansion work done by the gas.",
+        "example": {
+          "prompt": "A gas absorbs 500 J of heat from a burner and expands, doing 200 J of work on a piston. Find the change in its internal energy ΔU.",
+          "steps": [
+            {
+              "math": "Q = +500 J,  W = +200 J",
+              "why": "Heat added TO the system is positive, and expansion work done BY the system is positive in physics convention."
+            },
+            {
+              "math": "Q = ΔU + W  ⇒  ΔU = Q − W",
+              "why": "Rearrange the First Law to isolate the change in internal energy."
+            },
+            {
+              "math": "ΔU = 500 − 200 = +300 J",
+              "why": "Positive ΔU means the gas's internal energy (and temperature, for an ideal gas) increases by 300 J."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students mix up the Physics sign convention (Q = ΔU + W) with the Chemistry sign convention (ΔU = q + w).",
+          "reality": "In HSC Physics (Balbharati), W = +PΔV is work done BY the system during expansion, so Q = ΔU + W. If the gas is compressed (work done ON the system), W is NEGATIVE. Always state your sign convention in Step 1!"
+        },
+        "check": {
+          "q": "A gas is compressed rapidly inside a perfectly insulated syringe (Q = 0) by doing 150 J of work on it (W = −150 J). What is ΔU?",
+          "opts": [
+            "−150 J (gas cools down)",
+            "+150 J (gas heats up)",
+            "0 J (temperature unchanged)"
+          ],
+          "ans": 1,
+          "why": "From Q = ΔU + W, 0 = ΔU + (−150 J) gives ΔU = +150 J—this is why a bicycle pump barrel gets hot when you pump air!"
+        }
+      }
     },
     {
       "id": "s03",
@@ -50,7 +120,49 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1boWPhmu6sDJYp0yAXBtuPkNaEdHi5FAv/view",
-      "pageRange": "81–84"
+      "pageRange": "81–84",
+      "deep": {
+        "hook": "Imagine taking a road trip from Pune to Mumbai: your change in altitude depends ONLY on the start and end cities, while the petrol you burn depends on whether you took the Expressway or a winding ghat road! In thermodynamics, pressure P, volume V, temperature T, and internal energy U are state variables (altitude), whereas heat Q and work W are path-dependent (petrol)—and on a P–V graph, work W is literally the shaded area under your route!",
+        "aha": "State variables (P, V, T, U) depend only on the equilibrium state, while work W = ∫ P dV equals the area under the P–V curve and depends on the path taken.",
+        "example": {
+          "prompt": "A gas expands from V_{1} = 2 L to V_{2} = 5 L at a constant pressure of P = 2 × 10^{5} Pa. Calculate the work done from the P–V diagram.",
+          "steps": [
+            {
+              "math": "ΔV = (5 − 2) L = 3 × 10^{-3} m^{3}",
+              "why": "Convert volume change from litres to cubic meters (1 L = 10^{-3} m^{3}) for SI Joules."
+            },
+            {
+              "math": "W = P ΔV = (2 × 10^{5}) × (3 × 10^{-3})",
+              "why": "At constant pressure, the P–V graph is a horizontal line, so area under it is a simple rectangle P × ΔV."
+            },
+            {
+              "math": "W = +600 J",
+              "why": "Since volume increases (arrow goes right on P–V graph), the gas does +600 J of positive work."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In a cyclic process on a P–V diagram, net work done is zero because the gas returns to its starting state.",
+          "reality": "Internal energy change ΔU = 0 for a closed cycle, NOT work! Net work equals the AREA ENCLOSED by the loop—positive for a clockwise loop (engine) and negative for a counter-clockwise loop (refrigerator)."
+        },
+        "check": {
+          "q": "Which of the following is an intensive state variable (does NOT change if you cut a uniform gas tank in half)?",
+          "opts": [
+            "Volume V",
+            "Internal energy U",
+            "Temperature T"
+          ],
+          "ans": 2,
+          "why": "Cutting a system in half halves its volume V, mass M, and internal energy U (extensive), while pressure P and temperature T stay identical (intensive)."
+        },
+        "lab": {
+          "type": "thermo_pv",
+          "title": "Explore Work as Area Under P–V Curve",
+          "params": {
+            "mode": "Isobaric"
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -63,7 +175,86 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1h7vPygZHb98Iw_0lmrDrR0AXYXSL329O/view",
-      "pageRange": "84–93"
+      "pageRange": "84–93",
+      "deep": {
+        "hook": "Pop open a chilled soda bottle or let air hiss out of a cycle tyre valve, and the escaping gas feels noticeably cold! That sudden expansion happens so fast that no heat has time to enter from outside—it is an adiabatic process (Q = 0), so the gas spends its own internal energy to expand and cools down. By contrast, slow expansion in a warm bath keeps temperature steady (isothermal), constant pressure gives isobaric, and a rigid sealed box gives isochoric.",
+        "aha": "Each process locks one constraint: Isothermal (ΔT = 0, ΔU = 0), Adiabatic (Q = 0, PV^{γ} = const), Isobaric (ΔP = 0, W = PΔV), and Isochoric (ΔV = 0, W = 0).",
+        "example": {
+          "prompt": "2 moles of an ideal gas expand isothermally at T = 300 K from V_{1} = 10 L to V_{2} = 20 L. Calculate the work done and heat absorbed (R = 8.314 J·mol^{-1}·K^{-1}, ln 2 = 0.693).",
+          "steps": [
+            {
+              "math": "W = n R T ln(V_{2} / V_{1}) = 2 × 8.314 × 300 × ln(20/10)",
+              "why": "In an isothermal process T is constant, so integrating P dV = (nRT/V) dV yields nRT ln(V_{2}/V_{1})."
+            },
+            {
+              "math": "W = 4988.4 × 0.693 ≈ 3457 J",
+              "why": "Notice the volume ratio V_{2}/V_{1} = 2 is dimensionless, so litres cancel cleanly."
+            },
+            {
+              "math": "ΔU = 0  ⇒  Q = W = 3457 J",
+              "why": "Because temperature stays constant for an ideal gas, ΔU = 0 and all absorbed heat converts directly into work."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Isothermal and adiabatic curves look the same on a P–V diagram so either can be drawn steeper.",
+          "reality": "The adiabatic curve is ALWAYS STEEPER than the isothermal curve by factor γ: (dP/dV)_{ad} = −γ(P/V) vs (dP/dV)_{iso} = −(P/V). In MSBSHSE diagram questions, clearly draw the adiabatic curve dropping faster below the isotherm!"
+        },
+        "check": {
+          "q": "Starting from the same state (P_{1}, V_{1}) and expanding to the same final volume V_{2}, which process does the MAXIMUM mechanical work?",
+          "opts": [
+            "Isobaric expansion (constant P)",
+            "Isothermal expansion (constant T)",
+            "Adiabatic expansion (Q = 0)"
+          ],
+          "ans": 0,
+          "why": "Work is the area under the P–V curve; since pressure never drops in an isobaric expansion, its horizontal line encloses the largest area."
+        },
+        "lab": {
+          "type": "thermo_pv",
+          "title": "Compare Isothermal, Adiabatic & Isobaric Curves",
+          "params": {
+            "mode": "Isothermal"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p4-pv-processes.svg",
+          "ref": "Balbharati Physics Ch. 4, Fig. 4.12",
+          "caption": "Comparison of isobaric, isothermal, adiabatic, and isochoric P–V curves starting from the same state A.",
+          "hotspots": [
+            {
+              "x": 28,
+              "y": 25,
+              "label": "Initial state A (P₁, V₁)",
+              "note": "All four thermodynamic processes start from identical pressure and volume."
+            },
+            {
+              "x": 58,
+              "y": 25,
+              "label": "Isobaric expansion (ΔP = 0)",
+              "note": "Constant pressure gives the largest area under the curve (maximum work W = PΔV)."
+            },
+            {
+              "x": 52,
+              "y": 42,
+              "label": "Isothermal curve (PV = const)",
+              "note": "Slope is −P/V; heat enters to maintain constant temperature (ΔU = 0)."
+            },
+            {
+              "x": 50,
+              "y": 56,
+              "label": "Adiabatic curve (PV^γ = const)",
+              "note": "Steeper by factor γ (slope = −γP/V) because temperature falls during expansion."
+            },
+            {
+              "x": 28,
+              "y": 55,
+              "label": "Isochoric process (ΔV = 0)",
+              "note": "Vertical line; zero mechanical work (W = 0), so all heat changes internal energy (Q = ΔU)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s05",
@@ -77,7 +268,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1WND4zb0sTULCFiLQXZNjYJwtdhWq6N7f/view",
-      "pageRange": "93–99"
+      "pageRange": "93–99",
+      "deep": {
+        "hook": "Touch the back grill of your home refrigerator—it feels surprisingly hot! Why does a cooling machine dump heat into the kitchen? Because the Second Law of Thermodynamics forbids heat from flowing cold-to-hot on its own: a refrigerator must spend electrical work W to pump heat Q_{C} out of the cold freezer and reject Q_{H} = Q_{C} + W into the warm room. Conversely, a car engine takes hot fuel heat Q_{H}, turns part into motion W, and MUST reject leftover heat Q_{C} out the exhaust!",
+        "aha": "No heat engine can be 100% efficient (η = W/Q_{H} = 1 − Q_{C}/Q_{H} < 1), and a refrigerator's coefficient of performance is K = Q_{C}/W = Q_{C}/(Q_{H} − Q_{C}).",
+        "example": {
+          "prompt": "A heat engine absorbs Q_{H} = 800 J from a hot boiler and rejects Q_{C} = 500 J to the cold sink in each cycle. Find the net work done W and efficiency η.",
+          "steps": [
+            {
+              "math": "W = Q_{H} − Q_{C} = 800 − 500 = 300 J",
+              "why": "By energy conservation over a complete cycle (ΔU = 0), work output equals heat taken in minus heat rejected."
+            },
+            {
+              "math": "η = W / Q_{H} = 300 / 800 = 0.375",
+              "why": "Thermal efficiency is the useful work output divided by the total heat input paid for at the hot reservoir."
+            },
+            {
+              "math": "η = 37.5%",
+              "why": "Multiply the decimal fraction by 100 to express efficiency as a percentage."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Leaving the refrigerator door wide open in a closed room will cool the room down.",
+          "reality": "It actually WARMS the room! The refrigerator dumps Q_{H} = Q_{C} + W into the room while absorbing only Q_{C}, so the room receives net heat equal to the electrical work W consumed by the compressor."
+        },
+        "check": {
+          "q": "If a refrigerator extracts 400 J of heat from its cold compartment using 100 J of electrical work, what is its Coefficient of Performance (COP, K)?",
+          "opts": [
+            "0.25",
+            "4",
+            "5"
+          ],
+          "ans": 1,
+          "why": "COP K = Q_{C}/W = 400/100 = 4 (note COP can be greater than 1, unlike engine efficiency η which is always < 1)."
+        }
+      }
     },
     {
       "id": "s06",
@@ -90,7 +316,81 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1KL-FJzhPHdzLnFXKMZUWZ4M5xPuizt8Z/view",
-      "pageRange": "99–108"
+      "pageRange": "99–108",
+      "deep": {
+        "hook": "If you could build the world's most perfect, frictionless, zero-leakage heat engine, could you finally reach 100% efficiency? In 1824, Sadi Carnot proved the astonishing answer: NO! Even an ideal reversible Carnot engine—running two isothermal and two adiabatic strokes—is strictly capped by the temperatures of its hot source and cold sink. The only way to hit 100% would be a sink at absolute zero (0 K), which is impossible to reach.",
+        "aha": "A reversible Carnot engine sets the ultimate universal efficiency ceiling η_{max} = 1 − T_{C}/T_{H}, depending solely on the absolute Kelvin temperatures of the two reservoirs.",
+        "example": {
+          "prompt": "A Carnot engine operates between a hot reservoir at 227 °C and a cold sink at 27 °C. Find its maximum possible efficiency.",
+          "steps": [
+            {
+              "math": "T_{H} = 227 + 273 = 500 K,  T_{C} = 27 + 273 = 300 K",
+              "why": "Convert both reservoir temperatures to Kelvin first—Carnot's formula fails completely in Celsius!"
+            },
+            {
+              "math": "η = 1 − (T_{C} / T_{H}) = 1 − (300 / 500) = 1 − 0.6 = 0.4",
+              "why": "Apply Carnot's efficiency theorem relating the cold-to-hot absolute temperature ratio."
+            },
+            {
+              "math": "η = 40%",
+              "why": "No real engine operating between 227 °C and 27 °C can ever exceed 40% efficiency."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Raising T_{H} by 50 K boosts Carnot efficiency by the same amount as lowering T_{C} by 50 K.",
+          "reality": "Lowering T_{C} ALWAYS boosts efficiency MORE than raising T_{H} by the same kelvins! Check with 500 K and 300 K: raising T_{H} to 550 K gives 45.5%, while lowering T_{C} to 250 K gives 50%."
+        },
+        "check": {
+          "q": "To increase the efficiency of a Carnot engine from 40% to 50% while keeping T_{C} = 300 K fixed, what must the new source temperature T_{H} be?",
+          "opts": [
+            "550 K",
+            "600 K",
+            "750 K"
+          ],
+          "ans": 1,
+          "why": "For η = 0.5 = 1 − 300/T_{H}, we get 300/T_{H} = 0.5 ⇒ T_{H} = 600 K."
+        },
+        "lab": {
+          "type": "thermo_pv",
+          "title": "Explore Carnot Engine Efficiency",
+          "params": {
+            "preset": "carnot",
+            "mode": "Carnot"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p4-carnot.svg",
+          "ref": "Balbharati Physics Ch. 4, Fig. 4.19",
+          "caption": "P–V indicator diagram of an ideal reversible Carnot heat engine cycle.",
+          "hotspots": [
+            {
+              "x": 41,
+              "y": 32,
+              "label": "Isothermal expansion (T_H)",
+              "note": "Gas absorbs heat Q_H from the hot reservoir at constant temperature T_H."
+            },
+            {
+              "x": 62,
+              "y": 56,
+              "label": "Adiabatic expansion",
+              "note": "No heat exchange (Q = 0); temperature drops from T_H to T_C as the gas does work."
+            },
+            {
+              "x": 54,
+              "y": 65,
+              "label": "Isothermal compression (T_C)",
+              "note": "Gas rejects heat Q_C to the cold sink at constant temperature T_C."
+            },
+            {
+              "x": 33,
+              "y": 41,
+              "label": "Adiabatic compression",
+              "note": "Work done on the gas raises its temperature back to T_H; efficiency η = 1 − T_C/T_H."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

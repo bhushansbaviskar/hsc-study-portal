@@ -1386,7 +1386,13 @@
       el.innerHTML = '<p class="muted small">Interactive lab (' + esc(cfg.type || "unknown") + ") unavailable.</p>";
       return false;
     }
-    fn(el, cfg);
+    var merged = {};
+    var k;
+    if (cfg.params && typeof cfg.params === "object") {
+      for (k in cfg.params) if (Object.prototype.hasOwnProperty.call(cfg.params, k)) merged[k] = cfg.params[k];
+    }
+    for (k in cfg) if (Object.prototype.hasOwnProperty.call(cfg, k)) merged[k] = cfg[k];
+    fn(el, merged);
     return true;
   }
 

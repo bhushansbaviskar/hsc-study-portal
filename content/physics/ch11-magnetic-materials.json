@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1i2IVw_unQJTp3lxVTK-ZYQcw6zb6Q-WS/view",
-      "pageRange": "251–254"
+      "pageRange": "251–254",
+      "deep": {
+        "hook": "Why is a fridge magnet magnetic when there is no battery or wire plugged into it? Zoom inside any atom and you'll find electrons racing around the nucleus — and a circling charge is literally a microscopic current loop! Every orbiting electron acts like a tiny bar magnet, and quantum mechanics sets the smallest allowed size of that atomic magnet.",
+        "aha": "An orbiting electron behaves as a current loop with magnetic dipole moment m_orb = evr/2 = (e/2m_e)L, whose fundamental quantum unit for n = 1 is the Bohr magneton μ_B = eh/(4πm_e).",
+        "example": {
+          "prompt": "An electron revolves in the first Bohr orbit of hydrogen (r = 5.3 × 10⁻¹¹ m) at speed v = 2.18 × 10⁶ m/s. Calculate its orbital magnetic dipole moment and compare with the Bohr magneton.",
+          "steps": [
+            {
+              "math": "m_{orb} = (e v r) / 2",
+              "why": "An electron of charge e completing v/(2πr) revolutions per second acts as current I = ev/(2πr) around area πr², so m = IA simplifies to evr/2."
+            },
+            {
+              "math": "m_{orb} = (1.6 × 10^{-19} × 2.18 × 10^{6} × 5.3 × 10^{-11}) / 2",
+              "why": "Substitute the charge, orbital speed, and Bohr radius in SI units to compute the dipole moment in A·m²."
+            },
+            {
+              "math": "m_{orb} ≈ 9.24 × 10^{-24} A·m^{2} ≈ μ_{B} = 9.274 × 10^{-24} A·m^{2}",
+              "why": "The result matches the standard Bohr magneton μ_B = eh/(4πm_e), confirming Bohr's angular momentum quantization L = h/(2π)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think the electron's orbital magnetic moment points in the SAME direction as its orbital angular momentum L.",
+          "reality": "Because an electron carries NEGATIVE charge (−e), conventional current flows opposite to its velocity — so vector m_orb is ANTI-PARALLEL to L! Mention the minus sign in vector form."
+        },
+        "check": {
+          "q": "What is the gyromagnetic ratio (m_orb / L) of an orbiting electron?",
+          "opts": [
+            "e / (2m_e) ≈ 8.8 × 10¹⁰ C/kg, independent of orbit radius or speed",
+            "e / m_e, which doubles for larger orbits",
+            "Zero, because an electron has negligible mass"
+          ],
+          "ans": 0,
+          "why": "Since m_orb = evr/2 and L = m_e vr, the product vr cancels completely, leaving the universal constant e/(2m_e)."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "lorentz",
+          "title": "Explore a Circling Charge in a Magnetic Field",
+          "params": {
+            "preset": "lorentz"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +80,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1GFWEV-PlBYUSvkFRQGGgNQ0DtuxWuqpV/view",
-      "pageRange": "254–256"
+      "pageRange": "254–256",
+      "deep": {
+        "hook": "Imagine cheering in a stadium: your own voice is the external magnetizing intensity H, while the roar of the crowd joining in with you is the material's magnetization M. The total sound you hear is the sum of both! Similarly, when you slide an iron rod into a solenoid, the rod's aligned atomic magnets boost the total magnetic field B massively.",
+        "aha": "Inside any medium, total magnetic field combines the applied magnetizing field and the material's response: B = μ_0(H + M), linked by susceptibility χ = M/H and μ_r = 1 + χ.",
+        "example": {
+          "prompt": "A solenoid with magnetizing intensity H = 1500 A/m is filled with a material of magnetic susceptibility χ = 499. Calculate its magnetization M, relative permeability μ_r, and total magnetic field B inside the core.",
+          "steps": [
+            {
+              "math": "M = χ H = 499 × 1500 = 7.485 × 10^{5} A/m",
+              "why": "Susceptibility χ tells us how strongly the material magnetizes per unit applied field H."
+            },
+            {
+              "math": "μ_{r} = 1 + χ = 1 + 499 = 500",
+              "why": "Relative permeability adds the vacuum contribution (1) and the material's own dipole alignment (χ)."
+            },
+            {
+              "math": "B = μ_{0} μ_{r} H = (4π × 10^{-7}) × 500 × 1500 ≈ 0.942 T",
+              "why": "Using B = μ_0(H + M) = μ_0 μ_r H shows how the magnetic core amplifies a weak air-core field into nearly 1 Tesla."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students confuse magnetic induction B (measured in Tesla) with magnetic intensity H (measured in A/m), or think χ has units.",
+          "reality": "Both H and M share the unit A/m, so susceptibility χ = M/H and relative permeability μ_r = 1 + χ are purely DIMENSIONLESS numbers. Always write units of H and M as A/m in board numericals."
+        },
+        "check": {
+          "q": "If a material has a tiny negative susceptibility χ = −1 × 10⁻⁵, what is its relative permeability μ_r?",
+          "opts": [
+            "Slightly less than 1 (0.99999), typical of a diamagnetic material",
+            "Negative (−0.99999), reversing the magnetic field completely",
+            "Slightly greater than 1 (1.00001), typical of a paramagnetic material"
+          ],
+          "ans": 0,
+          "why": "Because μ_r = 1 + χ, a small negative χ makes μ_r slightly less than 1, meaning the material weakly expels magnetic field lines."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "lorentz",
+          "title": "See How Higher Magnetic Field B Tightens Charge Orbits",
+          "params": {
+            "preset": "lorentz"
+          }
+        }
+      }
     },
     {
       "id": "s03",
@@ -53,7 +139,79 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1VAYgYvgY2gvZlocm84CoMRK9I8iltEsl/view",
-      "pageRange": "256–264"
+      "pageRange": "256–264",
+      "deep": {
+        "hook": "Think of three kinds of crowds when a whistle blows: diamagnetic folks take a polite step back (weakly repelled), paramagnetic folks turn slightly toward the whistle unless heat jiggles them (weakly attracted, Curie's law), and ferromagnetic folks lock arms in huge marching teams called domains — staying lined up even after the whistle stops!",
+        "aha": "Ferromagnetic domains create huge χ >> 1 and magnetic memory (hysteresis), where loop area measures heat lost per cycle while retentivity and coercivity decide whether a material suits electromagnets or permanent magnets.",
+        "example": {
+          "prompt": "A paramagnetic salt has magnetic susceptibility χ_1 = 2.4 × 10⁻⁴ at temperature T_1 = 300 K. Using Curie's law, find its susceptibility χ_2 when cooled to T_2 = 150 K.",
+          "steps": [
+            {
+              "math": "χ = C / T ⇒ χ_{1} T_{1} = χ_{2} T_{2}",
+              "why": "Curie's law states that paramagnetic susceptibility is inversely proportional to absolute temperature because thermal agitation disrupts dipole alignment."
+            },
+            {
+              "math": "χ_{2} = χ_{1} · T_{1} / T_{2} = 2.4 × 10^{-4} × 300 / 150",
+              "why": "Substitute temperatures in Kelvin (never Celsius!) to find the new susceptibility."
+            },
+            {
+              "math": "χ_{2} = 4.8 × 10^{-4}",
+              "why": "Halving the Kelvin temperature cuts thermal jiggling in half, so the dipoles align twice as easily and susceptibility doubles."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think permanent magnets need a narrow hysteresis loop, or forget to convert °C to Kelvin in Curie's law.",
+          "reality": "Permanent magnets need HIGH retentivity and HIGH coercivity (wide loop, e.g., Alnico/steel) so they don't lose magnetism easily; transformer/electromagnet cores need a NARROW loop (soft iron) to minimize hysteresis heat loss!"
+        },
+        "check": {
+          "q": "On a B–H hysteresis loop, what does the value of B when H = 0 represent?",
+          "opts": [
+            "Retentivity (remanence) — the magnetism retained after removing the magnetizing field",
+            "Coercivity — the reverse field needed to erase magnetism",
+            "Curie temperature — the point where domains vanish"
+          ],
+          "ans": 0,
+          "why": "When H is brought back to zero, the remaining magnetic field B on the vertical axis is the specimen's retentivity."
+        },
+        "figure": {
+          "src": "assets/fig/p11-hysteresis.svg",
+          "ref": "Balbharati Physics Ch. 11, Fig. 11.12",
+          "caption": "Ferromagnetic B–H hysteresis loop illustrating magnetic saturation, retentivity, coercivity, and hysteresis loss.",
+          "hotspots": [
+            {
+              "x": 76,
+              "y": 19,
+              "label": "Magnetic saturation",
+              "note": "All ferromagnetic domains align with H; further increasing H does not increase magnetization."
+            },
+            {
+              "x": 46,
+              "y": 28,
+              "label": "Retentivity (B_r)",
+              "note": "Residual magnetic field remaining in the specimen when magnetizing field H is reduced to zero."
+            },
+            {
+              "x": 28,
+              "y": 51,
+              "label": "Coercivity (−H_c)",
+              "note": "Reverse magnetizing field required to completely demagnetize the specimen (B = 0)."
+            },
+            {
+              "x": 59,
+              "y": 37,
+              "label": "Initial magnetization curve",
+              "note": "Virgin curve traced from unmagnetized state (0, 0) up to saturation."
+            },
+            {
+              "x": 54,
+              "y": 62,
+              "label": "Loop area (hysteresis loss)",
+              "note": "Area enclosed equals thermal energy dissipated per unit volume per cycle; soft iron has a narrow loop."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

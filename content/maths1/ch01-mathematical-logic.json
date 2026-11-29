@@ -86,7 +86,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1PWRTZMetrcgeXYABNST0BSV0DRTWM1Zc/view",
-      "pageRange": "1–3"
+      "pageRange": "1–3",
+      "deep": {
+        "hook": "Think of a referee checking a goal: the ball either crossed the line (True) or it did not (False) — there is no 'maybe' or 'please score!'. Mathematical logic only works with crisp factual claims that can be stamped T or F. Questions, orders, wishes, and sentences with an unknown like 'x + 5 = 9' cannot be stamped until the missing value is known.",
+        "aha": "A mathematical statement must be a declarative sentence that is unambiguously either True (T) or False (F), never both and never neither.",
+        "example": {
+          "prompt": "State which of the following are statements and write their truth values: (i) 5 + 4 = 10, (ii) Close the door, (iii) x + 3 = 8.",
+          "steps": [
+            {
+              "math": "(i) 5 + 4 = 10 -> Statement, Truth value = F",
+              "why": "It is a definite declarative claim; since 5 + 4 actually equals 9, the claim is clearly false."
+            },
+            {
+              "math": "(ii) 'Close the door' -> Not a statement",
+              "why": "It is an imperative command, not a factual claim, so we cannot assign T or F to it."
+            },
+            {
+              "math": "(iii) x + 3 = 8 -> Open sentence (Not a statement)",
+              "why": "Its truth depends on the unknown x (true for x = 5, false otherwise), so it has no fixed truth value."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A false mathematical equation like '2 + 3 = 7' is not a statement because it is wrong.",
+          "reality": "Falsehood still counts as a valid statement! In MSBSHSE board exams, always write BOTH 'It is a statement' AND 'Its truth value is F' to earn full 1–2 marks."
+        },
+        "check": {
+          "q": "Which of the following is a valid mathematical statement?",
+          "opts": [
+            "Please solve this sum.",
+            "Every square is a rectangle.",
+            "x^{2} = 16"
+          ],
+          "ans": 1,
+          "why": "'Every square is a rectangle' is a definite declarative fact whose truth value is T; the others are a request and an open sentence."
+        }
+      }
     },
     {
       "id": "s02",
@@ -156,7 +191,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1-hvP9-QTs9q_nluVrZeyVpEgIk7J4m2i/view",
-      "pageRange": "3–4"
+      "pageRange": "3–4",
+      "deep": {
+        "hook": "Imagine two doors leading to a treasure room. If the doors are one behind the other (AND), BOTH must be unlocked to get through. If the doors are side by side (OR), unlocking JUST ONE lets you in — and a NOT switch simply flips locked to unlocked.",
+        "aha": "Conjunction (p ∧ q) demands both parts to be true, disjunction (p ∨ q) needs at least one part true, and negation (~p) flips the truth value.",
+        "example": {
+          "prompt": "If p: '4 is even' (T) and q: '9 is prime' (F), find the truth values of (i) p ∧ q, (ii) p ∨ q, (iii) ~q.",
+          "steps": [
+            {
+              "math": "p ≡ T, q ≡ F",
+              "why": "First verify the truth value of each simple component statement before combining them."
+            },
+            {
+              "math": "p ∧ q ≡ T ∧ F ≡ F ;   p ∨ q ≡ T ∨ F ≡ T",
+              "why": "AND fails as soon as one part is false, whereas OR succeeds as soon as at least one part is true."
+            },
+            {
+              "math": "~q ≡ ~F ≡ T",
+              "why": "Negation reverses the truth value, turning the false statement q into true."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Words like 'but', 'yet', 'while', or 'though' mean negation or implication instead of AND.",
+          "reality": "In English-to-logic translation, 'but', 'yet', 'still', and 'while' all translate to conjunction (∧). Always check what the sentence is actually asserting."
+        },
+        "check": {
+          "q": "When is the disjunction (p ∨ q) FALSE?",
+          "opts": [
+            "Whenever p is false",
+            "Only when both p and q are false",
+            "Whenever p and q have different truth values"
+          ],
+          "ans": 1,
+          "why": "OR (∨) stays true if either p or q is true, so the only way it becomes false is when BOTH p = F and q = F."
+        }
+      }
     },
     {
       "id": "s03",
@@ -227,7 +297,50 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1kgluZfc5CCaVOtGD4cvbTBSeFZPVi2jk/view",
-      "pageRange": "4–8"
+      "pageRange": "4–8",
+      "deep": {
+        "hook": "Think of a conditional p → q as a parent's promise: 'If you score above 90% (p), I will buy you a bicycle (q).' There is only ONE way the parent breaks the promise — you score above 90% (T) and they do NOT buy the bicycle (F). If you didn't score above 90% (F), the promise was never broken, so it stays True!",
+        "aha": "Implication p → q is false ONLY in the single broken-promise case T → F, while biconditional p ↔ q is true whenever p and q match.",
+        "example": {
+          "prompt": "Given p ≡ T, q ≡ F, and r ≡ F, find the truth value of (p → q) ↔ (q → r).",
+          "steps": [
+            {
+              "math": "p → q ≡ T → F ≡ F",
+              "why": "Here the hypothesis p is true and the conclusion q is false, which is the only case where → is false."
+            },
+            {
+              "math": "q → r ≡ F → F ≡ T",
+              "why": "Because the hypothesis q is false, the conditional cannot be broken and evaluates to true."
+            },
+            {
+              "math": "(p → q) ↔ (q → r) ≡ F ↔ T ≡ F",
+              "why": "A biconditional is true only when both sides have the same truth value; F and T differ, so the result is F."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "F → F should be False because both sides are false.",
+          "reality": "F → F is TRUE! In board exams, remember the shortcut: p → q is F ONLY for T → F, and p ↔ q is T for both T ↔ T and F ↔ F."
+        },
+        "check": {
+          "q": "Which combination makes the conditional statement p → q FALSE?",
+          "opts": [
+            "p = F, q = F",
+            "p = T, q = F",
+            "p = F, q = T"
+          ],
+          "ans": 1,
+          "why": "Only T → F breaks the 'if p then q' promise; all three other truth-value combinations evaluate to T."
+        },
+        "lab": {
+          "type": "maths_logic_matrix",
+          "title": "Interactive Truth Table Lab: Implication & Biconditional",
+          "params": {
+            "preset": "truth",
+            "op": "→"
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -298,7 +411,50 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1uAyW5Gfhp7hgA5isNNw46kSLS36x9_FI/view",
-      "pageRange": "8–10"
+      "pageRange": "8–10",
+      "deep": {
+        "hook": "A truth table is like a complete flight-simulator checklist that tests every possible weather combination before takeoff. With 2 switches (p, q) there are 2² = 4 settings; with 3 switches (p, q, r) there are 2³ = 8 settings. Just like BODMAS in arithmetic, logic follows a strict order of operations so everyone gets the same answer.",
+        "aha": "A statement pattern with n prime components has 2^{n} rows, evaluated step-by-step from innermost brackets outward in order ~, ∧/∨, →, ↔.",
+        "example": {
+          "prompt": "Construct the truth-table final column for the statement pattern (p ∧ ~q) → p.",
+          "steps": [
+            {
+              "math": "Rows for (p, q): (T,T), (T,F), (F,T), (F,F)  =>  ~q: F, T, F, T",
+              "why": "List all 2^{2} = 4 input combinations systematically and compute the negation column ~q first."
+            },
+            {
+              "math": "p ∧ ~q: F, T, F, F",
+              "why": "Combine p and ~q using AND, which is T only in the second row where p = T and ~q = T."
+            },
+            {
+              "math": "(p ∧ ~q) → p: (F→T)=T, (T→T)=T, (F→F)=T, (F→F)=T",
+              "why": "Apply the conditional from column (p ∧ ~q) to column p; every row gives T."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Writing the rows of p and q in random order doesn't matter, and skipping intermediate columns saves time.",
+          "reality": "Always use the standard order (T,T,F,F for p; T,F,T,F for q) and show every sub-expression column — MSBSHSE allocates step marks per intermediate column."
+        },
+        "check": {
+          "q": "How many rows (excluding the header) does a truth table for (p ∧ q) → (r ∨ ~p) have?",
+          "opts": [
+            "4 rows",
+            "6 rows",
+            "8 rows"
+          ],
+          "ans": 2,
+          "why": "There are 3 distinct prime components (p, q, r), so the number of truth-value combinations is 2^{3} = 8."
+        },
+        "lab": {
+          "type": "maths_logic_matrix",
+          "title": "Truth Table Builder: Test Connectives Live",
+          "params": {
+            "preset": "truth",
+            "op": "∧"
+          }
+        }
+      }
     },
     {
       "id": "s05",
@@ -368,7 +524,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1gBWqQhuV4sX-ArNkWRXSlyoFFL61kbLX/view",
-      "pageRange": "8–10"
+      "pageRange": "8–10",
+      "deep": {
+        "hook": "Two different routes on a city map can still take you from the exact same start to the exact same destination. Similarly, two totally different-looking logical formulas are logically equivalent if they produce the exact same T/F output in every single row of a truth table.",
+        "aha": "Two statement patterns A and B are logically equivalent (A ≡ B) if and only if their truth-table columns match identically in every row.",
+        "example": {
+          "prompt": "Verify using truth tables that p → q ≡ ~p ∨ q.",
+          "steps": [
+            {
+              "math": "Col 3 (p → q) for (T,T),(T,F),(F,T),(F,F): T, F, T, T",
+              "why": "Compute the left-hand side column first; only the T → F row produces F."
+            },
+            {
+              "math": "Col 4 (~p): F, F, T, T  =>  Col 5 (~p ∨ q): T, F, T, T",
+              "why": "Compute ~p and take its OR with q so we have the right-hand side column."
+            },
+            {
+              "math": "Column 3 = Column 5 in all 4 rows  =>  p → q ≡ ~p ∨ q",
+              "why": "Because every single row matches identically, the two patterns are logically equivalent."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Drawing the truth table alone is enough without writing a concluding sentence.",
+          "reality": "In MSBSHSE board exams, the final 1 mark is specifically awarded for numbering columns and writing: 'Since the entries in columns X and Y are identical, A ≡ B.'"
+        },
+        "check": {
+          "q": "If two statement patterns A and B match in 3 out of 4 rows of a truth table, are they logically equivalent?",
+          "opts": [
+            "Yes, 75% match is enough",
+            "No, they must match in ALL rows",
+            "Only if the mismatch row is F"
+          ],
+          "ans": 1,
+          "why": "Logical equivalence requires identical truth values in every single possible case — even one differing row breaks equivalence."
+        }
+      }
     },
     {
       "id": "s06",
@@ -439,7 +630,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1v1Iv9bBM5uMM1bM2dY4w0bXNsNGXgpcD/view",
-      "pageRange": "8–14"
+      "pageRange": "8–14",
+      "deep": {
+        "hook": "Imagine three kinds of weather forecasts: 'It will either rain or not rain' (always right — Tautology), 'It is raining and not raining at the same time' (always wrong — Contradiction), and 'It will rain tomorrow' (depends on the day — Contingency).",
+        "aha": "A tautology (t) ends with all Ts, a contradiction (c) ends with all Fs, and a contingency has a mix of both T and F.",
+        "example": {
+          "prompt": "Examine whether (p ∧ q) → (p ∨ q) is a tautology, contradiction, or contingency.",
+          "steps": [
+            {
+              "math": "p ∧ q: T, F, F, F ;   p ∨ q: T, T, T, F",
+              "why": "Evaluate the antecedent (p ∧ q) and consequent (p ∨ q) across all four standard rows."
+            },
+            {
+              "math": "(p ∧ q) → (p ∨ q): T→T=T, F→T=T, F→T=T, F→F=T",
+              "why": "Check each row of the conditional; T → F never occurs anywhere in the table."
+            },
+            {
+              "math": "All entries in the last column are T  =>  Tautology",
+              "why": "Because the final column contains exclusively T, the pattern is a tautology."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "If a pattern has mostly Ts and just one F, it is almost a tautology.",
+          "reality": "Even a single F turns a pattern into a contingency! State clearly 'Since the last column contains both T and F, it is a contingency' for full credit."
+        },
+        "check": {
+          "q": "What type of statement pattern is p ∧ ~p?",
+          "opts": [
+            "Tautology",
+            "Contradiction",
+            "Contingency"
+          ],
+          "ans": 1,
+          "why": "A statement and its negation can never both be true at the same time, so p ∧ ~p is F in every row (a contradiction)."
+        }
+      }
     },
     {
       "id": "s07",
@@ -510,7 +736,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1vDwaa2jdyiM1AW_OPTPGkODdNcdA-4bj/view",
-      "pageRange": "14–15"
+      "pageRange": "14–15",
+      "deep": {
+        "hook": "Compare two school announcements: 'EVERY student passed' (∀) vs 'AT LEAST ONE student passed' (∃). To prove 'every' wrong you only need one failing student, while 'at least one' becomes true the moment you find a single winner. Meanwhile, duality is like flipping a mirror: swap every AND with OR, and every always-True (t) with always-False (c).",
+        "aha": "∀ ('for all') requires every element of the set to satisfy the condition, ∃ ('there exists') needs at least one, and a dual swaps ∨ ↔ ∧ and t ↔ c without touching ~.",
+        "example": {
+          "prompt": "Let A = {2, 3, 5, 7}. Find the truth value of (i) ∀x ∈ A, x is prime, and write the dual of (p ∧ ~q) ∨ (c ∧ r).",
+          "steps": [
+            {
+              "math": "Check x = 2, 3, 5, 7: all four are prime  =>  Truth value = T",
+              "why": "For a universal quantifier ∀, we must verify that every single member of set A satisfies the property."
+            },
+            {
+              "math": "Swap ∧ ↔ ∨ and c ↔ t, keep ~ unchanged",
+              "why": "Duality replaces conjunction with disjunction (and vice versa) and contradiction with tautology while leaving negations intact."
+            },
+            {
+              "math": "Dual: (p ∨ ~q) ∧ (t ∨ r)",
+              "why": "Applying the swaps cleanly to each connective and constant yields the exact dual statement."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "When writing the dual of a statement, you should also negate every variable or flip ~p to p.",
+          "reality": "NEVER touch negation (~) when taking a dual! Only swap ∧ ↔ ∨ and t ↔ c (and in words, 'and' ↔ 'or')."
+        },
+        "check": {
+          "q": "For A = {1, 2, 3, 4}, what is the truth value of '∃x ∈ A such that x + 5 = 9'?",
+          "opts": [
+            "False, because x = 1 fails",
+            "True, because x = 4 satisfies it",
+            "Not a statement"
+          ],
+          "ans": 1,
+          "why": "The existential quantifier ∃ only requires at least one element in A to work, and x = 4 ∈ A satisfies 4 + 5 = 9."
+        }
+      }
     },
     {
       "id": "s08",
@@ -580,7 +841,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1wfKXR80RoWtoP2zpxHPink3Fdumomx9j/view",
-      "pageRange": "15–17"
+      "pageRange": "15–17",
+      "deep": {
+        "hook": "Suppose your coach says 'You must run AND swim today.' How do you break that rule? You don't have to skip BOTH — skipping running OR skipping swimming already breaks it! That is De Morgan's Law in everyday life: negating AND flips it into OR, and negating 'all' flips it into 'some ... not'.",
+        "aha": "Negation pushes inside by flipping ∧ ↔ ∨ (De Morgan's), turning ~(p → q) into p ∧ ~q, and swapping quantifiers ∀ ↔ ∃.",
+        "example": {
+          "prompt": "Write the negation of: (i) 'All integers are rational numbers', (ii) p → (q ∧ ~r).",
+          "steps": [
+            {
+              "math": "(i) 'Some integers are not rational numbers' (or ∃x ∈ Z, x is not rational)",
+              "why": "Negating 'All' replaces it with 'Some' (or 'There exists at least one') and negates the predicate."
+            },
+            {
+              "math": "(ii) ~[p → (q ∧ ~r)] ≡ p ∧ ~(q ∧ ~r)",
+              "why": "Use the rule ~(A → B) ≡ A ∧ ~B, because a conditional is false only when A is true and B is false."
+            },
+            {
+              "math": "≡ p ∧ (~q ∨ r)",
+              "why": "Apply De Morgan's law ~(q ∧ ~r) ≡ ~q ∨ ~(~r) and double negation ~(~r) ≡ r."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "The negation of 'p → q' is '~p → ~q' (just negating both sides).",
+          "reality": "~p → ~q is the INVERSE, not the negation! The negation of p → q is always p ∧ ~q (no arrow left at all)."
+        },
+        "check": {
+          "q": "What is the logical negation of p → q?",
+          "opts": [
+            "~p → ~q",
+            "p ∧ ~q",
+            "~p ∨ q"
+          ],
+          "ans": 1,
+          "why": "p → q is false only when p is true and q is false, so its negation is the conjunction p ∧ ~q."
+        }
+      }
     },
     {
       "id": "s09",
@@ -651,7 +947,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1qso0M8691Iie9X-CWXJf-vWD9jyuWe-D/view",
-      "pageRange": "15–18"
+      "pageRange": "15–18",
+      "deep": {
+        "hook": "Take the rule: 'If it rains (p), the road gets wet (q).' Flipping the arrow gives the Converse ('If the road is wet, it rained' — maybe a tanker spilled!). Negating both sides gives the Inverse. Doing BOTH — flipping AND negating ('If the road is NOT wet, it did NOT rain') — gives the Contrapositive, which is 100% logically identical to the original!",
+        "aha": "From p → q, swap for Converse (q → p), negate both for Inverse (~p → ~q), and swap-and-negate for Contrapositive (~q → ~p), which is always equivalent to p → q.",
+        "example": {
+          "prompt": "Write the converse, inverse, and contrapositive of: 'If x < y, then x^{2} < y^{2}.'",
+          "steps": [
+            {
+              "math": "Let p: x < y,  q: x^{2} < y^{2}.  Converse (q → p): If x^{2} < y^{2}, then x < y.",
+              "why": "Converse reverses the direction of the implication by swapping hypothesis and conclusion."
+            },
+            {
+              "math": "Inverse (~p → ~q): If x ≥ y, then x^{2} ≥ y^{2}.",
+              "why": "Inverse negates both p and q while keeping the original arrow direction; negation of '<' is '≥'."
+            },
+            {
+              "math": "Contrapositive (~q → ~p): If x^{2} ≥ y^{2}, then x ≥ y.",
+              "why": "Contrapositive both reverses the arrow and negates both statements."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "The negation of 'x < y' is 'x > y'.",
+          "reality": "Forgetting the equality sign '=' costs marks in HSC exams! The negation of '<' is '≥', and the negation of '>' is '≤'."
+        },
+        "check": {
+          "q": "Which of the following is always logically equivalent to p → q?",
+          "opts": [
+            "Converse (q → p)",
+            "Inverse (~p → ~q)",
+            "Contrapositive (~q → ~p)"
+          ],
+          "ans": 2,
+          "why": "Both p → q and ~q → ~p are false only when p = T and q = F, making them logically equivalent."
+        }
+      }
     },
     {
       "id": "s10",
@@ -723,7 +1054,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1C15yOoUdfOsPaQO9c3BHgsyOexxK6Ksp/view",
-      "pageRange": "18–21"
+      "pageRange": "18–21",
+      "deep": {
+        "hook": "Building an 8-row or 16-row truth table is like counting coins one by one when you already know multiplication. The Algebra of Statements gives you 10 clean algebraic shortcuts — like Distributive, De Morgan's, and Absorption laws — so you can simplify huge logic formulas in 4–5 crisp lines without drawing a single table.",
+        "aha": "Every truth-table proof can be replaced by a chain of named logical laws (Conditional, De Morgan's, Distributive, Complement, and Identity).",
+        "example": {
+          "prompt": "Without using a truth table, prove that (p ∧ q) ∨ (p ∧ ~q) ≡ p.",
+          "steps": [
+            {
+              "math": "LHS ≡ p ∧ (q ∨ ~q)   [Distributive Law]",
+              "why": "Factor out the common statement p ∧ from both brackets just like factoring ab + ac = a(b + c)."
+            },
+            {
+              "math": "≡ p ∧ t   [Complement Law]",
+              "why": "A statement OR its negation (q ∨ ~q) is always true, so it simplifies to the tautology t."
+            },
+            {
+              "math": "≡ p = RHS   [Identity Law]",
+              "why": "Anything AND true (p ∧ t) simply returns that statement itself, completing the proof."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Writing the simplified steps without naming the law on the right side still earns full marks.",
+          "reality": "MSBSHSE marking schemes explicitly require the law name in brackets beside EVERY step (e.g., [Distributive Law], [Complement Law])."
+        },
+        "check": {
+          "q": "Which law simplifies p ∨ (p ∧ q) directly to p?",
+          "opts": [
+            "Absorption Law",
+            "Idempotent Law",
+            "Associative Law"
+          ],
+          "ans": 0,
+          "why": "The Absorption Law states that p ∨ (p ∧ q) ≡ p and p ∧ (p ∨ q) ≡ p, absorbing the redundant term."
+        }
+      }
     },
     {
       "id": "s11",
@@ -800,7 +1166,67 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1Svn7aNqpJbF4olWgi1ckRScz_zj80hKB/view",
-      "pageRange": "21–35"
+      "pageRange": "21–35",
+      "deep": {
+        "hook": "Look at the wall switches in your room. Two switches wired in a single line (series) act like AND: current reaches the bulb only if BOTH switches are closed. Two switches wired on separate parallel tracks act like OR: closing EITHER switch lights the bulb! Every logic expression is secretly an electrical circuit.",
+        "aha": "Series switches translate to conjunction (∧), parallel branches translate to disjunction (∨), complementary switch S'_{i} means ~p_{i}, and simplifying the logic simplifies the circuit.",
+        "example": {
+          "prompt": "Express the circuit with switch S_{1} in series with a parallel block of S'_{1} and S_{2} in symbolic form, then simplify it.",
+          "steps": [
+            {
+              "math": "Symbolic form: p ∧ (~p ∨ q)",
+              "why": "S_{1} (p) is in series (∧) with the parallel combination (∨) of S'_{1} (~p) and S_{2} (q)."
+            },
+            {
+              "math": "≡ (p ∧ ~p) ∨ (p ∧ q)   [Distributive Law]",
+              "why": "Distribute p ∧ across the parallel bracket to expose the contradictory pair p ∧ ~p."
+            },
+            {
+              "math": "≡ c ∨ (p ∧ q) ≡ p ∧ q   [Complement & Identity Laws]",
+              "why": "Since p ∧ ~p is always open (c = 0), the circuit simplifies to just S_{1} and S_{2} in series."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Using T and F inside a switching (input-output) table instead of 1 and 0.",
+          "reality": "Board examiners deduct marks if you write T/F in a switching table! Always use 1 (switch closed / lamp ON) and 0 (switch open / lamp OFF), and define p: switch S_{1} is closed."
+        },
+        "check": {
+          "q": "If the final column of a switching table has all 1s, what does it mean physically?",
+          "opts": [
+            "The lamp never glows",
+            "The lamp always glows regardless of switch positions",
+            "The switches are in series"
+          ],
+          "ans": 1,
+          "why": "All 1s means the circuit behaves like a tautology — current always finds a closed path to light the lamp."
+        },
+        "figure": {
+          "src": "assets/fig/m1-circuits.svg",
+          "ref": "Balbharati Maths I Ch 1 · §1.5",
+          "caption": "Switching circuit equivalents of logical conjunction (series: p ∧ q) and disjunction (parallel: p ∨ q).",
+          "hotspots": [
+            {
+              "x": 31,
+              "y": 25,
+              "label": "Series Switch S₁",
+              "note": "Current flows in series only when both S₁ and S₂ are closed (p ∧ q)."
+            },
+            {
+              "x": 60,
+              "y": 25,
+              "label": "Series Switch S₂",
+              "note": "Opening either switch breaks the series path (truth value F)."
+            },
+            {
+              "x": 46,
+              "y": 67,
+              "label": "Parallel Branches (p ∨ q)",
+              "note": "Current flows if at least one parallel branch is closed."
+            }
+          ]
+        }
+      }
     }
   ],
   "board": [

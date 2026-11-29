@@ -22,7 +22,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1yQWYbPni1FG7z8h9MppSqhzi3bunBBbe/view",
-      "pageRange": "254–264"
+      "pageRange": "254–264",
+      "deep": {
+        "hook": "Reducing an acid chloride (R–COCl) with hydrogen over plain palladium is like trying to stop a downhill bike at the halfway house—it usually zooms straight past the aldehyde all the way to an alcohol! Karl Rosenmund solved this by deliberately 'poisoning' the Pd catalyst with BaSO_{4} (and a trace of sulfur/quinoline), slowing the brakes just enough to park cleanly at the aldehyde (R–CHO). Similarly, Stephen (SnCl_{2}/HCl) and Gatterman-Koch (CO + HCl / AlCl_{3}) are tailor-made 'pit-stop' routes to aldehydes.",
+        "aha": "Selective aldehyde synthesis relies on poisoned or mild reagents: Rosenmund (H_{2}, Pd/BaSO_{4}), Stephen (SnCl_{2}/HCl then H_{3}O^{+}), and Gatterman-Koch (CO, HCl / anhy. AlCl_{3}).",
+        "example": {
+          "prompt": "Write balanced equations for (a) Rosenmund reduction of benzoyl chloride, (b) Stephen reduction of ethanenitrile, and (c) preparation of propanone using dialkylcadmium.",
+          "steps": [
+            {
+              "math": "C_{6}H_{5}COCl + H_{2} --(Pd / BaSO_{4})--> C_{6}H_{5}CHO + HCl  [Rosenmund]",
+              "why": "BaSO_{4} poisons palladium so reduction halts at benzaldehyde without reducing it further to benzyl alcohol."
+            },
+            {
+              "math": "CH_{3}CN + 2 [H] --(SnCl_{2}/HCl)--> CH_{3}CH=NH.HCl --(H_{3}O^{+}, heat)--> CH_{3}CHO + NH_{4}Cl  [Stephen]",
+              "why": "Nitrile reduces to an imine hydrochloride intermediate, which hydrolyses smoothly to ethanal."
+            },
+            {
+              "math": "2 CH_{3}COCl + (CH_{3})_{2}Cd -> 2 CH_{3}COCH_{3} + CdCl_{2}",
+              "why": "Dialkylcadmium is milder than a Grignard reagent, so it stops cleanly at the ketone without adding a second time to make a 3 deg alcohol."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Formaldehyde (HCHO) can be prepared by Rosenmund reduction of formyl chloride (HCOCl).",
+          "reality": "HCOCl is unstable at room temperature and decomposes into CO + HCl! So Rosenmund reduction CANNOT prepare HCHO—start with CH_{3}COCl (for ethanal) or C_{6}H_{5}COCl (for benzaldehyde)."
+        },
+        "check": {
+          "q": "In Gatterman-Koch synthesis, benzene is converted directly into benzaldehyde using:",
+          "opts": [
+            "CO + HCl in presence of anhydrous AlCl_{3} / CuCl",
+            "SnCl_{2} + HCl followed by hydrolysis",
+            "H_{2} over Pd/BaSO_{4}"
+          ],
+          "ans": 0,
+          "why": "CO + HCl with anhydrous AlCl_{3}/CuCl generates the formyl cation equivalent [HCO]^{+} in situ to formylate benzene into benzaldehyde."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Selective Aldehyde & Ketone Synthesis Lab",
+          "params": {
+            "preset": "organic",
+            "rx": "pcc"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -35,7 +78,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1QPDWneujK7Uc6c5cvVsEhoWi7HgCBzLN/view",
-      "pageRange": "264–274"
+      "pageRange": "264–274",
+      "deep": {
+        "hook": "Look closely at the carbon right next to the C=O group (the alpha-carbon): that single neighbouring hydrogen decides an aldehyde's entire personality in base! If it HAS an alpha-H (like ethanal), dilute NaOH plucks it off to form a nucleophilic enolate that couples two molecules together (Aldol condensation). If it has NO alpha-H (like formaldehyde or benzaldehyde), conc. NaOH triggers a 'Robin Hood' self-redox (Cannizzaro): one molecule gets oxidized to a carboxylate salt while its twin gets reduced to an alcohol!",
+        "aha": "Aldehydes with alpha-H undergo Aldol condensation in dilute NaOH, aldehydes without alpha-H undergo Cannizzaro disproportionation in conc. NaOH, and Clemmensen/Wolff-Kishner wipe >C=O clean to >CH_{2}.",
+        "example": {
+          "prompt": "Predict the products when (a) ethanal is treated with dil. NaOH then heated, and (b) benzaldehyde is heated with 50% conc. NaOH.",
+          "steps": [
+            {
+              "math": "2 CH_{3}CHO --(dil. NaOH)--> CH_{3}-CH(OH)-CH_{2}-CHO  (3-Hydroxybutanal / Aldol)",
+              "why": "Ethanal has three acidic alpha-hydrogens, so dilute base forms an enolate ion that adds to the carbonyl carbon of a second ethanal."
+            },
+            {
+              "math": "CH_{3}-CH(OH)-CH_{2}-CHO --(heat, -H_{2}O)--> CH_{3}-CH=CH-CHO  (But-2-enal / Crotonaldehyde)",
+              "why": "Gentle heating eliminates water to form a conjugated, extra-stable alpha,beta-unsaturated aldehyde."
+            },
+            {
+              "math": "2 C_{6}H_{5}CHO + conc. NaOH -> C_{6}H_{5}CH_{2}OH (Benzyl alcohol) + C_{6}H_{5}COONa (Sodium benzoate)  [Cannizzaro]",
+              "why": "Benzaldehyde has ZERO alpha-H on the ring carbon attached to –CHO, so conc. NaOH causes disproportionation (self-oxidation + self-reduction)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Applying Aldol condensation to benzaldehyde (C_{6}H_{5}CHO) or Cannizzaro reaction to ethanal (CH_{3}CHO).",
+          "reality": "Always check the ALPHA-HYDROGEN rule first! Alpha-H present + DILUTE NaOH = ALDOL. NO alpha-H (HCHO, C_{6}H_{5}CHO, (CH_{3})_{3}C-CHO) + CONC. NaOH = CANNIZZARO!"
+        },
+        "check": {
+          "q": "Which reagent reduces a ketone's >C=O group all the way to >CH_{2} in BASIC medium (safe for acid-sensitive groups)?",
+          "opts": [
+            "Clemmensen reduction (Zn-Hg / conc. HCl)",
+            "Wolff-Kishner reduction (NH_{2}NH_{2} / KOH in ethylene glycol, heat)",
+            "Tollen's reagent ([Ag(NH_{3})_{2}]^{+})"
+          ],
+          "ans": 1,
+          "why": "Wolff-Kishner uses alkaline hydrazine + KOH to reduce >C=O to >CH_{2} without damaging acid-sensitive groups like –OH or alkenes."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Carbonyl Reduction & Selective Reagent Lab",
+          "params": {
+            "preset": "organic",
+            "rx": "nabh4"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c12-aldol.svg",
+          "ref": "Balbharati Chem Ch 12 · §12.7",
+          "caption": "Nucleophilic addition to polarized carbonyl C=O and base-catalysed Aldol condensation of ethanal.",
+          "hotspots": [
+            {
+              "x": 36,
+              "y": 36,
+              "label": "Electrophilic Carbonyl C",
+              "note": "Polar C(δ⁺)=O(δ⁻) invites nucleophilic attack, converting planar sp² to tetrahedral sp³."
+            },
+            {
+              "x": 36,
+              "y": 71,
+              "label": "α-Hydrogen Requirement",
+              "note": "Dilute NaOH removes acidic α-H to form resonance-stabilized enolate carbanion."
+            },
+            {
+              "x": 68,
+              "y": 72,
+              "label": "β-Hydroxy Aldehyde (Aldol)",
+              "note": "Heating eliminates H₂O to yield α,β-unsaturated aldehyde (but-2-enal)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -48,7 +159,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1rRYz5OaWxN6EwdeZpEkGLpm4SNN7pclr/view",
-      "pageRange": "274–281"
+      "pageRange": "274–281",
+      "deep": {
+        "hook": "Why is vinegar (acetic acid) far more acidic than phenol, even though both stabilize their anions by resonance? Imagine sharing a heavy suitcase between two identical twin brothers versus sharing it between one strong adult and three kids who dislike carrying weight: in a carboxylate ion (R–COO^{-}), the negative charge splits 50:50 between TWO IDENTICAL electronegative oxygens (equivalent resonance)! Add electron-withdrawing –Cl or –F groups nearby, and they pull negative charge away even further, supercharging acidity.",
+        "aha": "Carboxylic acids outrank phenols in acidity because R–COO^{-} has two equivalent resonance forms on oxygen; electron-withdrawing (−I) groups strengthen acidity while electron-donating (+I) groups weaken it.",
+        "example": {
+          "prompt": "Arrange CH_{3}COOH, ClCH_{2}COOH, and FCH_{2}COOH in increasing order of acidic strength, and write the oxidation of cyclohexene to adipic acid.",
+          "steps": [
+            {
+              "math": "Electronegativity & -I effect: F > Cl > H",
+              "why": "Fluorine withdraws electron density through sigma bonds more strongly than chlorine, best dispersing the negative charge on –COO^{-}."
+            },
+            {
+              "math": "Acidic strength: CH_{3}COOH < ClCH_{2}COOH < FCH_{2}COOH",
+              "why": "Greater stabilization of the carboxylate conjugate base lowers pK_{a} and makes H^{+} release easier."
+            },
+            {
+              "math": "Cyclohexene + 4 [O] --(KMnO_{4} / dil. H_{2}SO_{4}, heat)--> HOOC-(CH_{2})_{4}-COOH (Adipic acid)",
+              "why": "Vigorous oxidative cleavage breaks the C=C ring double bond completely into two terminal –COOH groups, yielding the 6-carbon monomer of Nylon-6,6."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Phenol is more acidic than acetic acid because phenoxide has 5 resonance structures while acetate has only 2.",
+          "reality": "QUALITY beats quantity in resonance! Acetate's 2 resonance structures are EQUIVALENT with negative charge exclusively on electronegative oxygen, whereas phenoxide puts negative charge on less-electronegative carbon atoms."
+        },
+        "check": {
+          "q": "How does introducing an electron-donating methyl group (+I) like going from HCOOH to CH_{3}COOH affect carboxylic acid strength?",
+          "opts": [
+            "Increases acidity by stabilizing the carboxylate ion",
+            "Decreases acidity by intensifying negative charge on the carboxylate ion",
+            "Has zero effect on pK_{a}"
+          ],
+          "ans": 1,
+          "why": "The +I methyl group pushes electron density toward –COO^{-}, destabilizing the conjugate base and making CH_{3}COOH weaker than HCOOH."
+        }
+      }
     }
   ],
   "formulas": [

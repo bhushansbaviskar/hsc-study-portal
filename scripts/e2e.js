@@ -417,6 +417,51 @@ async function runSuiteForViewport(browser, baseUrl, vp) {
   await snap(page, vp, "p8-derive-drill");
   console.log("PASS: Regression P8 upgraded Quest & Derivation Drill render cleanly with 3 choices");
 
+  // 16. Deep Understanding Flow, Interactive Micro-Labs, Hotspot Figure Explorer & Exact PDF Links
+  await page.goto(baseUrl + "/#/physics/ch01/s05", { waitUntil: "networkidle0" });
+  await page.waitForSelector(".deep-tabs");
+  await page.waitForSelector("#lab-mount-box svg");
+  await page.waitForSelector(".fig-pin");
+  const deepCheck = await page.evaluate(() => {
+    const txt = document.querySelector("#app").textContent;
+    const img = document.querySelector(".fig-stage .fig-img");
+    const chip = Array.from(document.querySelectorAll("a.chip")).find((a) => a.textContent.includes("Exact"));
+    return {
+      hasAha: txt.includes("Aha Moment"),
+      hasLabSvg: !!document.querySelector("#lab-mount-box svg"),
+      imgOk: !!(img && img.complete && img.naturalWidth > 0),
+      pinCount: document.querySelectorAll(".fig-pin").length,
+      exactHref: chip ? chip.getAttribute("href") : "",
+      bad: /\bNaN\b|\bundefined\b/.test(txt)
+    };
+  });
+  assert.ok(deepCheck.hasAha && deepCheck.hasLabSvg && deepCheck.imgOk && deepCheck.pinCount >= 2 && !deepCheck.bad, "Physics Ch1 s05 Deep view must render Aha, Lab SVG, Figure & Hotspots with zero NaN");
+  assert.ok(deepCheck.exactHref.startsWith("https://drive.google.com/file/d/") && deepCheck.exactHref !== "https://drive.google.com/file/d/1qNIdDxwykUw9iDD38k5HBPWNuuZbEVss/view", "Stop PDF chip must link to exact section Drive PDF, not whole-book PDF");
+  // Click hotspot pin #2, reveal next guided step, and answer intuition check
+  await page.click('.fig-pin[data-idx="1"]');
+  await page.click('[data-act="deep-step-next"]');
+  assert.strictEqual(await page.$$eval(".step-card", (els) => els.length), 2, "Reveal Next Step must show 2 guided steps");
+  await page.click('[data-act="deep-check"][data-idx="0"]');
+  await page.waitForSelector(".gut-fb");
+  await checkLayout(page, "Deep Stop physics/ch01/s05");
+  await snap(page, vp, "deep-stop-physics");
+
+  // Switch to In Short mode and verify
+  await page.click('[data-act="deep-mode"][data-mode="short"]');
+  await page.waitForFunction(() => document.querySelector("#app").textContent.includes("In short"));
+  await page.click('[data-act="deep-mode"][data-mode="deep"]');
+
+  // Verify Maths II Ch 1 s01 (Chain Rule lab + figure) & Chemistry Ch 5 s03 (Daniell Cell lab + figure)
+  await page.goto(baseUrl + "/#/maths2/ch01/s01", { waitUntil: "networkidle0" });
+  await page.waitForSelector("#lab-mount-box svg");
+  await checkLayout(page, "Deep Stop maths2/ch01/s01");
+  await snap(page, vp, "deep-stop-maths");
+
+  await page.goto(baseUrl + "/#/chemistry/ch05/s03", { waitUntil: "networkidle0" });
+  await page.waitForSelector("#lab-mount-box svg");
+  await checkLayout(page, "Deep Stop chemistry/ch05/s03");
+  console.log("PASS: Deep Understanding, Interactive Labs, Hotspot Figures & Exact Section PDFs (Physics, Maths, Chem)");
+
   assert.strictEqual(errors.length, 0, `Unexpected console/page errors: ${errors.join("; ")}`);
   await ctx.close();
 }

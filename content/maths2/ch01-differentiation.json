@@ -79,7 +79,76 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1GJqYH19U1pafVxmigglLYAFDlaPDIIly/view",
-      "pageRange": "2–4"
+      "pageRange": "2–4",
+      "deep": {
+        "hook": "Think of a bicycle with two linked gears: turning the pedal (x) spins the middle chainring (u) at rate du/dx, and that spins the rear wheel (y) at rate dy/du. How fast does the rear wheel turn per pedal turn? You simply MULTIPLY the two gear ratios together! That is the Chain Rule for composite functions.",
+        "aha": "For a composite function y = f(g(x)), differentiate the outer layer keeping the inside untouched, then multiply by the derivative of the inside: dy/dx = (dy/du)·(du/dx).",
+        "example": {
+          "prompt": "Differentiate y = (3x^{2} + 5)^{4} with respect to x using the chain rule.",
+          "steps": [
+            {
+              "math": "Let u = 3x^{2} + 5,  so y = u^{4}",
+              "why": "Peel the composite function into an outer power layer (u^{4}) and an inner polynomial layer (3x^{2} + 5)."
+            },
+            {
+              "math": "dy/du = 4u^{3} = 4(3x^{2} + 5)^{3} ;   du/dx = 6x",
+              "why": "Differentiate each simple layer separately using the standard power rule."
+            },
+            {
+              "math": "dy/dx = (dy/du)·(du/dx) = 4(3x^{2} + 5)^{3} · 6x = 24x(3x^{2} + 5)^{3}",
+              "why": "Multiply both rates together by the chain rule and simplify the leading coefficient."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Stopping after differentiating the outer function — writing d/dx (sin 3x) = cos 3x and forgetting the × 3.",
+          "reality": "Whenever the input is anything other than plain 'x', you MUST multiply by the derivative of the inner expression! Always ask: 'Did I differentiate the inside?'"
+        },
+        "check": {
+          "q": "What is d/dx [sin(x^{2})]?",
+          "opts": [
+            "cos(x^{2})",
+            "2x · cos(x^{2})",
+            "2x · sin(x^{2})"
+          ],
+          "ans": 1,
+          "why": "Outer derivative of sin(u) is cos(u), and inner derivative of u = x^{2} is 2x; multiplying gives 2x cos(x^{2})."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Chain Rule Coupled-Gears Simulator",
+          "params": {
+            "preset": "chain",
+            "fn": "poly",
+            "x": 1
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m2-chain-gears.svg",
+          "ref": "Balbharati Maths II Ch 1 · §1.1",
+          "caption": "Chain rule for composite functions y = f(g(x)) visualized as coupled gears multiplying rates dy/du and du/dx.",
+          "hotspots": [
+            {
+              "x": 20,
+              "y": 49,
+              "label": "Input Variable x",
+              "note": "A small change dx drives the intermediate gear u at rate du/dx = g'(x)."
+            },
+            {
+              "x": 46,
+              "y": 49,
+              "label": "Intermediate u = g(x)",
+              "note": "Links inner function to outer function; its change du drives y at rate dy/du."
+            },
+            {
+              "x": 67,
+              "y": 49,
+              "label": "Output Rate dy/dx",
+              "note": "Composite rate multiplies both ratios: dy/dx = (dy/du) × (du/dx)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -144,7 +213,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1S30vyafWoWQwmvqFoQpZ8InjPOsRygqD/view",
-      "pageRange": "4–13"
+      "pageRange": "4–13",
+      "deep": {
+        "hook": "Once you know how bicycle gears work, you don't pause to measure every tooth on every ride — you build muscle memory for the common gear pairs. Standard composite formulas like √f(x) → f'(x)/(2√f(x)) and log f(x) → f'(x)/f(x) are your ready-made shortcuts, and value-table problems simply plug given numbers straight into those gear slots.",
+        "aha": "Standard composite derivatives follow one universal pattern: apply the basic derivative formula to f(x) and always tack on × f'(x) at the end.",
+        "example": {
+          "prompt": "If r(x) = f(g(x)) with g(2) = 3, g'(2) = 4, and f'(3) = 5, find r'(2).",
+          "steps": [
+            {
+              "math": "r'(x) = f'(g(x)) · g'(x)",
+              "why": "Apply the chain rule symbolically to the composite function r(x) = f(g(x))."
+            },
+            {
+              "math": "r'(2) = f'(g(2)) · g'(2) = f'(3) · 4",
+              "why": "Substitute x = 2 and replace g(2) with its table value 3 before looking up f'."
+            },
+            {
+              "math": "r'(2) = 5 · 4 = 20",
+              "why": "Replace f'(3) with 5 and multiply to get the exact instantaneous rate at x = 2."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In value-table questions, plugging in f'(2) instead of f'(g(2)).",
+          "reality": "The outer derivative f' is ALWAYS evaluated at the INNER OUTPUT g(x), never at x directly! Write f'(g(2)) first so you never read the wrong row."
+        },
+        "check": {
+          "q": "What is the derivative of y = log(x^{2} + 1) with respect to x?",
+          "opts": [
+            "1 / (x^{2} + 1)",
+            "2x / (x^{2} + 1)",
+            "2x · log(x^{2} + 1)"
+          ],
+          "ans": 1,
+          "why": "Using d/dx [log f(x)] = f'(x)/f(x) with f(x) = x^{2} + 1 and f'(x) = 2x gives 2x/(x^{2} + 1)."
+        }
+      }
     },
     {
       "id": "s03",
@@ -212,7 +316,50 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1MNYHuWYizKyLVLFZMedt4oVDbWIsygEN/view",
-      "pageRange": "13–17"
+      "pageRange": "13–17",
+      "deep": {
+        "hook": "Zoom in on any smooth rollercoaster track until it looks like a straight ramp — the steepness (rise/run) of that ramp is dy/dx. Now tilt your head sideways and swap the X and Y axes (the inverse function x = f^{-1}(y)): rise becomes run and run becomes rise, so the slope simply flips upside down to 1/(dy/dx)!",
+        "aha": "The derivative of an inverse function is the exact reciprocal of the original derivative: dx/dy = 1/(dy/dx), provided dy/dx ≠ 0.",
+        "example": {
+          "prompt": "Find the derivative of the inverse of y = x^{3} + x at the point where y = 2.",
+          "steps": [
+            {
+              "math": "At y = 2: x^{3} + x = 2  =>  x = 1",
+              "why": "First find the corresponding input x = a such that f(a) = 2 before computing any slope."
+            },
+            {
+              "math": "dy/dx = 3x^{2} + 1  =>  (dy/dx)_{x=1} = 3(1)^{2} + 1 = 4",
+              "why": "Differentiate the original function y w.r.t. x and evaluate the slope at x = 1."
+            },
+            {
+              "math": "(dx/dy)_{y=2} = 1 / (dy/dx)_{x=1} = 1/4",
+              "why": "By the inverse function theorem, flip the slope upside down since dy/dx = 4 ≠ 0."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Evaluating (f^{-1})'(b) as 1/f'(b) instead of 1/f'(a) where f(a) = b.",
+          "reality": "b is a Y-value, NOT an X-value! Always solve f(a) = b first, then take 1/f'(a)."
+        },
+        "check": {
+          "q": "If f(3) = 7 and f'(3) = 5, what is (f^{-1})'(7)?",
+          "opts": [
+            "1/7",
+            "1/5",
+            "5/7"
+          ],
+          "ans": 1,
+          "why": "Since f(3) = 7, we have a = 3 for b = 7, so (f^{-1})'(7) = 1/f'(3) = 1/5."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Instantaneous Tangent Slope Explorer",
+          "params": {
+            "preset": "tangent",
+            "x": 0.5
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -284,7 +431,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1xljn55pQCsn3QU_qL2gdQjZAYtEWY1TD/view",
-      "pageRange": "17–20"
+      "pageRange": "17–20",
+      "deep": {
+        "hook": "How do we differentiate sin^{-1}(x) when we only know how to differentiate sin(y)? Just rewrite y = sin^{-1}(x) as x = sin(y), flip the slope using the inverse theorem (dy/dx = 1/cos y), and use Pythagoras (cos y = √(1 − sin^{2}y) = √(1 − x^{2}))! Every inverse-trig derivative comes cleanly from one right triangle.",
+        "aha": "Inverse-trig derivatives come in three pairs where every 'co-' function (cos^{-1}, cot^{-1}, cosec^{-1}) is simply the negative of its partner.",
+        "example": {
+          "prompt": "Differentiate y = tan^{-1}(e^{x}) with respect to x.",
+          "steps": [
+            {
+              "math": "Recall d/du [tan^{-1}(u)] = 1 / (1 + u^{2})",
+              "why": "Identify the outer inverse-trig rule with inner expression u = e^{x}."
+            },
+            {
+              "math": "dy/dx = [1 / (1 + (e^{x})^{2})] · d/dx(e^{x})",
+              "why": "Apply the chain rule by multiplying by the derivative of the inside function e^{x}."
+            },
+            {
+              "math": "dy/dx = e^{x} / (1 + e^{2x})",
+              "why": "Since d/dx(e^{x}) = e^{x} and (e^{x})^{2} = e^{2x}, write the clean simplified fraction."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Confusing 1/√(1 − x^{2}) (for sin^{-1}x) with 1/(1 + x^{2}) (for tan^{-1}x), or dropping the minus sign on cos^{-1}x and cot^{-1}x.",
+          "reality": "Remember: 'co-' starts with C and carries a minus sign (−). Only tan^{-1} and cot^{-1} have NO square root."
+        },
+        "check": {
+          "q": "What is d/dx [cos^{-1}(x)] for |x| < 1?",
+          "opts": [
+            "1 / √(1 − x^{2})",
+            "−1 / √(1 − x^{2})",
+            "−1 / (1 + x^{2})"
+          ],
+          "ans": 1,
+          "why": "cos^{-1}(x) is strictly decreasing on (−1, 1) and is the 'co-' partner of sin^{-1}(x), so its derivative is −1/√(1 − x^{2})."
+        }
+      }
     },
     {
       "id": "s05",
@@ -362,7 +544,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1yJmX9Enq3RuKLP86LOY9Lpr92k8Tb1Z3/view",
-      "pageRange": "20–30"
+      "pageRange": "20–30",
+      "deep": {
+        "hook": "Trying to differentiate tan^{-1}(2x/(1 − x^{2})) directly by the chain rule is like trying to peel a coconut with your bare hands — messy and exhausting! Instead, spot the hidden trig identity: substituting x = tan θ collapses the entire scary fraction into tan 2θ, so tan^{-1}(tan 2θ) = 2θ = 2 tan^{-1}x, which differentiates in ONE second!",
+        "aha": "Match the algebraic pattern (√(1 − x^{2}) → sin θ, 2x/(1 ± x^{2}) → tan θ, 3x − 4x^{3} → sin θ) to collapse inverse-trig expressions BEFORE differentiating.",
+        "example": {
+          "prompt": "Differentiate y = sin^{-1}(2x / (1 + x^{2})) with respect to x (for |x| < 1).",
+          "steps": [
+            {
+              "math": "Put x = tan θ  =>  θ = tan^{-1}x  (−π/4 < θ < π/4)",
+              "why": "The pattern 2x/(1 + x^{2}) mirrors the double-angle identity sin 2θ = 2 tan θ / (1 + tan^{2}θ)."
+            },
+            {
+              "math": "y = sin^{-1}(2 tan θ / (1 + tan^{2}θ)) = sin^{-1}(sin 2θ) = 2θ = 2 tan^{-1}x",
+              "why": "Since 2θ ∈ (−π/2, π/2), sin^{-1} and sin cancel cleanly, leaving a super simple function."
+            },
+            {
+              "math": "dy/dx = 2 / (1 + x^{2})",
+              "why": "Differentiating 2 tan^{-1}x w.r.t. x takes just one line instead of pages of quotient rule."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Applying the chain rule blindly to expressions like cos^{-1}((1 − x^{2})/(1 + x^{2})) instead of simplifying by substitution first.",
+          "reality": "Always simplify first! Not only is it 5× faster and error-free, Balbharati and HSC board solutions specifically expect the trig-substitution method."
+        },
+        "check": {
+          "q": "Which substitution best simplifies y = cos^{-1}(4x^{3} − 3x)?",
+          "opts": [
+            "x = sin θ",
+            "x = cos θ",
+            "x = tan θ"
+          ],
+          "ans": 1,
+          "why": "Because cos 3θ = 4 cos^{3}θ − 3 cos θ, putting x = cos θ turns the expression directly into cos^{-1}(cos 3θ) = 3 cos^{-1}x."
+        }
+      }
     },
     {
       "id": "s06",
@@ -432,7 +649,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1hzb9lVmQEuLMKtz3TOYU9fRx0Viis5OP/view",
-      "pageRange": "30–34"
+      "pageRange": "30–34",
+      "deep": {
+        "hook": "You know how to differentiate x^{5} (variable base, fixed power) and 5^{x} (fixed base, variable power). What about x^{x}, where BOTH the base AND the exponent are moving? Taking log on both sides is like a magic elevator that brings the exponent x right down to the ground floor (log y = x log x), turning a monster power into a simple product!",
+        "aha": "Whenever y has a variable in both base and exponent [f(x)]^{g(x)}, or a huge product/quotient of roots, take log on both sides first, differentiate to get (1/y)dy/dx, then multiply by y.",
+        "example": {
+          "prompt": "Find dy/dx if y = x^{sin x} (x > 0).",
+          "steps": [
+            {
+              "math": "log y = sin x · log x",
+              "why": "Take natural log on both sides so the variable exponent sin x drops down in front as a multiplier."
+            },
+            {
+              "math": "(1/y) · (dy/dx) = sin x · (1/x) + log x · cos x",
+              "why": "Differentiate implicitly w.r.t. x: left side uses chain rule on log y, right side uses product rule."
+            },
+            {
+              "math": "dy/dx = x^{sin x} [ (sin x)/x + cos x · log x ]",
+              "why": "Multiply both sides by y and substitute back y = x^{sin x} so the final answer is purely in x."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Taking log term-by-term across a sum: writing log(u + v) = log u + log v for y = x^{x} + (sin x)^{x}.",
+          "reality": "log(u + v) ≠ log u + log v! For sums of variable powers, ALWAYS split as y = u + v, find du/dx and dv/dx separately by taking logs, then add dy/dx = du/dx + dv/dx."
+        },
+        "check": {
+          "q": "If y = u + v where u = x^{x} and v = (log x)^{x}, how must you begin?",
+          "opts": [
+            "Write log y = log u + log v",
+            "Differentiate u and v separately using logs, then add du/dx + dv/dx",
+            "Use power rule directly on both terms"
+          ],
+          "ans": 1,
+          "why": "Logarithms turn products into sums, NOT sums into sums — so each term u and v must be differentiated separately first."
+        }
+      }
     },
     {
       "id": "s07",
@@ -503,7 +755,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/14OjVg2P2g0yZaCXpEE_SbomjPQJ8O8Bb/view",
-      "pageRange": "34–36"
+      "pageRange": "34–36",
+      "deep": {
+        "hook": "Sometimes x and y are tangled together in one equation like x^{2} + y^{2} = 25, and untangling y alone is awkward or impossible. Implicit differentiation says: don't bother untangling! Just differentiate every term as it stands, remembering that y secretly depends on x — so every time you differentiate a y-term, the chain rule attaches a 'dy/dx' tail.",
+        "aha": "In implicit differentiation, differentiate both sides w.r.t. x using d/dx(y^{n}) = n y^{n−1}(dy/dx), gather all dy/dx terms on one side, and factor out dy/dx.",
+        "example": {
+          "prompt": "Find dy/dx if x^{3} + y^{3} = 3xy.",
+          "steps": [
+            {
+              "math": "3x^{2} + 3y^{2}(dy/dx) = 3[x(dy/dx) + y(1)]",
+              "why": "Differentiate every term w.r.t. x; apply chain rule to y^{3} and product rule to xy."
+            },
+            {
+              "math": "3y^{2}(dy/dx) − 3x(dy/dx) = 3y − 3x^{2}  =>  (y^{2} − x)(dy/dx) = y − x^{2}",
+              "why": "Move all dy/dx terms to the left, remaining terms to the right, and cancel the common factor 3."
+            },
+            {
+              "math": "dy/dx = (y − x^{2}) / (y^{2} − x)",
+              "why": "Divide by (y^{2} − x) to isolate dy/dx cleanly in terms of x and y."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Differentiating xy as just 1·(dy/dx) or forgetting to differentiate the constant on the right side to 0.",
+          "reality": "xy is a PRODUCT of two functions of x, so d/dx(xy) = x(dy/dx) + y, and any standalone constant differentiates to 0."
+        },
+        "check": {
+          "q": "When differentiating sin(y) with respect to x (where y is a function of x), what do you get?",
+          "opts": [
+            "cos(y)",
+            "cos(y) · (dy/dx)",
+            "−cos(y) · (dy/dx)"
+          ],
+          "ans": 1,
+          "why": "By the chain rule, differentiating a function of y with respect to x multiplies the y-derivative by dy/dx."
+        }
+      }
     },
     {
       "id": "s08",
@@ -574,7 +861,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1kmx9BD6XA33JNbTUL5a_FpnBK_uqj9i4/view",
-      "pageRange": "36–41"
+      "pageRange": "36–41",
+      "deep": {
+        "hook": "Look at an infinite Russian nesting doll: y = √(sin x + √(sin x + √(sin x + ...))). If you remove the very first outer doll, what is left inside? The EXACT same infinite doll y! Replacing the repeating tail with y collapses an infinite expression into one tiny implicit equation y^{2} = sin x + y.",
+        "aha": "Infinite nested expressions collapse by substituting y back into itself, while homogeneous-power forms x^{m}y^{n} = (x + y)^{m+n} always simplify via logs to dy/dx = y/x.",
+        "example": {
+          "prompt": "If y = √(cos x + √(cos x + √(cos x + ... ∞))), find dy/dx.",
+          "steps": [
+            {
+              "math": "y = √(cos x + y)  =>  y^{2} = cos x + y",
+              "why": "Because the radical repeats infinitely, everything after the first 'cos x +' equals y itself; square both sides to remove the root."
+            },
+            {
+              "math": "2y(dy/dx) = −sin x + dy/dx",
+              "why": "Differentiate both sides implicitly with respect to x."
+            },
+            {
+              "math": "(2y − 1)(dy/dx) = −sin x  =>  dy/dx = −sin x / (2y − 1) = sin x / (1 − 2y)",
+              "why": "Collect dy/dx terms on the left and divide by (2y − 1) to isolate dy/dx."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Trying to expand (x + y)^{m+n} binomially in x^{m}y^{n} = (x + y)^{m+n} instead of taking log on both sides.",
+          "reality": "Taking log first turns x^{m}y^{n} = (x + y)^{m+n} into m log x + n log y = (m + n) log(x + y), which gives dy/dx = y/x in just 3 algebraic lines!"
+        },
+        "check": {
+          "q": "For any positive constants m and n, if x^{m}y^{n} = (x + y)^{m+n}, what is dy/dx?",
+          "opts": [
+            "x / y",
+            "y / x",
+            "−y / x"
+          ],
+          "ans": 1,
+          "why": "Taking logs and differentiating cancels (m + n) cleanly, always yielding dy/dx = y/x (independent of m and n!)."
+        }
+      }
     },
     {
       "id": "s09",
@@ -639,7 +961,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1eLgztmuBrr1wnb0P_mpCMDcV_zHFFmPF/view",
-      "pageRange": "41–46"
+      "pageRange": "41–46",
+      "deep": {
+        "hook": "Imagine tracking a drone flying across a park: a GPS records its east–west position x(t) and its height y(t) as functions of time t. Even if you don't have a formula for y directly in terms of x, the drone's slope dy/dx at any instant is simply its vertical speed (dy/dt) divided by its horizontal speed (dx/dt)!",
+        "aha": "For parametric curves x = f(t), y = g(t), the slope is the ratio of rates: dy/dx = (dy/dt) / (dx/dt), provided dx/dt ≠ 0.",
+        "example": {
+          "prompt": "Find dy/dx if x = a t^{2} and y = 2at (parametric equation of a parabola).",
+          "steps": [
+            {
+              "math": "dx/dt = 2at ;   dy/dt = 2a",
+              "why": "Differentiate x and y separately with respect to the common parameter t."
+            },
+            {
+              "math": "dy/dx = (dy/dt) / (dx/dt) = (2a) / (2at)",
+              "why": "Divide the vertical rate dy/dt by the horizontal rate dx/dt (with t ≠ 0)."
+            },
+            {
+              "math": "dy/dx = 1 / t",
+              "why": "Cancel the common factor 2a to get the slope in terms of parameter t."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Accidentally computing (dx/dt) / (dy/dt) upside down instead of (dy/dt) / (dx/dt).",
+          "reality": "Always put dy/dt on TOP (numerator) and dx/dt on BOTTOM (denominator) — just imagine the dt's canceling!"
+        },
+        "check": {
+          "q": "If x = a cos θ and y = b sin θ, what is dy/dx?",
+          "opts": [
+            "−(b/a) cot θ",
+            "(b/a) tan θ",
+            "−(a/b) cot θ"
+          ],
+          "ans": 0,
+          "why": "dy/dθ = b cos θ and dx/dθ = −a sin θ, so dy/dx = (b cos θ)/(−a sin θ) = −(b/a) cot θ."
+        }
+      }
     },
     {
       "id": "s10",
@@ -710,7 +1067,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/10z8LeCCaQOdCrdUSzP1S0g0cP2cZ7pZH/view",
-      "pageRange": "46–49"
+      "pageRange": "46–49",
+      "deep": {
+        "hook": "Suppose a car burns fuel u(x) and climbs hills v(x), both depending on distance x. If you want to know how much fuel is burned per meter of height gained (du/dv), you simply divide fuel-per-km (du/dx) by height-per-km (dv/dx)! It is the exact same idea as parametric differentiation, with x playing the role of the parameter.",
+        "aha": "To differentiate u = f(x) with respect to v = g(x), compute du/dx and dv/dx separately and divide: du/dv = (du/dx) / (dv/dx).",
+        "example": {
+          "prompt": "Differentiate sin(x^{2}) with respect to x^{2}.",
+          "steps": [
+            {
+              "math": "Let u = sin(x^{2}) and v = x^{2}",
+              "why": "Name the target function u and the 'with respect to' function v."
+            },
+            {
+              "math": "du/dx = 2x cos(x^{2}) ;   dv/dx = 2x",
+              "why": "Differentiate both u and v with respect to the common variable x."
+            },
+            {
+              "math": "du/dv = (du/dx) / (dv/dx) = [2x cos(x^{2})] / (2x) = cos(x^{2})",
+              "why": "Divide du/dx by dv/dx (x ≠ 0) and cancel 2x; notice treating x^{2} as a single variable confirms the answer!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Differentiating u w.r.t. x and stopping without dividing by dv/dx.",
+          "reality": "Read carefully: 'differentiate f(x) WITH RESPECT TO g(x)' always asks for du/dv, NOT du/dx!"
+        },
+        "check": {
+          "q": "What is the derivative of e^{x} with respect to log x?",
+          "opts": [
+            "e^{x} / x",
+            "x · e^{x}",
+            "e^{x} · log x"
+          ],
+          "ans": 1,
+          "why": "du/dx = e^{x} and dv/dx = 1/x, so du/dv = e^{x} / (1/x) = x · e^{x}."
+        }
+      }
     },
     {
       "id": "s11",
@@ -781,7 +1173,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1vjdDFEXUCqv9aejMebVrRFvlh-753zsz/view",
-      "pageRange": "49–56"
+      "pageRange": "49–56",
+      "deep": {
+        "hook": "If position is y, then your first derivative dy/dx is speed, and your second derivative d^{2}y/dx^{2} is acceleration — how fast your slope itself is changing! For a parametric curve, remember that dy/dx is a function of t, so when you differentiate it again with respect to x, the chain rule requires dividing by dx/dt a SECOND time!",
+        "aha": "Second derivative d^{2}y/dx^{2} = d/dx(dy/dx); for parametric curves, ALWAYS use d^{2}y/dx^{2} = [d/dt(dy/dx)] / (dx/dt), never (d^{2}y/dt^{2})/(d^{2}x/dt^{2}).",
+        "example": {
+          "prompt": "If x = a t^{2} and y = 2at, find d^{2}y/dx^{2}.",
+          "steps": [
+            {
+              "math": "dy/dx = (2a)/(2at) = 1/t   (with dx/dt = 2at)",
+              "why": "First find dy/dx as a function of the parameter t."
+            },
+            {
+              "math": "d^{2}y/dx^{2} = d/dt(1/t) · (dt/dx) = (−1/t^{2}) · (1 / 2at)",
+              "why": "Differentiate 1/t w.r.t. t and multiply by dt/dx = 1/(dx/dt) using the chain rule."
+            },
+            {
+              "math": "d^{2}y/dx^{2} = −1 / (2a t^{3})",
+              "why": "Combine the denominators to get the true second derivative w.r.t. x."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Computing parametric d^{2}y/dx^{2} as (d^{2}y/dt^{2}) / (d^{2}x/dt^{2}).",
+          "reality": "That gives 0/(2a) = 0 for the parabola above, which is completely WRONG! Always differentiate (dy/dx) w.r.t. t and divide by (dx/dt)."
+        },
+        "check": {
+          "q": "For a parametric curve x = f(t), y = g(t), which formula correctly gives d^{2}y/dx^{2}?",
+          "opts": [
+            "(d^{2}y/dt^{2}) / (d^{2}x/dt^{2})",
+            "[d/dt(dy/dx)] / (dx/dt)",
+            "[d/dt(dy/dx)] · (dx/dt)"
+          ],
+          "ans": 1,
+          "why": "By the chain rule, d/dx(dy/dx) = [d/dt(dy/dx)] · (dt/dx) = [d/dt(dy/dx)] / (dx/dt)."
+        }
+      }
     },
     {
       "id": "s12",
@@ -853,7 +1280,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/145v8s8l3XtBZZKVhTkqFvvTSx4iIJKUR/view",
-      "pageRange": "56–64"
+      "pageRange": "56–64",
+      "deep": {
+        "hook": "Differentiating sin(ax + b) repeatedly is like rotating a compass needle 90° (π/2 radians) on every single step: sin → cos → −sin → −cos → sin! Instead of taking 100 derivatives one by one, you compute y_{1}, y_{2}, y_{3}, spot the repeating rhythm in signs, factorials, and powers of a, and write down the general nth derivative y_{n} in one shot.",
+        "aha": "To find the nth derivative y_{n}, compute y_{1}, y_{2}, y_{3} without multiplying out numbers so the pattern in (−1)^{n}, n!, a^{n}, and phase shift nπ/2 jumps right out.",
+        "example": {
+          "prompt": "Find the nth derivative of y = sin(3x + 2).",
+          "steps": [
+            {
+              "math": "y_{1} = 3 cos(3x + 2) = 3 sin(3x + 2 + π/2)",
+              "why": "Rewrite cos θ as sin(θ + π/2) so every derivative stays in the same sine family."
+            },
+            {
+              "math": "y_{2} = 3^{2} cos(3x + 2 + π/2) = 3^{2} sin(3x + 2 + 2·π/2)",
+              "why": "Differentiating again pulls out another factor of 3 and adds another π/2 phase shift."
+            },
+            {
+              "math": "By pattern, y_{n} = 3^{n} sin(3x + 2 + nπ/2)",
+              "why": "Each of the n differentiations multiplies by 3 and shifts the angle by +π/2."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Multiplying out coefficients like 2 × 3 × 4 = 24 in y_{3}, which hides the factorial pattern n!.",
+          "reality": "Keep products un-multiplied (like (−1)^{3} · 1·2·3 · a^{3}) while writing y_{1}, y_{2}, y_{3} so spotting n! or (n − 1)! is effortless."
+        },
+        "check": {
+          "q": "What is the nth derivative of y = e^{ax + b}?",
+          "opts": [
+            "n! · e^{ax + b}",
+            "a^{n} · e^{ax + b}",
+            "a^{n−1} · e^{ax + b}"
+          ],
+          "ans": 1,
+          "why": "Every single differentiation leaves e^{ax + b} unchanged and multiplies by the inner derivative a, giving a^{n} e^{ax + b} after n steps."
+        }
+      }
     }
   ],
   "board": [

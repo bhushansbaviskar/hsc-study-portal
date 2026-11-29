@@ -24,7 +24,49 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1TajDCDNzlKiawFqlsBc_Q-85S65PmoOJ/view",
-      "pageRange": "56–58"
+      "pageRange": "56–58",
+      "deep": {
+        "hook": "Spray a puff of perfume in one corner of a room and within seconds you smell it across the room—even though each perfume molecule is bouncing off billions of air molecules every second like a pinball! An ideal gas imagines those molecules as tiny billiard balls with zero volume and zero attraction between them. Real gases like oxygen or LPG behave nearly ideally when they are hot and spread out (low pressure), and the average straight sprint between two collisions is called the mean free path.",
+        "aha": "An ideal gas obeys PV = nRT = Nk_{B}T, real gases approach ideal behaviour at low pressure and high temperature, and the mean free path is λ = 1 / (√2 π d^{2} n).",
+        "example": {
+          "prompt": "One mole of an ideal gas occupies 0.025 m^{3} at temperature T = 300 K. Calculate its pressure P (R = 8.314 J·mol^{-1}·K^{-1}).",
+          "steps": [
+            {
+              "math": "P V = n R T  ⇒  P = n R T / V",
+              "why": "Use the ideal gas equation of state relating pressure, volume, moles, and absolute Kelvin temperature."
+            },
+            {
+              "math": "P = (1 × 8.314 × 300) / 0.025",
+              "why": "Substitute n = 1 mol, universal gas constant R, and temperature already in Kelvin."
+            },
+            {
+              "math": "P = 2494.2 / 0.025 = 9.98 × 10^{4} Pa ≈ 1 atm",
+              "why": "At room temperature, 1 mole in 25 litres exerts almost standard atmospheric pressure."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Real gases behave most like ideal gases at high pressure and low temperature.",
+          "reality": "It is the exact opposite! At high pressure molecules are crowded (volume matters) and at low temperature they move slowly (intermolecular attractions matter). Real gases approach ideal behaviour at LOW pressure and HIGH temperature."
+        },
+        "check": {
+          "q": "If you pump twice as many gas molecules into a rigid tank at constant temperature, what happens to the mean free path λ?",
+          "opts": [
+            "It doubles",
+            "It becomes half",
+            "It stays unchanged"
+          ],
+          "ans": 1,
+          "why": "Mean free path λ = 1 / (√2 π d^{2} n) is inversely proportional to number density n (molecules per unit volume), so doubling n halves λ."
+        },
+        "lab": {
+          "type": "thermo_pv",
+          "title": "Explore Ideal Gas P–V Curve",
+          "params": {
+            "mode": "Isothermal"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +80,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1iuXMdbZ8qa46s34sx0vJxO7Ns4556X0Y/view",
-      "pageRange": "58–60"
+      "pageRange": "58–60",
+      "deep": {
+        "hook": "Pump air into a bicycle tyre and it feels rock-hard—yet it is filled only with invisible gas molecules! Where does that steady outward push come from? Billions of tiny air molecules slam continuously into the inner rubber wall every microsecond, bouncing back and transferring momentum. The hotter the tyre gets on a summer road, the faster those molecules zip around, raising both their RMS speed and the pressure.",
+        "aha": "Kinetic theory explains gas pressure as molecular bombardment P = (1/3)ρ v_{rms}^{2}, giving root-mean-square speed v_{rms} = √(3RT/M) = √(3P/ρ) and average translational KE = (3/2)k_{B}T.",
+        "example": {
+          "prompt": "Calculate the RMS speed of nitrogen molecules (molar mass M = 28 g/mol = 0.028 kg/mol) at 27 °C (R = 8.314 J·mol^{-1}·K^{-1}).",
+          "steps": [
+            {
+              "math": "T = 27 + 273 = 300 K",
+              "why": "All kinetic theory formulas require absolute temperature in Kelvin, never Celsius."
+            },
+            {
+              "math": "v_{rms} = √(3 R T / M) = √(3 × 8.314 × 300 / 0.028)",
+              "why": "Remember to convert molar mass from g/mol to kg/mol (0.028) so SI units match Joules."
+            },
+            {
+              "math": "v_{rms} = √(2.672 × 10^{5}) ≈ 517 m/s",
+              "why": "Room-temperature air molecules actually zoom faster than the speed of sound (~340 m/s)!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "At 27 °C and 54 °C, the RMS speed increases by √2 because 54 °C is double 27 °C.",
+          "reality": "NEVER take ratios in Celsius! 27 °C = 300 K and 54 °C = 327 K, so v_{rms} rises only by √(327/300) ≈ 1.044. To double v_{rms}, Kelvin temperature must quadruple (300 K → 1200 K = 927 °C)."
+        },
+        "check": {
+          "q": "Hydrogen (M = 2) and Oxygen (M = 32) are kept in separate jars at the same temperature 300 K. How do their average molecular translational kinetic energies compare?",
+          "opts": [
+            "Hydrogen molecules have 16 times more kinetic energy",
+            "Oxygen molecules have 16 times more kinetic energy",
+            "Both have the exact same average translational kinetic energy"
+          ],
+          "ans": 2,
+          "why": "Average translational KE per molecule is (3/2)k_{B}T, which depends ONLY on temperature—lighter H_{2} moves 4× faster so ½mv^{2} stays identical!"
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +129,49 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1npjjqQxjp5QClzfXYMLRQyN15GQsUmiu/view",
-      "pageRange": "60–64"
+      "pageRange": "60–64",
+      "deep": {
+        "hook": "Why does it take more heat to warm 1 mole of nitrogen gas (N_{2}) by 1 °C than 1 mole of helium (He)? Think of each molecule as a tiny bank account with pockets for storing energy: a single helium atom can only move in x, y, z (3 pockets), while a dumbbell-shaped N_{2} molecule can also spin end-over-end in 2 ways (5 pockets)! Nature splits thermal energy equally—½k_{B}T into every active pocket—and heating at constant pressure takes extra energy R just to push the piston out.",
+        "aha": "By equipartition of energy, each degree of freedom holds ½RT per mole so C_{V} = (f/2)R, while Mayer's relation C_{P} − C_{V} = R gives adiabatic index γ = C_{P}/C_{V} = 1 + 2/f.",
+        "example": {
+          "prompt": "For a rigid diatomic gas like O_{2} (f = 5), calculate C_{V}, C_{P}, and γ (take R = 8.314 J·mol^{-1}·K^{-1}).",
+          "steps": [
+            {
+              "math": "C_{V} = (f / 2) R = (5 / 2) × 8.314 = 20.79 J·mol^{-1}·K^{-1}",
+              "why": "At constant volume all heat goes into internal energy across 3 translational + 2 rotational degrees of freedom."
+            },
+            {
+              "math": "C_{P} = C_{V} + R = (7 / 2) R = 29.10 J·mol^{-1}·K^{-1}",
+              "why": "By Mayer's relation, constant-pressure heating needs an extra R joules per mole per Kelvin to do expansion work."
+            },
+            {
+              "math": "γ = C_{P} / C_{V} = (7/2) / (5/2) = 1.4",
+              "why": "This dimensionless ratio γ = 1.4 characterizes air and all rigid diatomic gases in adiabatic processes."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In Mayer's relation C_{P} − C_{V} = R, you can use specific heats per unit mass (S_{P}, S_{V}) without dividing by molar mass.",
+          "reality": "For molar specific heats, C_{P} − C_{V} = R (or R/J in calories). For principal specific heats per unit mass, S_{P} − S_{V} = R/M (or R/(MJ)). MSBSHSE derivations deduct 1 mark if you confuse C_{P} with S_{P}!"
+        },
+        "check": {
+          "q": "Why is C_{P} always greater than C_{V} for any ideal gas?",
+          "opts": [
+            "Because pressure increases molecular mass",
+            "Because at constant pressure, part of the supplied heat is spent doing external expansion work PΔV",
+            "Because molecules lose degrees of freedom at constant volume"
+          ],
+          "ans": 1,
+          "why": "At constant volume W = 0 so all heat raises temperature; at constant pressure the gas expands and does work W = RΔT, requiring extra heat."
+        },
+        "lab": {
+          "type": "thermo_pv",
+          "title": "Explore Adiabatic Expansion & γ",
+          "params": {
+            "mode": "Adiabatic"
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -66,7 +185,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1O727pGY-NDqbpfhyo2OuavrGXPV-hyCH/view",
-      "pageRange": "64–67"
+      "pageRange": "64–67",
+      "deep": {
+        "hook": "Why do people prefer wearing white cotton shirts in the scorching May sun and avoid touching a black car bonnet? When sunlight hits any surface, part of the heat is absorbed (a), part bounces off (r), and part passes through (t), always adding up to 100%. A dark matte surface absorbs almost everything; physicists build a near-perfect blackbody—Ferry's blackbody—using a tiny pinhole in a hollow blackened sphere where entering light bounces around until completely trapped.",
+        "aha": "For any surface receiving thermal radiation, a + r + t = 1; a perfectly black body has a = 1, while emissivity e = R/R_{b} compares a real surface's emission to a blackbody.",
+        "example": {
+          "prompt": "Out of 500 J of radiant heat falling on a tinted glass pane, 150 J is reflected and 250 J is transmitted. Find the coefficients r, t, and a.",
+          "steps": [
+            {
+              "math": "r = Q_{r} / Q = 150 / 500 = 0.30",
+              "why": "Coefficient of reflection is the fraction of incident radiant energy bounced back."
+            },
+            {
+              "math": "t = Q_{t} / Q = 250 / 500 = 0.50",
+              "why": "Coefficient of transmission is the fraction passing straight through the glass."
+            },
+            {
+              "math": "a = 1 − (r + t) = 1 − (0.30 + 0.50) = 0.20",
+              "why": "By conservation of energy a + r + t = 1, so the remaining 20% (100 J) is absorbed."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A 'perfectly black body' always looks pitch black even when heated to thousands of kelvins.",
+          "reality": "A blackbody is defined as a perfect ABSORBER (a = 1), which also makes it the best possible EMITTER when hot! A furnace cavity or the Sun (~5800 K) glows blindingly bright white while behaving very closely like a blackbody."
+        },
+        "check": {
+          "q": "In Ferry's blackbody, what is the purpose of the sharp conical projection directly opposite the small aperture?",
+          "opts": [
+            "To focus incoming light onto a thermometer",
+            "To prevent incident rays from reflecting straight back out through the hole",
+            "To let heat escape faster"
+          ],
+          "ans": 1,
+          "why": "The cone deflects any ray entering head-on toward the blackened inner walls, forcing multiple internal reflections until nearly 100% is absorbed."
+        }
+      }
     },
     {
       "id": "s05",
@@ -81,7 +235,73 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1VxSkTMtFaCC8JkauvOcoejBwYg9UnYX5/view",
-      "pageRange": "67–74"
+      "pageRange": "67–74",
+      "deep": {
+        "hook": "Watch an iron rod heating in a blacksmith's coal fire: first it glows dull red, then bright orange, then dazzling yellow-white—and you feel intense heat radiating even from meters away! Two famous laws govern that glow: Wien's displacement law explains why hotter objects shift to shorter, bluer wavelengths, while the Stefan-Boltzmann law explains why doubling absolute temperature blasts out 16 times more radiant power!",
+        "aha": "Kirchhoff's law states a = e (good absorbers are good emitters), Wien's law shifts peak emission via λ_{m}T = b, and Stefan-Boltzmann gives radiated power P = eσAT^{4}.",
+        "example": {
+          "prompt": "The Sun's radiation peaks at λ_{m} = 500 nm. Estimate the Sun's surface temperature using Wien's constant b = 2.897 × 10^{-3} m·K.",
+          "steps": [
+            {
+              "math": "λ_{m} = 500 nm = 500 × 10^{-9} m = 5 × 10^{-7} m",
+              "why": "Convert peak wavelength from nanometers to meters to match Wien's constant b."
+            },
+            {
+              "math": "λ_{m} T = b  ⇒  T = b / λ_{m}",
+              "why": "Wien's displacement law states that peak wavelength is inversely proportional to absolute temperature."
+            },
+            {
+              "math": "T = (2.897 × 10^{-3}) / (5 × 10^{-7}) ≈ 5794 K",
+              "why": "This matches the Sun's photosphere temperature (~5800 K) measured by astronomers!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Net rate of heat radiation from a hot body at T in surroundings T_{0} is proportional to (T − T_{0})^{4}.",
+          "reality": "NEVER write (T − T_{0})^{4}! The body emits σAT^{4} and absorbs σAT_{0}^{4}, so the net power lost is P_{net} = eσA(T^{4} − T_{0}^{4}). Confusing (T^{4} − T_{0}^{4}) with (T − T_{0})^{4} is a very common board numerical blunder."
+        },
+        "check": {
+          "q": "If the absolute temperature T of a blackbody filament is doubled (from 1000 K to 2000 K), how does its total radiated power per unit area change?",
+          "opts": [
+            "It becomes 2 times larger",
+            "It becomes 4 times larger",
+            "It becomes 16 times larger"
+          ],
+          "ans": 2,
+          "why": "By the Stefan-Boltzmann law R = σT^{4}, doubling T increases radiated power by 2^{4} = 16 times."
+        },
+        "figure": {
+          "src": "assets/fig/p3-blackbody.svg",
+          "ref": "Balbharati Physics Ch. 3, Fig. 3.6",
+          "caption": "Spectral distribution of blackbody radiation at three temperatures showing Wien's displacement law.",
+          "hotspots": [
+            {
+              "x": 33,
+              "y": 19,
+              "label": "Peak at T₁ = 5500 K",
+              "note": "Higher temperature produces a much taller peak shifted toward shorter wavelengths (Wien's law: λ_m·T = b)."
+            },
+            {
+              "x": 42,
+              "y": 40,
+              "label": "Peak at T₂ = 4500 K",
+              "note": "Peak wavelength λ_m shifts right as temperature decreases."
+            },
+            {
+              "x": 53,
+              "y": 60,
+              "label": "Peak at T₃ = 3500 K",
+              "note": "Total area under each curve equals total emissive power R = σT⁴ (Stefan-Boltzmann law)."
+            },
+            {
+              "x": 35,
+              "y": 68,
+              "label": "Visible spectrum band",
+              "note": "At ~5500 K (like the Sun), peak emission falls directly inside the visible region."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

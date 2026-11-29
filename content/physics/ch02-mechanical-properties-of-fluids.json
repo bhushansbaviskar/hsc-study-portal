@@ -86,7 +86,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1A1UkO3lWiKwU7IXKRpbZHgO6vfpfeJCS/view",
-      "pageRange": "26–28"
+      "pageRange": "26–28",
+      "deep": {
+        "hook": "Push sideways on a wooden brick and it resists; push sideways on water in a bowl and it immediately flows out of the way! That is the defining trait of any fluid—liquid or gas—it cannot withstand even the tiniest sideways (shear) force at rest. Because a fluid at rest has zero shear stress, the force it exerts on any container wall is always strictly perpendicular to the surface.",
+        "aha": "A fluid has zero shear modulus at rest, so fluid pressure P = F/A acts normally on every surface and is a scalar equal in all directions at a point.",
+        "example": {
+          "prompt": "A flat submersible window of area A = 0.04 m^{2} experiences a perpendicular water force of 4800 N. Calculate the fluid pressure on the window.",
+          "steps": [
+            {
+              "math": "P = F / A",
+              "why": "Pressure is defined as normal (perpendicular) thrust per unit area."
+            },
+            {
+              "math": "P = 4800 / 0.04 = 1.2 × 10^{5} N/m^{2}",
+              "why": "Divide total perpendicular force in Newtons by area in square meters."
+            },
+            {
+              "math": "P = 1.2 × 10^{5} Pa = 120 kPa",
+              "why": "One N/m^{2} is 1 Pascal (Pa), the standard SI unit of pressure."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Pressure is a vector because force is a vector.",
+          "reality": "Pressure is a SCALAR quantity (same in all directions at a given depth in a static fluid); only the thrust F = PA on a chosen surface has a direction normal to that surface. State 'scalar, SI unit Pa or N/m^{2}' clearly in 1-mark questions."
+        },
+        "check": {
+          "q": "Why does a static liquid always exert force perpendicular to the walls of its container?",
+          "opts": [
+            "Because liquids are incompressible",
+            "Because a fluid at rest cannot sustain any tangential (shear) stress",
+            "Because gravity acts only vertically"
+          ],
+          "ans": 1,
+          "why": "If there were any tangential component of force, the wall would push back tangentially and the liquid would start flowing instead of staying at rest."
+        }
+      }
     },
     {
       "id": "s02",
@@ -158,7 +193,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1PYUfb9eb_YSxZln7UUFmbJxcirKpmtJH/view",
-      "pageRange": "28–30"
+      "pageRange": "28–30",
+      "deep": {
+        "hook": "Dive to the deep end of a swimming pool and your eardrums immediately feel the squeeze! That extra pressure comes from the sheer weight of the water column sitting directly above you, piled on top of the atmosphere already pressing on the pool surface. Whether you are in a narrow well or a wide ocean, 5 meters down gives the exact same pressure.",
+        "aha": "Hydrostatic pressure at depth h in a liquid of density ρ is p = p_{0} + hρg, where hρg is the gauge pressure above atmospheric pressure p_{0}.",
+        "example": {
+          "prompt": "Find the gauge pressure and absolute pressure at a depth of 10 m below the surface of a freshwater lake (ρ = 1000 kg/m^{3}, g = 9.8 m/s^{2}, p_{0} = 1.013 × 10^{5} Pa).",
+          "steps": [
+            {
+              "math": "p_{gauge} = h ρ g = 10 × 1000 × 9.8 = 0.98 × 10^{5} Pa",
+              "why": "Gauge pressure is the pressure due solely to the liquid column of vertical depth h."
+            },
+            {
+              "math": "p_{abs} = p_{0} + h ρ g = 1.013 × 10^{5} + 0.98 × 10^{5}",
+              "why": "Absolute pressure adds atmospheric pressure acting on the open water surface to the liquid column pressure."
+            },
+            {
+              "math": "p_{abs} = 1.993 × 10^{5} Pa ≈ 2 atm",
+              "why": "Every 10 m of water adds roughly one full atmosphere of pressure!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Absolute pressure and gauge pressure mean the same thing in numericals.",
+          "reality": "Gauge pressure is p − p_{0} = hρg (what a tyre gauge reads), while absolute pressure includes p_{0} = 1.013 × 10^{5} Pa. Read the MSBSHSE question carefully—missing p_{0} when 'total/absolute pressure' is asked costs 1 mark."
+        },
+        "check": {
+          "q": "Two swimmers dive to a depth of 4 m—one in a tiny swimming pool and one in the Arabian Sea (ignoring salinity). Who feels greater water pressure?",
+          "opts": [
+            "The swimmer in the Arabian Sea",
+            "The swimmer in the swimming pool",
+            "Both feel the exact same pressure"
+          ],
+          "ans": 2,
+          "why": "Hydrostatic pressure hρg depends only on vertical depth h, fluid density ρ, and g—not on the total volume or width of the water body."
+        }
+      }
     },
     {
       "id": "s03",
@@ -234,7 +304,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1vPva5jsJJUR_6PeA01xiRAlvitshqEgT/view",
-      "pageRange": "30–32"
+      "pageRange": "30–32",
+      "deep": {
+        "hook": "Visit a car service station and watch a mechanic lift a 1500 kg SUV effortlessly by pressing a small lever! How does a tiny push lift a whole car? By Pascal's law: pressure pushed into a trapped hydraulic oil pipe transmits undiminished everywhere, so multiplying the piston area multiplies the lifting force by the exact same ratio.",
+        "aha": "Pascal's law states that pressure applied to an enclosed incompressible fluid transmits equally everywhere: F_{1}/A_{1} = F_{2}/A_{2}, giving force multiplication F_{2} = F_{1}(A_{2}/A_{1}).",
+        "example": {
+          "prompt": "In a hydraulic lift, the small piston has area A_{1} = 0.01 m^{2} and the large piston has area A_{2} = 0.5 m^{2}. What force F_{1} is needed to lift a 10,000 N car?",
+          "steps": [
+            {
+              "math": "P_{1} = P_{2}  ⇒  F_{1} / A_{1} = F_{2} / A_{2}",
+              "why": "By Pascal's law, the pressure created under the small piston is transmitted equally to the large piston."
+            },
+            {
+              "math": "F_{1} = F_{2} × (A_{1} / A_{2}) = 10000 × (0.01 / 0.5)",
+              "why": "Solve for the smaller input force using the area ratio of the two pistons."
+            },
+            {
+              "math": "F_{1} = 200 N",
+              "why": "A 50× larger piston area lets a 200 N push lift a 10,000 N car (at the cost of pushing 50× farther)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A hydraulic lift creates extra energy out of nothing because output force is much larger than input force.",
+          "reality": "Work is strictly conserved (F_{1}d_{1} = F_{2}d_{2}): the small piston must move 50 times farther down to raise the car by 1 cm. Mentioning energy conservation in conceptual questions secures full marks."
+        },
+        "check": {
+          "q": "Water is poured into three differently shaped glass tubes (narrow, wide, and tilted) connected at the bottom. After settling, how do the water levels compare?",
+          "opts": [
+            "Highest in the narrowest tube",
+            "Highest in the widest tube",
+            "At the exact same horizontal level in all three tubes"
+          ],
+          "ans": 2,
+          "why": "By the hydrostatic paradox, pressure at the common bottom depends only on vertical height h, so equal bottom pressure forces identical water heights."
+        }
+      }
     },
     {
       "id": "s04",
@@ -302,7 +407,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1IdfQFPylALlvPTGSDXfXkLhiWQ_Dhmvr/view",
-      "pageRange": "32–33"
+      "pageRange": "32–33",
+      "deep": {
+        "hook": "How did scientists first weigh the entire blanket of air above our heads? Torricelli filled a 1-meter glass tube with mercury and inverted it in a dish—and the mercury stopped falling at exactly 76 cm! The atmosphere pressing on the open dish balances that 76 cm column of heavy mercury, while an open-tube U-manometer uses the same height-difference trick to measure gas tank pressure.",
+        "aha": "A mercury barometer measures atmospheric pressure as p_{0} = hρg (76 cm Hg = 1.013 × 10^{5} Pa), while a U-tube manometer measures gauge pressure p − p_{0} = hρg.",
+        "example": {
+          "prompt": "Calculate the atmospheric pressure in Pascals corresponding to a 76 cm column of mercury (ρ_{Hg} = 13600 kg/m^{3}, g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "h = 76 cm = 0.76 m",
+              "why": "Convert the mercury column height from centimeters to meters for SI calculation."
+            },
+            {
+              "math": "p_{0} = h ρ g = 0.76 × 13600 × 9.8",
+              "why": "Atmospheric pressure equals the hydrostatic pressure exerted by the supported mercury column."
+            },
+            {
+              "math": "p_{0} = 1.013 × 10^{5} Pa",
+              "why": "This standard value equals 1 atm = 760 torr = 1.013 bar."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "If you tilt a barometer tube slightly, the vertical height of the mercury column increases.",
+          "reality": "The SLANT length along the tube increases, but the VERTICAL height h stays strictly 76 cm because p_{0} = hρg depends only on vertical height! Also remember mercury is used instead of water because water would need a 10.3 m tall tube."
+        },
+        "check": {
+          "q": "In an open-tube U-manometer connected to a gas cylinder, the liquid level is 15 cm higher in the open arm than in the gas arm. What does this tell you?",
+          "opts": [
+            "Gas pressure is higher than atmospheric pressure by hρg",
+            "Gas pressure is lower than atmospheric pressure by hρg",
+            "Gas pressure equals atmospheric pressure"
+          ],
+          "ans": 0,
+          "why": "The gas pushes the liquid down in its own arm and up by height h in the open arm, meaning p_{gas} = p_{0} + hρg."
+        }
+      }
     },
     {
       "id": "s05",
@@ -371,7 +511,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1JrDEZde8r3bhGut1G7iszcukwe0HFWyG/view",
-      "pageRange": "33–35"
+      "pageRange": "33–35",
+      "deep": {
+        "hook": "Have you ever seen a tiny water strider insect walking effortlessly on a pond, or a steel needle floating on water if placed gently? Water behaves as if an invisible stretched rubber skin covers its top! Inside the liquid a molecule is tugged equally from all sides, but a molecule right at the surface has no neighbours above it—so it gets pulled inward, tightening the surface into the smallest possible area.",
+        "aha": "Surface tension T = F/L is the inward cohesive pull per unit length along a liquid's free surface that makes the surface act like a stretched elastic membrane.",
+        "example": {
+          "prompt": "A light wire of length L = 5 cm rests on a water surface (T = 0.072 N/m). Find the upward force needed to just lift it off the water (excluding its weight).",
+          "steps": [
+            {
+              "math": "L = 5 cm = 0.05 m",
+              "why": "Convert wire length into meters to match surface tension in N/m."
+            },
+            {
+              "math": "F = 2 T L",
+              "why": "Water wets both sides of the straight wire, creating TWO free liquid-air lines of length L."
+            },
+            {
+              "math": "F = 2 × 0.072 × 0.05 = 7.2 × 10^{-3} N",
+              "why": "This extra 7.2 mN pull must be overcome in addition to the wire's weight to break the surface film."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "For a straight wire or ring on a liquid surface, the surface tension force is always just T × L.",
+          "reality": "A wire or circular ring touching a liquid has TWO edges (inner and outer, or left and right) in contact with the liquid, so F = 2TL (or 2T × 2πr for a ring). Forgetting the factor of 2 is the #1 mistake in surface tension numericals!"
+        },
+        "check": {
+          "q": "Why do free falling raindrops naturally pull themselves into spherical shapes?",
+          "opts": [
+            "Air resistance pushes them into spheres",
+            "Surface tension minimizes surface area, and a sphere has the minimum surface area for a given volume",
+            "Gravity pulls equally in all directions inside a drop"
+          ],
+          "ans": 1,
+          "why": "Inward cohesive forces pull surface molecules inward until the surface area—and thus surface energy—is as small as geometrically possible: a sphere."
+        }
+      }
     },
     {
       "id": "s06",
@@ -438,7 +613,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1Pox6w7fAt77haHPkyJkFk0QdRKeCN0QK/view",
-      "pageRange": "35–37"
+      "pageRange": "35–37",
+      "deep": {
+        "hook": "Dip a wire frame with a sliding bar into soap water and pull the bar outward to stretch the shiny soap film: you immediately feel the film tugging back! Doing mechanical work to pull more molecules from the bulk up to the surface stores extra potential energy in the film. Remarkably, the energy stored per square meter of new surface is numerically identical to the surface tension T!",
+        "aha": "Stretching a liquid surface isothermally requires work dW = T dA, so surface energy per unit area equals surface tension: T = dW / dA.",
+        "example": {
+          "prompt": "Calculate the work done in blowing a soap bubble of radius R = 2 cm (surface tension of soap solution T = 0.03 N/m).",
+          "steps": [
+            {
+              "math": "ΔA = 2 × 4π R^{2} = 8 × 3.142 × (0.02)^{2} = 0.01005 m^{2}",
+              "why": "A soap bubble in air has TWO free surfaces (inner and outer), so total surface area is twice 4πR^{2}."
+            },
+            {
+              "math": "W = T × ΔA = 0.03 × 0.01005",
+              "why": "Work done equals surface tension multiplied by the total increase in free surface area."
+            },
+            {
+              "math": "W ≈ 3.02 × 10^{-4} J",
+              "why": "This work is stored as surface potential energy in the stretched soap film."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students use ΔA = 4πR^{2} for a soap bubble just like for a liquid drop.",
+          "reality": "A liquid drop or air bubble INSIDE water has 1 free surface (ΔA = 4πR^{2}), whereas a soap bubble in air has 2 free surfaces (ΔA = 8πR^{2}). Always check 'drop' vs 'soap bubble' before writing the area formula!"
+        },
+        "check": {
+          "q": "If 8 identical tiny water droplets merge into a single larger drop, what happens to the total surface energy?",
+          "opts": [
+            "It increases because the drop is heavier",
+            "It decreases, releasing heat energy",
+            "It stays exactly the same"
+          ],
+          "ans": 1,
+          "why": "Merging drops conserves volume while reducing total surface area (R = 2r gives A_{big} = 4π(2r)^{2} = 16πr^{2} < 8 × 4πr^{2} = 32πr^{2}), so surface energy decreases."
+        }
+      }
     },
     {
       "id": "s07",
@@ -508,7 +718,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1-zG6JKpnJ8v67B7bNx9sJ-nzDh6aokzr/view",
-      "pageRange": "37–40"
+      "pageRange": "37–40",
+      "deep": {
+        "hook": "Pour water into a clean glass tumbler and the water climbs slightly up the glass edge in a smiley-face curve; pour mercury into glass and it curves downward like a frown! Why the opposite shapes? It is a tug-of-war between adhesion (liquid hugging glass) and cohesion (liquid hugging itself). Add a drop of detergent or warm the water, and its surface tension drops—which is why hot soapy water washes oily clothes so well!",
+        "aha": "Angle of contact θ is acute (< 90°, concave meniscus, wets solid) when adhesion dominates, obtuse (> 90°, convex, non-wetting) when cohesion dominates, and impurities/heat alter T.",
+        "example": {
+          "prompt": "Explain why adding detergent to water helps remove greasy dirt from clothes, using surface tension and angle of contact.",
+          "steps": [
+            {
+              "math": "T_{soapy} < T_{pure water}",
+              "why": "Detergent molecules sit at the surface and weaken cohesive forces between water molecules, lowering surface tension."
+            },
+            {
+              "math": "θ_{contact} decreases (becomes smaller acute angle)",
+              "why": "Lower surface tension lets water spread easily and wet fabric fibres instead of beading up."
+            },
+            {
+              "math": "Water penetrates narrow pores and lifts grease",
+              "why": "Better wetting lets the solution reach deep between cloth threads and emulsify oil droplets."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "All impurities decrease the surface tension of water.",
+          "reality": "Highly soluble inorganic salts (like common salt NaCl) actually INCREASE water's surface tension, while sparingly soluble substances (soap, detergent, phenol) DECREASE it. MSBSHSE loves asking this distinction in 2-mark theory questions!"
+        },
+        "check": {
+          "q": "If a liquid completely fails to wet a solid surface and forms round rolling beads on it (like water on a lotus leaf), its angle of contact θ is:",
+          "opts": [
+            "Zero (0°)",
+            "Acute (< 90°)",
+            "Obtuse (> 90°)"
+          ],
+          "ans": 2,
+          "why": "When cohesive forces inside the liquid strongly beat adhesive forces to the solid, the liquid pulls away from the surface forming an obtuse contact angle."
+        }
+      }
     },
     {
       "id": "s08",
@@ -577,7 +822,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1XEJaYyxvTr6nVxLjraWxo_Z5dXXQlM0u/view",
-      "pageRange": "40–41"
+      "pageRange": "40–41",
+      "deep": {
+        "hook": "Try blowing up a tiny soap bubble and compare it with blowing a huge one: the small bubble actually has HIGHER air pressure trapped inside it! Any curved liquid skin squeezes inward toward its concave side, so the inside pressure must always beat the outside pressure to stop the drop or bubble from collapsing. A soap bubble has two skins (inside and outside), so its pressure jump is double that of a raindrop.",
+        "aha": "By Laplace's law, excess pressure inside a curved interface is Δp = 2T/R for a liquid drop (1 surface) and Δp = 4T/R for a soap bubble in air (2 surfaces).",
+        "example": {
+          "prompt": "Find the excess pressure inside a soap bubble of radius R = 0.5 cm if surface tension T = 0.03 N/m.",
+          "steps": [
+            {
+              "math": "R = 0.5 cm = 5 × 10^{-3} m",
+              "why": "Convert bubble radius from centimeters to meters so units match N/m."
+            },
+            {
+              "math": "p_{i} − p_{o} = 4 T / R",
+              "why": "A soap bubble in air has two liquid-air interfaces, doubling the 2T/R pressure jump."
+            },
+            {
+              "math": "Δp = (4 × 0.03) / (5 × 10^{-3}) = 24 Pa",
+              "why": "Notice smaller radius R means higher excess pressure inside the bubble."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "If a small soap bubble and a large soap bubble are connected by a tube, air flows from the big bubble into the small one.",
+          "reality": "Since Δp = 4T/R, the SMALLER bubble has HIGHER internal pressure! So air actually rushes from the smaller bubble into the larger one, making the small bubble shrink and the big one grow."
+        },
+        "check": {
+          "q": "An air bubble of radius R sits underwater, and a soap bubble of the same radius R floats in air (same T). Which has greater excess pressure?",
+          "opts": [
+            "The soap bubble in air (4T/R)",
+            "The air bubble underwater (2T/R)",
+            "Both have equal excess pressure"
+          ],
+          "ans": 0,
+          "why": "An air bubble inside water has only one liquid-air surface (2T/R), whereas a soap bubble in air has two surfaces (4T/R)."
+        }
+      }
     },
     {
       "id": "s09",
@@ -652,7 +932,74 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1VJmukKneJHpnhLXOLZONj3bEjANpNYNB/view",
-      "pageRange": "41–44"
+      "pageRange": "41–44",
+      "deep": {
+        "hook": "Dip the corner of a cotton towel or a chalk stick into a cup of tea, and the liquid climbs upward against gravity all by itself! The same magic—capillary action—draws oil up a diya's cotton wick and pulls water up thin plant vessels. Inside a narrow glass tube, the curved meniscus lowers pressure just beneath it, so atmospheric pressure outside pushes the water column up until its weight balances the pull.",
+        "aha": "Capillary rise or fall in a tube of radius r is h = (2T cosθ)/(rρg), rising for acute θ (wetting liquids) and falling for obtuse θ (mercury in glass).",
+        "example": {
+          "prompt": "Water (T = 0.072 N/m, ρ = 1000 kg/m^{3}, θ = 0°) rises in a glass capillary tube of radius r = 0.5 mm. Calculate the height h of capillary rise (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "r = 0.5 mm = 5 × 10^{-4} m,  cos 0° = 1",
+              "why": "Convert tube radius to meters and note pure water in clean glass has θ ≈ 0°."
+            },
+            {
+              "math": "h = (2 T cosθ) / (r ρ g) = (2 × 0.072 × 1) / (5 × 10^{-4} × 1000 × 9.8)",
+              "why": "Equate the upward Laplace pressure difference 2T cosθ/r to the hydrostatic column pressure hρg."
+            },
+            {
+              "math": "h = 0.144 / 4.9 ≈ 0.0294 m = 2.94 cm",
+              "why": "Narrower tubes give dramatically taller capillary rise since h ∝ 1/r (Jurin's law)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "If a capillary tube is shorter than the calculated rise height h, water will fountain out the top continuously.",
+          "reality": "Water NEVER overflows a short capillary tube (that would violate energy conservation!). Instead, the meniscus flattens (its radius of curvature R increases so hR = constant) and the water stops right at the rim."
+        },
+        "check": {
+          "q": "If you replace a glass capillary tube with one of half the bore radius in the same beaker of water, how does the capillary rise height h change?",
+          "opts": [
+            "It becomes half",
+            "It doubles",
+            "It becomes four times"
+          ],
+          "ans": 1,
+          "why": "From h = 2T cosθ / (rρg), height h is inversely proportional to tube radius r, so halving r doubles h."
+        },
+        "lab": {
+          "type": "wave_shm",
+          "title": "Explore Capillary Rise & Contact Angle",
+          "params": {
+            "preset": "capillary"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p2-capillary.svg",
+          "ref": "Balbharati Physics Ch. 2, Fig. 2.24",
+          "caption": "Capillary rise of a wetting liquid in a narrow glass tube due to surface tension.",
+          "hotspots": [
+            {
+              "x": 50,
+              "y": 39,
+              "label": "Concave meniscus",
+              "note": "Forms when adhesive force exceeds cohesive force (acute angle of contact θ); pressure just below is lower by 2T cosθ / r."
+            },
+            {
+              "x": 61,
+              "y": 53,
+              "label": "Capillary rise (h)",
+              "note": "Liquid rises until hydrostatic pressure hρg balances the Laplace pressure drop: h = 2T cosθ / (rρg)."
+            },
+            {
+              "x": 29,
+              "y": 67,
+              "label": "Free liquid level",
+              "note": "Reference level where pressure outside and inside the capillary at the same depth are equal (P₀)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s10",
@@ -721,7 +1068,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1vCzGHJYrS_T7EwXNJkxZtFY3TpGJBSR4/view",
-      "pageRange": "44–45"
+      "pageRange": "44–45",
+      "deep": {
+        "hook": "Open a kitchen tap slightly and the water emerges as a crystal-clear, glass-like rod; twist the tap wide open and the stream instantly turns white, noisy, and churning with swirls! The first smooth flow is streamline (laminar) flow, where every fluid particle follows the exact path of the one ahead. Above a critical speed—measured by the dimensionless Reynolds number—tiny disturbances explode into chaotic turbulent flow.",
+        "aha": "Fluid flow stays smooth (streamline) when Reynolds number R_{n} = ρvd/η < 1000 and turns chaotic (turbulent) when R_{n} > 2000, with critical velocity v_{c} = R_{n}η/(ρd).",
+        "example": {
+          "prompt": "Water (ρ = 1000 kg/m^{3}, η = 10^{-3} Pa·s) flows through a pipe of diameter d = 2 cm. Find the maximum speed for guaranteed streamline flow (take R_{n} = 1000).",
+          "steps": [
+            {
+              "math": "d = 2 cm = 0.02 m",
+              "why": "Convert pipe diameter into meters so every term is in SI units."
+            },
+            {
+              "math": "v_{c} = (R_{n} η) / (ρ d) = (1000 × 10^{-3}) / (1000 × 0.02)",
+              "why": "Rearrange the Reynolds number definition R_{n} = ρvd/η to solve for critical velocity."
+            },
+            {
+              "math": "v_{c} = 1 / 20 = 0.05 m/s = 5 cm/s",
+              "why": "Because water has low viscosity, even moderate tap speeds easily cross into turbulent flow."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Two streamlines in steady flow can cross each other at a bend in the pipe.",
+          "reality": "Streamlines can NEVER intersect! If they crossed, a fluid particle at the intersection would have two different velocities at the same instant, which is physically impossible in steady flow. Write this exact 1-line proof in board exams."
+        },
+        "check": {
+          "q": "Which fluid property makes honey stay in smooth streamline flow even when poured at speeds where water turns turbulent?",
+          "opts": [
+            "Higher coefficient of viscosity η",
+            "Lower density ρ",
+            "Higher surface tension T"
+          ],
+          "ans": 0,
+          "why": "Since R_{n} = ρvd/η, honey's huge viscosity η keeps its Reynolds number far below 1000, damping out swirls."
+        }
+      }
     },
     {
       "id": "s11",
@@ -791,7 +1173,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1xSWAvBA6mfgCW-FxDEjDTPaE_ld-lnnz/view",
-      "pageRange": "45–47"
+      "pageRange": "45–47",
+      "deep": {
+        "hook": "Tilt a spoonful of water and a spoonful of honey side by side: water dashes off instantly while honey creeps lazily down the metal. That sluggishness is viscosity—the internal 'stickiness' or friction between neighbouring layers of fluid sliding past each other. Just like rubbing your palms together resists sliding, fast fluid layers drag slower ones forward and get dragged backward in return.",
+        "aha": "By Newton's law of viscosity, the tangential viscous drag between streamline fluid layers is f = η A (dv/dx), where η is the coefficient of viscosity (unit: Pa·s or N·s/m^{2}).",
+        "example": {
+          "prompt": "A flat plate of area A = 0.2 m^{2} slides at 0.5 m/s over a 2 mm thick layer of engine oil (η = 0.4 Pa·s) resting on a fixed floor. Find the viscous drag force.",
+          "steps": [
+            {
+              "math": "dv/dx = 0.5 / (2 × 10^{-3}) = 250 s^{-1}",
+              "why": "The oil sticks to the floor (v = 0) and moves with the plate at the top, creating a uniform velocity gradient."
+            },
+            {
+              "math": "f = η A (dv/dx) = 0.4 × 0.2 × 250",
+              "why": "Apply Newton's law of viscosity for laminar shear between parallel layers."
+            },
+            {
+              "math": "f = 20 N",
+              "why": "You must pull the plate continuously with 20 N to keep it gliding at 0.5 m/s against the oil's internal friction."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Heating makes both liquids and gases less viscous.",
+          "reality": "Heating DECREASES the viscosity of liquids (cohesive bonds weaken, so warm oil flows faster) but INCREASES the viscosity of gases (faster random molecular collisions transfer more momentum between layers). MSBSHSE MCQs frequently test this contrast!"
+        },
+        "check": {
+          "q": "What is the SI unit of velocity gradient (dv/dx)?",
+          "opts": [
+            "m/s",
+            "s^{-1}",
+            "m^{2}/s"
+          ],
+          "ans": 1,
+          "why": "Dividing velocity (m/s) by perpendicular distance (m) cancels meters, leaving s^{-1} (per second)."
+        }
+      }
     },
     {
       "id": "s12",
@@ -866,7 +1283,73 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1BJcPcn6gPd3id-N7JyLkWec72J_Dd_5r/view",
-      "pageRange": "47–48"
+      "pageRange": "47–48",
+      "deep": {
+        "hook": "Thank goodness for air viscosity—without it, raindrops falling from clouds 2 km high would hit us at bullet-like speeds of 200 m/s! Instead, as a falling raindrop or steel ball in glycerine speeds up, the upward viscous drag grows rapidly until it plus buoyancy balances the drop's weight. From that moment on, net force is zero and the drop glides gently at a steady terminal velocity.",
+        "aha": "Stokes' law gives viscous drag F_{v} = 6πηrv on a sphere, yielding terminal velocity v_{t} = 2r^{2}(ρ − σ)g / (9η) when weight balances drag plus upthrust.",
+        "example": {
+          "prompt": "A tiny raindrop of radius r = 0.5 mm (ρ = 1000 kg/m^{3}) falls through air (η = 1.8 × 10^{-5} Pa·s, negligible σ). Find its terminal velocity (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "r = 0.5 mm = 5 × 10^{-4} m",
+              "why": "Convert drop radius to meters; remember r will be squared in the terminal velocity formula."
+            },
+            {
+              "math": "v_{t} = [2 r^{2} (ρ − σ) g] / (9 η) = [2 × (5 × 10^{-4})^{2} × 1000 × 9.8] / (9 × 1.8 × 10^{-5})",
+              "why": "Equate downward weight (4/3)πr^{3}ρg to upward Stokes' drag 6πηrv_{t} plus buoyancy (neglecting air density σ)."
+            },
+            {
+              "math": "v_{t} = (4.9 × 10^{-3}) / (1.62 × 10^{-4}) ≈ 30.2 m/s",
+              "why": "Notice v_{t} ∝ r^{2}: tiny mist droplets fall millimeters per second while larger drops fall much faster."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A heavy sphere falling in a tall jar of oil keeps accelerating all the way to the bottom.",
+          "reality": "Acceleration starts at its maximum and steadily drops to zero as viscous drag 6πηrv grows with speed, reaching constant terminal velocity v_{t}. Also check whether density of fluid σ is given—if ρ < σ (an air bubble in water), v_{t} is negative, meaning it rises upward!"
+        },
+        "check": {
+          "q": "Two steel balls—one of radius r and one of radius 2r—are dropped into a tall jar of glycerine. How do their terminal velocities compare?",
+          "opts": [
+            "The larger ball falls twice as fast",
+            "The larger ball falls four times as fast",
+            "Both reach the same terminal velocity"
+          ],
+          "ans": 1,
+          "why": "Since terminal velocity v_{t} = 2r^{2}(ρ − σ)g / (9η) is proportional to r^{2}, doubling the radius quadruples v_{t}."
+        },
+        "figure": {
+          "src": "assets/fig/p2-terminal.svg",
+          "ref": "Balbharati Physics Ch. 2, Fig. 2.33",
+          "caption": "Force balance on a small sphere falling through a viscous fluid at terminal velocity.",
+          "hotspots": [
+            {
+              "x": 48,
+              "y": 19,
+              "label": "Upthrust (F_u)",
+              "note": "Buoyant force equal to weight of displaced fluid: F_u = (4/3)πr³σg."
+            },
+            {
+              "x": 53,
+              "y": 19,
+              "label": "Stokes' viscous drag (F_v)",
+              "note": "Opposes motion and grows with speed: F_v = 6πηrv."
+            },
+            {
+              "x": 50,
+              "y": 50,
+              "label": "Falling sphere (radius r)",
+              "note": "At terminal velocity v_t, net force is zero: v_t = 2r²(ρ − σ)g / (9η)."
+            },
+            {
+              "x": 50,
+              "y": 86,
+              "label": "Downward weight (F_g)",
+              "note": "Gravitational pull on the sphere of density ρ: F_g = (4/3)πr³ρg."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s13",
@@ -940,7 +1423,86 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1rqymJzP5JMblOvx5I1w-j6VIPg3DSxP9/view",
-      "pageRange": "48–54"
+      "pageRange": "48–54",
+      "deep": {
+        "hook": "Pinch the end of a garden hose with your thumb and the water instantly shoots out twice as far! That is the equation of continuity: squeezing the pipe's cross-section forces the same volume of water to move faster. Now add Bernoulli's secret—wherever a fluid speeds up, its internal pressure DROPS—which is exactly how an aeroplane wing generates lift, a perfume atomizer sprays mist, and a fast cricket ball swings in the air!",
+        "aha": "Continuity (A_{1}v_{1} = A_{2}v_{2}) conserves mass while Bernoulli's equation (P + ½ρv^{2} + ρgh = constant) conserves energy, so faster flow means lower static pressure.",
+        "example": {
+          "prompt": "Water (ρ = 1000 kg/m^{3}) flows through a horizontal pipe narrowing from A_{1} = 4 cm^{2} (where v_{1} = 2 m/s, P_{1} = 1.5 × 10^{5} Pa) to A_{2} = 2 cm^{2}. Find v_{2} and P_{2}.",
+          "steps": [
+            {
+              "math": "v_{2} = (A_{1} / A_{2}) v_{1} = (4 / 2) × 2 = 4 m/s",
+              "why": "By the equation of continuity A_{1}v_{1} = A_{2}v_{2}, halving the cross-sectional area doubles the flow speed."
+            },
+            {
+              "math": "P_{1} + ½ ρ v_{1}^{2} = P_{2} + ½ ρ v_{2}^{2}",
+              "why": "For a horizontal pipe (h_{1} = h_{2}), the elevation terms cancel in Bernoulli's equation."
+            },
+            {
+              "math": "P_{2} = 1.5 × 10^{5} − ½ × 1000 × (4^{2} − 2^{2}) = 1.5 × 10^{5} − 6000 = 1.44 × 10^{5} Pa",
+              "why": "The water's kinetic energy per unit volume rose by 6000 Pa, so its static pressure dropped by exactly 6000 Pa."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Where a pipe becomes narrower, the water gets squeezed so its pressure must be HIGHER.",
+          "reality": "It is the exact opposite! Because the fluid must accelerate into the narrow throat (v_{2} > v_{1}), pressure energy converts into kinetic energy, so static pressure P_{2} is LOWER in the narrow section (Venturi effect)."
+        },
+        "check": {
+          "q": "Why are roofs of tin huts sometimes blown upward and off during a severe cyclone?",
+          "opts": [
+            "Wind gets trapped under the roof and pushes it up",
+            "High-speed wind over the roof creates low pressure above, so higher indoor air pressure pushes the roof upward",
+            "Rainwater lowers the weight of the roof"
+          ],
+          "ans": 1,
+          "why": "By Bernoulli's principle, fast-moving air above the roof has lower pressure than the still air inside, creating a net upward lift force."
+        },
+        "lab": {
+          "type": "wave_shm",
+          "title": "Explore Bernoulli & Venturi Flow",
+          "params": {
+            "preset": "bernoulli"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p2-bernoulli.svg",
+          "ref": "Balbharati Physics Ch. 2, Fig. 2.37",
+          "caption": "Streamline flow of an ideal fluid through a narrowing, rising tube illustrating continuity and Bernoulli's equation.",
+          "hotspots": [
+            {
+              "x": 13,
+              "y": 62,
+              "label": "Wide cross-section (A₁, P₁)",
+              "note": "Larger area means slower flow speed v₁ and higher static pressure P₁."
+            },
+            {
+              "x": 26,
+              "y": 62,
+              "label": "Inlet velocity (v₁)",
+              "note": "Volume flow rate Q = A₁v₁ remains constant along the streamline tube."
+            },
+            {
+              "x": 81,
+              "y": 36,
+              "label": "Narrow cross-section (A₂, P₂)",
+              "note": "Reduced area forces fluid to accelerate, dropping static pressure P₂ (Venturi effect)."
+            },
+            {
+              "x": 89,
+              "y": 36,
+              "label": "Outlet velocity (v₂ > v₁)",
+              "note": "By continuity A₁v₁ = A₂v₂, fluid speeds up as cross-section narrows."
+            },
+            {
+              "x": 81,
+              "y": 67,
+              "label": "Elevation head (h₂)",
+              "note": "Total energy per unit volume P + ½ρv² + ρgh is conserved between heights h₁ and h₂."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s14",
@@ -1006,7 +1568,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1RR13CvcX9O_WuWcuANvByLHrvvt3mFaN/view",
-      "pageRange": "54–56"
+      "pageRange": "54–56",
+      "deep": {
+        "hook": "Chapter 2 packs three distinct mini-worlds—hydrostatics (Pascal & barometers), surface tension (drops & capillaries), and fluid dynamics (viscosity & Bernoulli). Before solving any board numerical, spend five seconds asking: Is the fluid still? Is there a curved surface? Or is it flowing? That one habit immediately hands you the right formula and saves you from unit-conversion traps like mm vs m or dyn/cm vs N/m.",
+        "aha": "Matching each fluid problem to its regime—static (p = hρg), surface (T = F/L, h = 2Tcosθ/rρg), or flowing (Stokes & Bernoulli)—makes mixed numericals effortless.",
+        "example": {
+          "prompt": "Water flows out of a tiny hole at depth h = 5 m in a large open tank. Use Torricelli's theorem (from Bernoulli's equation) to find the efflux speed v (g = 9.8 m/s^{2}).",
+          "steps": [
+            {
+              "math": "P_{0} + ρ g h = P_{0} + ½ ρ v^{2}",
+              "why": "Both the open top surface and the exiting jet are at atmospheric pressure P_{0}, and the top surface moves negligibly slowly."
+            },
+            {
+              "math": "v = √(2 g h)",
+              "why": "Cancelling P_{0} and ρ gives Torricelli's law—the same speed as a stone dropped freely through height h."
+            },
+            {
+              "math": "v = √(2 × 9.8 × 5) = √(98) ≈ 9.9 m/s",
+              "why": "Efflux speed depends only on the vertical head of liquid above the hole, not on liquid density."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students plug CGS units (cm, g/cm^{3}, poise) directly into SI formulas without converting.",
+          "reality": "Memorize the golden conversions: 1 g/cm^{3} = 1000 kg/m^{3}, 1 dyn/cm = 10^{-3} N/m, 1 poise = 0.1 Pa·s, and 1 mm = 10^{-3} m. Doing all conversions in Step 1 prevents losing easy marks in MSBSHSE Section C/D."
+        },
+        "check": {
+          "q": "Which conversion factor is correct when converting CGS viscosity (poise) to SI viscosity (Pa·s)?",
+          "opts": [
+            "1 poise = 10 Pa·s",
+            "1 poise = 0.1 Pa·s",
+            "1 poise = 1000 Pa·s"
+          ],
+          "ans": 1,
+          "why": "1 poise = 1 dyn·s/cm^{2} = (10^{-5} N)·s / (10^{-4} m^{2}) = 0.1 N·s/m^{2} = 0.1 Pa·s."
+        }
+      }
     }
   ],
   "board": [

@@ -23,7 +23,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/16n9irZZj8UYPmDqaDQCSJ1aX9UnSPUZV/view",
-      "pageRange": "65–73"
+      "pageRange": "65–73",
+      "deep": {
+        "hook": "Imagine whirling a stone on a string and letting go at point P: the stone flies off along the TANGENT line (matching the curve's slope m = dy/dx at P), while the taut string pulling straight inward is the NORMAL line (perpendicular, with slope −1/m). And in real-world rate problems, dy/dt simply measures how fast a radius, area, or shadow is changing every second!",
+        "aha": "At point (x_{1}, y_{1}) on y = f(x), the tangent has slope m = (dy/dx)_{(x1,y1)} and the normal has perpendicular slope −1/m.",
+        "example": {
+          "prompt": "Find the equations of the tangent and normal to the curve y = x^{2} + 2x at the point (1, 3).",
+          "steps": [
+            {
+              "math": "dy/dx = 2x + 2  =>  m = (dy/dx)_{x=1} = 2(1) + 2 = 4",
+              "why": "Differentiate y w.r.t. x and evaluate at x = 1 to get the tangent's slope m."
+            },
+            {
+              "math": "Tangent: y − 3 = 4(x − 1)  =>  4x − y − 1 = 0",
+              "why": "Plug point (1, 3) and slope m = 4 into the point-slope line equation y − y_{1} = m(x − x_{1})."
+            },
+            {
+              "math": "Normal (slope −1/4): y − 3 = (−1/4)(x − 1)  =>  x + 4y − 13 = 0",
+              "why": "Use the negative reciprocal slope −1/m = −1/4 through the exact same point (1, 3)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Plugging the formula dy/dx = 2x + 2 directly as 'm' into y − y_{1} = m(x − x_{1}) without substituting x = x_{1} first.",
+          "reality": "The slope m of a tangent line MUST be a single number! Always evaluate dy/dx at (x_{1}, y_{1}) first."
+        },
+        "check": {
+          "q": "If the tangent to a curve at point P is horizontal (parallel to the X-axis), what is (dy/dx) at P?",
+          "opts": [
+            "0",
+            "1",
+            "Undefined (∞)"
+          ],
+          "ans": 0,
+          "why": "A horizontal line has slope 0, so a tangent parallel to the X-axis requires dy/dx = 0."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Live Tangent Line & Slope Lab",
+          "params": {
+            "preset": "tangent",
+            "x": 1.5
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m2-tangent.svg",
+          "ref": "Balbharati Maths II Ch 2 · §2.1",
+          "caption": "Tangent (slope m = dy/dx) and normal (slope −1/m) to curve y = f(x) at point P(x₁, y₁).",
+          "hotspots": [
+            {
+              "x": 52,
+              "y": 48,
+              "label": "Point of Contact P(x₁,y₁)",
+              "note": "Derivative f'(x₁) gives the instantaneous slope m of the curve at P."
+            },
+            {
+              "x": 70,
+              "y": 29,
+              "label": "Tangent Line",
+              "note": "Equation: y − y₁ = m(x − x₁) where m = (dy/dx) at P."
+            },
+            {
+              "x": 59,
+              "y": 66,
+              "label": "Normal Line (⊥)",
+              "note": "Perpendicular to tangent at P: y − y₁ = (−1/m)(x − x₁)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +104,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1N-X35X4AixE4UEDrwRPsLEaUrnfe87kc/view",
-      "pageRange": "73–80"
+      "pageRange": "73–80",
+      "deep": {
+        "hook": "Need √25.2 without a calculator? Stand at the friendly number 25 (where √25 = 5) and walk a tiny step h = 0.2 along the tangent line: f(a + h) ≈ f(a) + h f'(a)! Meanwhile, Lagrange's Mean Value Theorem is like an average-speed camera: if you drove 120 km in 2 hours (average 60 km/h), your speedometer MUST have hit exactly 60 km/h at least once along the trip!",
+        "aha": "Linear approximation rides the tangent line f(a + h) ≈ f(a) + h f'(a), while LMVT guarantees a point c ∈ (a, b) where instantaneous slope f'(c) equals average slope [f(b) − f(a)]/(b − a).",
+        "example": {
+          "prompt": "Find the approximate value of √25.2 using derivatives.",
+          "steps": [
+            {
+              "math": "Let f(x) = √x,  a = 25,  h = 0.2  =>  f(25) = 5",
+              "why": "Pick the nearest perfect square a = 25 so f(a) and f'(a) are exact, with tiny step h = 0.2."
+            },
+            {
+              "math": "f'(x) = 1/(2√x)  =>  f'(25) = 1/(2 × 5) = 0.1",
+              "why": "Differentiate √x and evaluate the tangent slope at x = 25."
+            },
+            {
+              "math": "√25.2 ≈ f(25) + h·f'(25) = 5 + (0.2)(0.1) = 5.02",
+              "why": "Add the tiny tangent-line climb h·f'(a) to f(a) for a highly accurate estimate."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to check the three conditions of Rolle's Theorem or LMVT before solving f'(c) = 0.",
+          "reality": "In HSC board proofs of Rolle's/LMVT, you MUST explicitly state: (1) continuous on [a, b], (2) differentiable on (a, b), and (for Rolle's) (3) f(a) = f(b), AND verify that your c lies strictly inside (a, b)!"
+        },
+        "check": {
+          "q": "Rolle's Theorem is a special case of Lagrange's Mean Value Theorem when:",
+          "opts": [
+            "f'(a) = f'(b)",
+            "f(a) = f(b)",
+            "a = −b"
+          ],
+          "ans": 1,
+          "why": "When f(a) = f(b), the average slope [f(b) − f(a)]/(b − a) becomes 0, giving Rolle's conclusion f'(c) = 0."
+        }
+      }
     },
     {
       "id": "s03",
@@ -49,7 +152,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Ctc8VUMjvrXlD3qhAN5_0sAtlWDZ3EDc/view",
-      "pageRange": "80–94"
+      "pageRange": "80–94",
+      "deep": {
+        "hook": "Picture riding a rollercoaster: going uphill means slope f'(x) > 0 (increasing), going downhill means f'(x) < 0 (decreasing), and right at the peak of a hill or bottom of a valley your cart goes momentarily flat: f'(c) = 0! How do you tell a hilltop from a valley? Check how the curve bends: a frown (f'' < 0) is a Maximum, and a smile (f'' > 0) is a Minimum!",
+        "aha": "Stationary points occur where f'(c) = 0; by the Second Derivative Test, f''(c) < 0 (concave down) guarantees a local Maximum and f''(c) > 0 (concave up) guarantees a local Minimum.",
+        "example": {
+          "prompt": "Find the local maximum and local minimum values of f(x) = x^{3} − 3x.",
+          "steps": [
+            {
+              "math": "f'(x) = 3x^{2} − 3 = 0  =>  x^{2} = 1  =>  x = −1,  x = 1",
+              "why": "Set the first derivative to zero to locate all stationary (flat-tangent) points."
+            },
+            {
+              "math": "f''(x) = 6x:  at x = −1, f''(−1) = −6 < 0 (Max);  at x = 1, f''(1) = +6 > 0 (Min)",
+              "why": "Plug each stationary point into the second derivative to classify peaks (< 0) and valleys (> 0)."
+            },
+            {
+              "math": "Local Max = f(−1) = 2 ;   Local Min = f(1) = −2",
+              "why": "Substitute x = −1 and x = 1 back into the ORIGINAL function f(x) to report the actual max/min values."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Thinking f''(c) > 0 means Maximum because 'greater than zero sounds big'.",
+          "reality": "It's the opposite! Think of a cup: f'' > 0 curves UP like a cup holding water (Minimum at the bottom), while f'' < 0 curves DOWN like an umbrella (Maximum at the top)."
+        },
+        "check": {
+          "q": "At a stationary point x = c where f'(c) = 0, if f''(c) < 0, then f has a:",
+          "opts": [
+            "Local minimum at c",
+            "Local maximum at c",
+            "Point of inflection at c"
+          ],
+          "ans": 1,
+          "why": "f''(c) < 0 means the slope is switching from positive to negative across c, forming a peak (local maximum)."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Stationary Points & Maxima/Minima Explorer",
+          "params": {
+            "preset": "tangent",
+            "x": -1
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m2-maxima.svg",
+          "ref": "Balbharati Maths II Ch 2 · §2.4",
+          "caption": "Increasing (f' > 0) and decreasing (f' < 0) intervals separated by local maximum and minimum stationary points.",
+          "hotspots": [
+            {
+              "x": 35,
+              "y": 31,
+              "label": "Local Maximum (c₁)",
+              "note": "Horizontal tangent f'(c₁) = 0 with f''(c₁) < 0 (slope changes from + to −)."
+            },
+            {
+              "x": 51,
+              "y": 46,
+              "label": "Decreasing Interval",
+              "note": "Between c₁ and c₂, f'(x) < 0 so y decreases as x increases."
+            },
+            {
+              "x": 68,
+              "y": 66,
+              "label": "Local Minimum (c₂)",
+              "note": "Horizontal tangent f'(c₂) = 0 with f''(c₂) > 0 (slope changes from − to +)."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

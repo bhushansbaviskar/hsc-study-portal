@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Ze3kfosVbcgez40HNVZmzboeQ7kyYbOG/view",
-      "pageRange": "306–311"
+      "pageRange": "306–311",
+      "deep": {
+        "hook": "Imagine trying to knock a coconut off a high tree by throwing ping-pong balls at it: even a million ping-pong balls per second won't budge it, yet ONE single cricket ball knocks it straight down! Shining red light on zinc acts like ping-pong balls — no matter how blindingly bright you make it, zero electrons escape; switch to faint ultraviolet light and electrons pop out instantly!",
+        "aha": "Photoelectric emission happens instantaneously only when incident light frequency exceeds the metal's threshold ν_0, with brightness controlling electron count (current) and frequency controlling electron speed (stopping potential V_0).",
+        "example": {
+          "prompt": "Light of frequency ν = 8 × 10¹⁴ Hz strikes a metal plate whose threshold frequency is ν_0 = 5 × 10¹⁴ Hz. If the stopping potential is V_0 = 1.24 V, verify the maximum kinetic energy of emitted photoelectrons in eV and Joules.",
+          "steps": [
+            {
+              "math": "ν = 8 × 10^{14} Hz > ν_{0} = 5 × 10^{14} Hz",
+              "why": "First check that incident frequency exceeds threshold frequency ν_0; otherwise zero electrons would be emitted regardless of intensity."
+            },
+            {
+              "math": "K_{max} = e V_{0} = 1.24 eV",
+              "why": "Stopping potential V_0 is the reverse voltage that just halts the fastest electrons, so K_max in eV numerically equals V_0 in volts."
+            },
+            {
+              "math": "K_{max} = 1.24 × 1.6 × 10^{-19} = 1.984 × 10^{-19} J",
+              "why": "Multiplying by elementary charge e = 1.6 × 10⁻¹⁹ C converts electron-volts into standard SI Joules."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think making the light brighter (higher intensity) increases the kinetic energy or stopping potential of photoelectrons.",
+          "reality": "Higher intensity at fixed frequency only sends MORE photons per second, increasing photocurrent (number of electrons). Stopping potential V_0 and K_max depend ONLY on light frequency ν and the metal!"
+        },
+        "check": {
+          "q": "A dim blue beam ejects photoelectrons from a metal plate. If you make the blue beam 3 times brighter (same frequency), what changes?",
+          "opts": [
+            "Saturation photocurrent triples, while stopping potential V₀ stays unchanged",
+            "Both photocurrent and stopping potential V₀ triple",
+            "Stopping potential V₀ triples, while photocurrent stays unchanged"
+          ],
+          "ans": 0,
+          "why": "Tripling intensity sends 3× as many identical photons per second, ejecting 3× as many electrons, but each electron still gets the exact same energy per photon."
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "photoelectric",
+          "title": "Photoelectric Effect Threshold & Stopping Potential Lab",
+          "params": {
+            "preset": "photoelectric"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +81,87 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1CE40_rWGMp33Ik9_wLOJcvgnwR7g6808/view",
-      "pageRange": "311–315"
+      "pageRange": "311–315",
+      "deep": {
+        "hook": "Think of a vending machine where a snack costs ₹20 (the metal's work function φ_0): if you insert a ₹15 coin (low-frequency photon), you get nothing; if you insert a ₹50 note (high-frequency photon), you get the snack plus ₹30 change (kinetic energy K_max)! Einstein realized light travels in indivisible energy coins called photons of energy E = hν — winning the Nobel Prize.",
+        "aha": "Einstein's photoelectric equation hν = φ_0 + K_max = hν_0 + eV_0 explains why K_max grows linearly with frequency ν with universal slope h (or h/e for V_0 vs ν).",
+        "example": {
+          "prompt": "The work function of caesium is φ_0 = 2.14 eV. Light of wavelength λ = 400 nm falls on a caesium photocell. Calculate the photon energy, maximum kinetic energy K_max, and stopping potential V_0 (hc ≈ 1240 eV·nm).",
+          "steps": [
+            {
+              "math": "E = (h c) / λ = (1240 eV·nm) / (400 nm) = 3.10 eV",
+              "why": "Find the energy carried by each violet photon; using hc ≈ 1240 eV·nm is a fast, accurate shortcut for wavelength in nm."
+            },
+            {
+              "math": "K_{max} = E - φ_{0} = 3.10 - 2.14 = 0.96 eV",
+              "why": "By Einstein's equation, the electron spends 2.14 eV to escape the metal surface and keeps the leftover 0.96 eV as kinetic energy."
+            },
+            {
+              "math": "V_{0} = K_{max} / e = 0.96 V",
+              "why": "A reverse stopping potential of 0.96 V is just enough to turn back the fastest emitted photoelectrons."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students forget to convert work function from eV to Joules when using h = 6.63 × 10⁻³⁴ J·s, or think the slope of K_max vs ν depends on the metal.",
+          "reality": "Always keep all terms in the SAME energy unit (all eV or all Joules)! On a K_max vs ν graph, different metals give PARALLEL straight lines — same universal slope h, different x-intercepts ν_0."
+        },
+        "check": {
+          "q": "If you plot stopping potential V₀ on the y-axis against light frequency ν on the x-axis for two different metals A and B, what do the two lines have in common?",
+          "opts": [
+            "Both lines have the exact same slope equal to h/e",
+            "Both lines cross the frequency axis at the same threshold ν₀",
+            "Both lines pass directly through the origin (0, 0)"
+          ],
+          "ans": 0,
+          "why": "Rearranging eV₀ = hν − φ₀ gives V₀ = (h/e)ν − φ₀/e, so every metal shares the universal slope h/e while having its own work-function intercept."
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "photoelectric",
+          "title": "Test Einstein's Equation: Vary Frequency & Work Function",
+          "params": {
+            "preset": "photoelectric"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p14-photoelectric.svg",
+          "ref": "Balbharati Physics Ch. 14, Fig. 14.4",
+          "caption": "Einstein's photoelectric linear K_max vs frequency graph and photocurrent vs collector potential curves.",
+          "hotspots": [
+            {
+              "x": 29,
+              "y": 61,
+              "label": "Threshold frequency (ν₀)",
+              "note": "Minimum incident frequency needed to eject photoelectrons; depends only on the emitter metal."
+            },
+            {
+              "x": 16,
+              "y": 88,
+              "label": "Work function intercept (−φ₀)",
+              "note": "Extrapolated y-intercept equals −φ₀ = −hν₀, the minimum binding energy of electrons in the metal."
+            },
+            {
+              "x": 41,
+              "y": 39,
+              "label": "Universal slope (h)",
+              "note": "Slope of K_max vs ν is Planck's constant h for all metals (parallel lines for metals A and B)."
+            },
+            {
+              "x": 63,
+              "y": 75,
+              "label": "Stopping potential (−V₀)",
+              "note": "Retarding potential that stops the fastest photoelectrons: eV₀ = K_max = hν − φ₀ (independent of intensity)."
+            },
+            {
+              "x": 89,
+              "y": 28,
+              "label": "Saturation current (I₂ > I₁)",
+              "note": "Directly proportional to incident light intensity because more photons eject more electrons per second."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +175,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1-1v4vOs8ijmTjcNqawQUypFtAE8EDYEE/view",
-      "pageRange": "315–323"
+      "pageRange": "315–323",
+      "deep": {
+        "hook": "If light waves can behave like particles (photons), young physicist Louis de Broglie asked the boldest symmetry question in science: can solid particles like electrons behave like waves? You never notice a cricket ball's wave because its mass is huge and its wavelength is 10⁻³⁴ m — but a feather-light electron has a wavelength matching atomic spacing, letting electron microscopes see viruses!",
+        "aha": "Every moving particle carries a matter wave of de Broglie wavelength λ = h/p = h/√(2mK) (and λ = 1.227/√V nm for an electron accelerated through V volts), proven by electron diffraction in the Davisson-Germer experiment.",
+        "example": {
+          "prompt": "An electron is accelerated from rest through a potential difference V = 100 V. Calculate its de Broglie wavelength and explain why it can diffract off a nickel crystal.",
+          "steps": [
+            {
+              "math": "K = e V ⇒ λ = h / (√(2 m e V)) = 1.227 / √(V) nm",
+              "why": "An electron accelerated through voltage V gains kinetic energy eV, simplifying the de Broglie formula to the handy Balbharati constant 1.227/√V nm."
+            },
+            {
+              "math": "λ = 1.227 / √(100) = 1.227 / 10 = 0.1227 nm = 1.227 Å",
+              "why": "Substituting V = 100 V gives a wavelength of 1.227 Å, which is right in the X-ray range."
+            },
+            {
+              "math": "λ ≈ 1.23 Å ≈ d_{crystal}  (atomic spacing)",
+              "why": "Because this wavelength is comparable to the spacing between atoms in a nickel crystal, electrons produce clear diffraction peaks just like X-rays!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think heavier particles have longer de Broglie wavelengths when moving with the same kinetic energy.",
+          "reality": "Look carefully at λ = h/√(2mK): at the SAME kinetic energy K, λ ∝ 1/√m — so the LIGHTEST particle (electron) has the LONGEST wavelength! (Popular 2025 HSC MCQ!)"
+        },
+        "check": {
+          "q": "An electron and a proton are moving with the exact same kinetic energy K. Which particle has the longer de Broglie wavelength?",
+          "opts": [
+            "The electron, because λ = h/√(2mK) is inversely proportional to √m",
+            "The proton, because it has greater mass and momentum",
+            "Both have the exact same wavelength since K is equal"
+          ],
+          "ans": 0,
+          "why": "With equal kinetic energy K, the lighter electron has much smaller momentum p = √(2mK), giving it a ~43× longer de Broglie wavelength than the proton."
+        }
+      }
     }
   ],
   "formulas": [

@@ -24,7 +24,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/10UmwUEAzcbEmpdf_onVmazNS4qC5OKVC/view",
-      "pageRange": "322–329"
+      "pageRange": "322–329",
+      "deep": {
+        "hook": "Imagine snapping thousands of identical Lego bricks (monomers) into one gigantic chain (polymer). If the chains are tangled with messy side branches like cooked spaghetti (LDPE), they pack loosely into soft squeeze bottles; use a Ziegler-Natta catalyst to grow sleek, unbranched chains (HDPE), and they stack tightly into rigid milk crates and pipes! Coat the bricks with super-strong C–F bonds instead of C–H, and you get slippery, heat-proof Teflon (PTFE) for non-stick frying pans.",
+        "aha": "Intermolecular forces sort polymers into elastomers, fibres, thermoplastics, and thermosets, while catalyst control turns the exact same ethene monomer into soft branched LDPE or tough linear HDPE.",
+        "example": {
+          "prompt": "Write the monomer and repeating unit for LDPE/HDPE, Teflon (PTFE), and Orlon (PAN), and distinguish thermoplastics from thermosetting polymers.",
+          "steps": [
+            {
+              "math": "n CH_{2}=CH_{2} -> -(CH_{2}-CH_{2})_{n}-  [LDPE: high P, O_{2}/peroxide; HDPE: low P, Ziegler-Natta TiCl_{4}/Al(C_{2}H_{5})_{3}]",
+              "why": "Free-radical polymerization causes chain branching (LDPE), whereas coordination catalysis grows linear high-density chains (HDPE)."
+            },
+            {
+              "math": "Teflon: n CF_{2}=CF_{2} -> -(CF_{2}-CF_{2})_{n}-;   PAN (Orlon): n CH_{2}=CH(CN) -> -(CH_{2}-CH(CN))_{n}-",
+              "why": "Both are addition homopolymers formed by opening the C=C double bond without losing any small molecule."
+            },
+            {
+              "math": "Thermoplastics (PVC, polythene): soften on heating & remouldable; Thermosets (Bakelite): cross-linked 3D network, CANNOT remould",
+              "why": "Linear chains slide past each other when heated, whereas permanent covalent cross-links lock thermosets rigidly forever."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "LDPE and HDPE are made from two different monomers.",
+          "reality": "BOTH LDPE and HDPE are made from the EXACT SAME monomer—ethene (CH_{2}=CH_{2})! Only the polymerization conditions (high-P peroxide vs low-P Ziegler-Natta catalyst) change branching and density."
+        },
+        "check": {
+          "q": "Which catalyst system is used to manufacture tough, linear High-Density Polythene (HDPE) at low pressure?",
+          "opts": [
+            "Traces of O_{2} at 1000–2000 atm",
+            "Ziegler-Natta catalyst: TiCl_{4} + (C_{2}H_{5})_{3}Al",
+            "Concentrated H_{2}SO_{4} at 443 K"
+          ],
+          "ans": 1,
+          "why": "Ziegler-Natta catalyst lowers the activation barrier and guides ethene units into unbranched linear chains at just 6–7 atm and 333–343 K."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Ziegler-Natta Catalytic Polymerization Lab",
+          "params": {
+            "preset": "kinetics",
+            "cat": "on",
+            "T": 340
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +82,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1KLkHqj5EuX5KecPJ-r13yBR4YsStcjvf/view",
-      "pageRange": "329–339"
+      "pageRange": "329–339",
+      "deep": {
+        "hook": "Raw natural rubber (polyisoprene) is sticky in summer and brittle in winter—like loose rubber bands sliding past one another. Charles Goodyear discovered that heating rubber with 3–5% sulfur (vulcanization) builds tiny sulfur bridges (–S–S–) tying adjacent chains together like rungs on a ladder, making car tyres bouncy and tough! Meanwhile, to stop plastic waste choking landfills for 500 years, chemists designed biodegradable polymers like PHBV and Nylon-2-nylon-6 whose ester/amide links bacteria can safely digest.",
+        "aha": "Vulcanization cross-links cis-polyisoprene with sulfur, Nylon-6 (caprolactam) and Nylon-6,6 (hexamethylenediamine + adipic acid) are strong polyamides, and PHBV / Nylon-2-nylon-6 are biodegradable.",
+        "example": {
+          "prompt": "Identify the monomers of Natural rubber, Nylon-6, Nylon-6,6, and biodegradable Nylon-2-nylon-6.",
+          "steps": [
+            {
+              "math": "Natural rubber: Isoprene (2-methyl-1,3-butadiene) -> cis-1,4-polyisoprene",
+              "why": "All-cis double bonds give natural rubber its coiled elastic springiness; sulfur cross-links (vulcanization) prevent chain slippage."
+            },
+            {
+              "math": "Nylon-6: epsilon-caprolactam (6 C ring);  Nylon-6,6: H_{2}N-(CH_{2})_{6}-NH_{2} (6 C) + HOOC-(CH_{2})_{4}-COOH (6 C)",
+              "why": "The numbers in Nylon names count the carbon atoms in each monomer—one '6' for single-monomer Nylon-6, and '6,6' for two 6-carbon monomers!"
+            },
+            {
+              "math": "Biodegradable: PHBV (3-hydroxybutanoic acid + 3-hydroxypentanoic acid) & Nylon-2-nylon-6 (glycine + aminocaproic acid)",
+              "why": "Their ester and peptide-like amide linkages are broken down naturally by soil microorganisms."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Nylon-6 and Nylon-6,6 are made from the same monomers, or Neoprene is natural rubber.",
+          "reality": "Nylon-6 comes from ONE cyclic monomer (epsilon-caprolactam); Nylon-6,6 is a condensation copolymer of hexamethylenediamine + adipic acid. And NEOPRENE is synthetic rubber from chloroprene (2-chloro-1,3-butadiene), NOT isoprene!"
+        },
+        "check": {
+          "q": "Which pair consists strictly of BIODEGRADABLE polymers listed in the Balbharati Std XII syllabus?",
+          "opts": [
+            "Bakelite and Teflon",
+            "PHBV and Nylon-2-nylon-6",
+            "HDPE and PVC"
+          ],
+          "ans": 1,
+          "why": "PHBV (used in specialty packaging and orthopaedic capsules) and Nylon-2-nylon-6 (polyamide of glycine + aminocaproic acid) decompose biologically."
+        }
+      }
     }
   ],
   "formulas": [

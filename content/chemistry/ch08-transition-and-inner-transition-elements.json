@@ -24,7 +24,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1iCBW_NbT_eYUEKxnTHEM4jZGzb9AzKef/view",
-      "pageRange": "165–175"
+      "pageRange": "165–175",
+      "deep": {
+        "hook": "Transition metals like iron, copper, and chromium are the 'chameleons' of the periodic table—their compounds paint gemstones emerald green, sapphire blue, and amethyst purple, and they stick to magnets! Why? Their (n-1)d and ns orbitals sit so close in energy that electrons can hop out in multiple ways (variable oxidation states), spin unpaired like tiny compass needles (mu = sqrt(n(n+2)) BM), and jump between d-levels by absorbing visible colours.",
+        "aha": "Partially filled (n-1)d orbitals give 3d metals variable oxidation states, d-d colours, catalytic activity, and spin-only magnetic moment mu = sqrt(n(n+2)) BM (with Cr 3d^{5}4s^{1} and Cu 3d^{10}4s^{1} exceptions).",
+        "example": {
+          "prompt": "Calculate the spin-only magnetic moment of Fe^{2+} (Z = 26) and explain why Ti^{4+} (Z = 22) is colourless.",
+          "steps": [
+            {
+              "math": "Fe (Z=26): [Ar] 3d^{6} 4s^{2}  =>  Fe^{2+}: [Ar] 3d^{6} (remove 4s electrons FIRST!)",
+              "why": "When a transition metal forms a cation, outer 4s electrons are ALWAYS lost before inner 3d electrons."
+            },
+            {
+              "math": "3d^{6} has 4 unpaired electrons (n = 4)  =>  mu = sqrt(4 x (4 + 2)) = sqrt(24) = 4.90 BM",
+              "why": "By Hund's rule, 5 electrons singly occupy the five 3d orbitals and the 6th pairs up, leaving 4 unpaired spins."
+            },
+            {
+              "math": "Ti^{4+} (Z=22): [Ar] 3d^{0} -> zero d-electrons -> no d-d transition -> colourless",
+              "why": "Visible colour requires partially filled d^{1}–d^{9} orbitals; empty d^{0} (Sc^{3+}, Ti^{4+}) and full d^{10} (Zn^{2+}, Cu^{+}) ions are colourless."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Remove 3d electrons before 4s electrons when writing the configuration of Fe^{2+} or Cr^{3+}.",
+          "reality": "ALWAYS remove 4s electrons FIRST! Even though 4s fills before 3d, once occupied, 4s lies at higher energy outside 3d—so Fe^{2+} is 3d^{6} (4 unpaired), NOT 3d^{4}4s^{2}!"
+        },
+        "check": {
+          "q": "Why do Chromium (Z=24: 3d^{5}4s^{1}) and Copper (Z=29: 3d^{10}4s^{1}) deviate from the regular 4s^{2} filling pattern?",
+          "opts": [
+            "4s orbitals have lower energy than 3p orbitals",
+            "Extra symmetry and exchange-energy stability of half-filled (3d^{5}) and completely filled (3d^{10}) subshells",
+            "Chromium and copper are non-metals"
+          ],
+          "ans": 1,
+          "why": "Half-filled d^{5} and fully-filled d^{10} configurations maximize symmetrical electron distribution and exchange energy."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "3d Unpaired Electrons & Magnetic Moment Lab",
+          "params": {
+            "preset": "cft",
+            "d": "5",
+            "field": "weak"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +82,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1b_fj7aRhBb8j1yOzaUi2px1MdYX7nuER/view",
-      "pageRange": "175–183"
+      "pageRange": "175–183",
+      "deep": {
+        "hook": "Inside a towering 30-metre iron blast furnace, red haematite ore (Fe_{2}O_{3}), coke (carbon), and limestone tumble down through scorching hot air blasts: carbon monoxide strips oxygen away from iron ore to pour out molten pig iron, while limestone traps sandy SiO_{2} impurities as floating slag. Meanwhile in the lab, vivid orange K_{2}Cr_{2}O_{7} and royal-purple KMnO_{4} act as powerhouse oxidizers because Cr(+6) and Mn(+7) are hungry to grab electrons back.",
+        "aha": "K_{2}Cr_{2}O_{7} is made from chromite ore (FeCr_{2}O_{4} -> Na_{2}CrO_{4} -> Na_{2}Cr_{2}O_{7} -> K_{2}Cr_{2}O_{7}), and in a blast furnace CO reduces Fe_{2}O_{3} to Fe while CaO fluxes SiO_{2} into CaSiO_{3} slag.",
+        "example": {
+          "prompt": "Write the key chemical reactions in the blast furnace reduction zone (500–800 K) and slag-formation zone (900–1500 K).",
+          "steps": [
+            {
+              "math": "3 Fe_{2}O_{3} + CO -> 2 Fe_{3}O_{4} + CO_{2};   Fe_{3}O_{4} + 4 CO -> 3 Fe + 4 CO_{2}",
+              "why": "In the upper reduction zone (500–800 K), carbon monoxide gas is the main reducing agent stripping oxygen from haematite."
+            },
+            {
+              "math": "CaCO_{3} --(heat)--> CaO + CO_{2}",
+              "why": "Limestone decomposes thermally around 1200 K to produce basic flux calcium oxide (CaO)."
+            },
+            {
+              "math": "CaO (basic flux) + SiO_{2} (acidic gangue) -> CaSiO_{3} (fusible slag)",
+              "why": "Calcium silicate slag melts and floats on denser molten iron, both removing sandy impurities and protecting iron from re-oxidation."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In acidic medium, orange dichromate (Cr_{2}O_{7}^{2-}) stays orange or forms Cr^{2+}, and KMnO_{4} always reduces to MnO_{2}.",
+          "reality": "In ACIDIC medium, orange Cr_{2}O_{7}^{2-} reduces to GREEN Cr^{3+} (+6 -> +3, 6e^{-} per dichromate), and purple MnO_{4}^{-} reduces to COLOURLESS Mn^{2+} (+7 -> +2, 5e^{-}). (MnO_{2} forms only in neutral/faintly alkaline medium!)"
+        },
+        "check": {
+          "q": "In the preparation of potassium dichromate from chromite ore (FeCr_{2}O_{4}), yellow sodium chromate (Na_{2}CrO_{4}) is converted to orange Na_{2}Cr_{2}O_{7} by adding:",
+          "opts": [
+            "Concentrated H_{2}SO_{4} (acidification)",
+            "Aqueous NaOH (alkali)",
+            "Solid CaCO_{3}"
+          ],
+          "ans": 0,
+          "why": "Chromate (yellow) and dichromate (orange) are pH-interconvertible: adding acid (H^{+}) shifts 2 CrO_{4}^{2-} + 2 H^{+} -> Cr_{2}O_{7}^{2-} + H_{2}O."
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +131,73 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/17QG792-64kXyAQmmL2Bv_alKfhS5DEh6/view",
-      "pageRange": "183–191"
+      "pageRange": "183–191",
+      "deep": {
+        "hook": "Imagine 14 people squeezing into a room while the security guard at the door grows stronger by +1 every time, yet the new arrivals hide behind thin glass curtains (diffuse 4f orbitals) that barely block the guard's pull. That is lanthanoid contraction: as atomic number climbs from La (57) to Lu (71), poorly shielding 4f electrons let the rising nuclear charge pull outer shells tighter and tighter—making 4d Zr and 5d Hf nearly identical twins in size!",
+        "aha": "Poor shielding by 4f electrons causes a steady shrinkage across La^{3+} to Lu^{3+} (lanthanoid contraction), making 4d/5d pairs like Zr–Hf nearly identical in radius and lowering lanthanoid hydroxide basicity.",
+        "example": {
+          "prompt": "Explain two major consequences of lanthanoid contraction and compare lanthanoids with actinoids.",
+          "steps": [
+            {
+              "math": "Radii: Zr (4d, 160 pm) approx Hf (5d, 159 pm);  Nb approx Ta",
+              "why": "Normally adding a new shell makes 5d atoms much larger than 4d, but lanthanoid contraction cancels that jump, making Zr and Hf hard to separate."
+            },
+            {
+              "math": "Basicity: La(OH)_{3} > ... > Lu(OH)_{3}",
+              "why": "As M^{3+} radius shrinks from La^{3+} to Lu^{3+}, covalent character of the M–OH bond increases (Fajans' rule), making Lu(OH)_{3} the least basic."
+            },
+            {
+              "math": "Actinoids (5f) show wider oxidation states (+3 to +7) & radioactivity vs Lanthanoids (4f, mostly +3)",
+              "why": "In actinoids, 5f, 6d, and 7s energies are very close, allowing more electrons to participate in bonding than buried 4f electrons."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Lanthanoid contraction means lanthanoids are smaller than 3d transition metals, or that basicity increases from La(OH)_{3} to Lu(OH)_{3}.",
+          "reality": "Basicity DECREASES from La(OH)_{3} (most basic) to Lu(OH)_{3} (least basic) because smaller Lu^{3+} holds OH^{-} more tightly! Also remember Gd (Z=64) is [Xe] 4f^{7} 5d^{1} 6s^{2} (half-filled 4f^{7})."
+        },
+        "check": {
+          "q": "What is the root cause of lanthanoid contraction from La (Z=57) to Lu (Z=71)?",
+          "opts": [
+            "Strong shielding of nuclear charge by 6s electrons",
+            "Poor shielding of increasing nuclear charge by diffuse 4f electrons",
+            "Loss of outer 5d electrons across the series"
+          ],
+          "ans": 1,
+          "why": "Diffuse 4f orbitals fail to screen the +1 nuclear charge added at each step, raising effective nuclear charge and pulling outer shells inward."
+        },
+        "figure": {
+          "src": "assets/fig/c8-lanthanoid.svg",
+          "ref": "Balbharati Chem Ch 8 · Fig 8.2",
+          "caption": "Steady decrease in M³⁺ ionic radii across the lanthanoid series (La³⁺ to Lu³⁺) and d-block coloured ions.",
+          "hotspots": [
+            {
+              "x": 21,
+              "y": 22,
+              "label": "La³⁺ (106 pm)",
+              "note": "Largest trivalent lanthanoid ion at Z = 57 before 4f subshell filling begins."
+            },
+            {
+              "x": 54,
+              "y": 41,
+              "label": "4f Poor Shielding",
+              "note": "Diffuse 4f orbitals shield nuclear charge poorly, raising Z_eff and shrinking radii."
+            },
+            {
+              "x": 88,
+              "y": 56,
+              "label": "Lu³⁺ (85 pm)",
+              "note": "Causes 4d and 5d pairs like Zr/Hf to have nearly identical atomic radii."
+            },
+            {
+              "x": 55,
+              "y": 87,
+              "label": "d–d Electronic Transitions",
+              "note": "Partially filled d¹–d⁹ ions absorb visible light and transmit complementary colours."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

@@ -25,7 +25,73 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1vj__CuKmlAwgXXTdoSWQt2JIY_QrkYRQ/view",
-      "pageRange": "186–190"
+      "pageRange": "186–190",
+      "deep": {
+        "hook": "Counting individual electric field arrows poking out of a charged sphere or a long power line using Coulomb's law is a calculus nightmare. Gauss' law hands you a genius shortcut: wrap the charge in an imaginary symmetrical bubble (a Gaussian surface) and count the total electric flux leaking out—it depends ONLY on the total charge trapped inside! That single idea proves why you are completely safe from lightning inside a closed metal car (E = 0 inside a hollow shell).",
+        "aha": "Gauss' law states Φ = ∮ E·dS = q_{enc}/ε_{0}, giving E = q/(4πε_{0}r^{2}) outside a charged shell (and E = 0 inside), E = λ/(2πε_{0}r) for a long wire, and E = σ/(2ε_{0}) for an infinite sheet.",
+        "example": {
+          "prompt": "A thin spherical shell of radius R = 10 cm carries a uniform charge q = 2 μC. Find the electric field at (a) r = 5 cm (inside) and (b) r = 20 cm (outside) from its center (1/4πε_{0} = 9 × 10^{9} N·m^{2}/C^{2}).",
+          "steps": [
+            {
+              "math": "At r = 5 cm < R:  q_{enc} = 0  ⇒  E = 0",
+              "why": "A concentric Gaussian sphere inside the hollow shell encloses zero charge, so field is identically zero."
+            },
+            {
+              "math": "At r = 20 cm = 0.2 m > R:  E = q / (4π ε_{0} r^{2})",
+              "why": "Outside the shell, spherical symmetry makes it behave exactly like a point charge at the center."
+            },
+            {
+              "math": "E = (9 × 10^{9} × 2 × 10^{-6}) / (0.2)^{2} = 4.5 × 10^{5} N/C",
+              "why": "Field points radially outward and drops off as 1/r^{2} outside the shell."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "For an infinite non-conducting charged plane sheet and a charged metal plate, both have E = σ/(2ε_{0}).",
+          "reality": "A thin charged sheet has E = σ/(2ε_{0}) (flux exits two faces), whereas just outside a charged CONDUCTOR surface E = σ/ε_{0} (field inside metal is zero, so all flux exits one face)! Never miss that factor of 2 in MSBSHSE derivations."
+        },
+        "check": {
+          "q": "If a point charge +q is moved off-center inside a closed spherical Gaussian surface (still remaining inside), what happens to the total electric flux Φ through the sphere?",
+          "opts": [
+            "Total flux increases on the closer side so net Φ increases",
+            "Total flux stays strictly unchanged at q/ε_{0}",
+            "Total flux drops to zero"
+          ],
+          "ans": 1,
+          "why": "By Gauss' law, total flux through any closed surface depends ONLY on the net enclosed charge q_{enc}, regardless of where it sits inside."
+        },
+        "figure": {
+          "src": "assets/fig/p8-gauss-sphere.svg",
+          "ref": "Balbharati Physics Ch. 8, Fig. 8.4",
+          "caption": "Concentric spherical Gaussian surface enclosing a uniformly charged thin spherical shell.",
+          "hotspots": [
+            {
+              "x": 40,
+              "y": 32,
+              "label": "Charged spherical shell (radius R)",
+              "note": "Carries uniform surface charge q; behaves like a point charge at the center for all exterior points."
+            },
+            {
+              "x": 40,
+              "y": 51,
+              "label": "Interior region (r < R)",
+              "note": "Enclosed charge q_enc = 0, so electric field inside the hollow shell is identically zero (E = 0)."
+            },
+            {
+              "x": 40,
+              "y": 14,
+              "label": "Gaussian surface (radius r > R)",
+              "note": "By spherical symmetry, E has constant magnitude everywhere on this concentric sphere."
+            },
+            {
+              "x": 62,
+              "y": 34,
+              "label": "Radial E and area vector dS",
+              "note": "E is parallel to dS (θ = 0°), so Φ = E(4πr²) = q/ε₀ ⇒ E = q / (4πε₀r²)."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -40,7 +106,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1lCPQNeIdgJeRVOBJxKYbtfbQgbzmw6sL/view",
-      "pageRange": "190–196"
+      "pageRange": "190–196",
+      "deep": {
+        "hook": "Hiking up a hill stores gravitational potential energy; pushing a positive charge toward another positive charge stores electric potential energy! Electric potential V is simply that energy per unit charge—the 'electrical altitude' at every point in space. Contour lines of equal altitude on a trek map are just like equipotential surfaces: walking along an equipotential takes ZERO work, and the steepest downhill slope (electric field E) always points perpendicular to them.",
+        "aha": "Electric potential V = W/q_{0} = q/(4πε_{0}r) is a scalar related to field by E = −dV/dr, with dipole potential V = p cosθ / (4πε_{0}r^{2}) and zero work along equipotential surfaces.",
+        "example": {
+          "prompt": "Find the electric potential and potential energy of a +3 μC test charge placed 0.3 m away from a fixed +4 μC point charge in air (1/4πε_{0} = 9 × 10^{9} SI).",
+          "steps": [
+            {
+              "math": "V = (1 / 4π ε_{0}) (q_{1} / r) = (9 × 10^{9} × 4 × 10^{-6}) / 0.3",
+              "why": "Compute the potential created by the source charge q_{1} at distance r = 0.3 m."
+            },
+            {
+              "math": "V = 1.2 × 10^{5} V",
+              "why": "Every 1 Coulomb brought from infinity to this point requires 1.2 × 10^{5} J of work."
+            },
+            {
+              "math": "U = q_{2} V = (3 × 10^{-6}) × (1.2 × 10^{5}) = 0.36 J",
+              "why": "Multiply potential V by the test charge q_{2} to obtain the mutual electrostatic potential energy."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Inside a charged hollow spherical conductor, since E = 0, the electric potential V must also be zero.",
+          "reality": "E = −dV/dr = 0 means V is CONSTANT inside, NOT zero! Inside a charged shell of radius R, V stays equal to its surface value V = q/(4πε_{0}R) everywhere inside. This is a favourite MSBSHSE trick question!"
+        },
+        "check": {
+          "q": "How much work is done in moving a 5 μC charge by 10 cm along an equipotential surface of 200 V?",
+          "opts": [
+            "10^{-3} J",
+            "0 J",
+            "200 J"
+          ],
+          "ans": 1,
+          "why": "Work W = q ΔV; since potential is identical everywhere on an equipotential surface (ΔV = 0), zero work is done."
+        }
+      }
     },
     {
       "id": "s03",
@@ -53,7 +154,49 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1VUh0mfft1lCShG7_eCcU_3lLm6GWRxQA/view",
-      "pageRange": "196–201"
+      "pageRange": "196–201",
+      "deep": {
+        "hook": "Why does a metal umbrella shield electronics from static fields while a sheet of plastic or mica tucked inside a capacitor actually boosts its charge storage? Conductors have a sea of free electrons that rush instantly to cancel any internal electric field (electrostatic shielding). Dielectrics (insulators) have NO free electrons—instead, their tiny bound molecules stretch and line up like little compass needles, weakening the internal field by factor k!",
+        "aha": "Inside a conductor in electrostatic equilibrium E = 0, while a dielectric placed in E_{0} polarizes to create an opposing field E_{p}, reducing net field to E = E_{0}/k where k = 1 + χ_{e}.",
+        "example": {
+          "prompt": "An external electric field E_{0} = 6 × 10^{4} V/m is applied across a mica dielectric slab of dielectric constant k = 6. Find the net field E inside the slab and the opposing field E_{p}.",
+          "steps": [
+            {
+              "math": "E = E_{0} / k = (6 × 10^{4}) / 6 = 1 × 10^{4} V/m",
+              "why": "Aligned molecular dipoles weaken the applied electric field inside a dielectric by factor k."
+            },
+            {
+              "math": "E = E_{0} − E_{p}  ⇒  E_{p} = E_{0} − E",
+              "why": "The net field equals the applied external field minus the opposing internal field from bound surface charges."
+            },
+            {
+              "math": "E_{p} = 6 × 10^{4} − 1 × 10^{4} = 5 × 10^{4} V/m",
+              "why": "Bound dipole charges cancel 5/6 of the external field, letting plates hold 6× more charge at the same voltage."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Non-polar molecules (like O_{2} or H_{2}) cannot be polarized in an electric field because they have no permanent dipole moment.",
+          "reality": "An external electric field shifts the electron cloud slightly opposite to the nucleus, INDUCING a temporary dipole moment even in non-polar molecules! Polar molecules (like H_{2}O, HCl) simply have permanent dipoles that align with the field."
+        },
+        "check": {
+          "q": "What is the dielectric constant k of a perfect metal conductor?",
+          "opts": [
+            "Zero (0)",
+            "One (1)",
+            "Infinity (∞)"
+          ],
+          "ans": 2,
+          "why": "Inside a conductor E = E_{0}/k = 0 for any finite E_{0}, which corresponds to k = ∞."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "title": "Explore Dielectric Polarization in a Capacitor",
+          "params": {
+            "preset": "capacitor"
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -67,7 +210,86 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1-1eLjd2CgPgbB5qRIPaDrB_TLoTF-kM4/view",
-      "pageRange": "201–207"
+      "pageRange": "201–207",
+      "deep": {
+        "hook": "Your ceiling fan refuses to start spinning if its small white cylindrical 'condenser' dies, and your smartphone camera flash fires a blinding burst in a millisecond using the exact same component—a capacitor! Think of a capacitor as a fast-rechargeable water tank for electric charge: two metal plates face each other across a tiny gap (often filled with dielectric), storing energy in the electric field between them ready to release in a flash.",
+        "aha": "Parallel-plate capacitance is C = kε_{0}A/d (with energy U = ½CV^{2} = Q^{2}/2C); capacitors add directly in parallel (C_{p} = C_{1} + C_{2}) and reciprocally in series (1/C_{s} = 1/C_{1} + 1/C_{2}).",
+        "example": {
+          "prompt": "Two capacitors of 3 μF and 6 μF are connected in series across a 12 V battery. Find their equivalent capacitance C_{s} and the total energy stored.",
+          "steps": [
+            {
+              "math": "1 / C_{s} = 1 / 3 + 1 / 6 = 3 / 6 = 1 / 2  ⇒  C_{s} = 2 μF",
+              "why": "In series, capacitors combine reciprocally (opposite to resistors!), making C_{s} smaller than the smallest capacitor."
+            },
+            {
+              "math": "U = ½ C_{s} V^{2} = 0.5 × (2 × 10^{-6}) × 12^{2}",
+              "why": "Use the stored electrostatic energy formula with C_{s} converted from microfarads to Farads."
+            },
+            {
+              "math": "U = 1 × 10^{-6} × 144 = 1.44 × 10^{-4} J = 0.144 mJ",
+              "why": "Both series capacitors hold the exact same charge Q = C_{s}V = 24 μC."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Capacitors in series add up like resistors in series (C_{s} = C_{1} + C_{2}).",
+          "reality": "Capacitors are the EXACT OPPOSITE of resistors: Parallel adds directly (C_{p} = C_{1} + C_{2}, like increasing plate area A), while Series adds reciprocally (1/C_{s} = 1/C_{1} + 1/C_{2}, like increasing plate gap d)!"
+        },
+        "check": {
+          "q": "A charged capacitor is DISCONNECTED from its battery, and a dielectric slab (k = 4) is slid between its plates. What happens to the potential difference V across it?",
+          "opts": [
+            "V becomes 4 times larger",
+            "V drops to one-fourth (V/4)",
+            "V stays unchanged"
+          ],
+          "ans": 1,
+          "why": "With the battery disconnected, charge Q is trapped constant; since C increases to 4C, V = Q/C must drop to V/4."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "title": "Explore Parallel-Plate Capacitance & Energy",
+          "params": {
+            "preset": "capacitor"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p8-capacitor.svg",
+          "ref": "Balbharati Physics Ch. 8, Fig. 8.21",
+          "caption": "Parallel-plate capacitor with a dielectric slab showing aligned induced dipoles and reduced net field.",
+          "hotspots": [
+            {
+              "x": 17,
+              "y": 49,
+              "label": "Positive plate (+Q)",
+              "note": "Holds free surface charge density +σ creating the external field E₀."
+            },
+            {
+              "x": 50,
+              "y": 10,
+              "label": "Applied electric field (E₀)",
+              "note": "Uniform field E₀ = σ/ε₀ directed from the positive plate to the negative plate."
+            },
+            {
+              "x": 50,
+              "y": 51,
+              "label": "Induced molecular dipoles",
+              "note": "Polarize along E₀, producing bound surface charges −σ_p and +σ_p on opposite slab faces."
+            },
+            {
+              "x": 50,
+              "y": 42,
+              "label": "Opposing field (E_p)",
+              "note": "Reduces net field inside the dielectric to E = E₀ − E_p = E₀/k, increasing capacitance by factor k."
+            },
+            {
+              "x": 83,
+              "y": 49,
+              "label": "Negative plate (−Q)",
+              "note": "Total capacitance with full dielectric is C = kε₀A / d."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s05",
@@ -80,7 +302,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1I0vmhLS-3wIAiphv3uxxRUvpWL-cObaW/view",
-      "pageRange": "207–213"
+      "pageRange": "207–213",
+      "deep": {
+        "hook": "When a capacitor charges, electrons flow along the connecting wires—yet NO electrons actually jump across the air gap between the plates! Maxwell spotted the missing puzzle piece: the rapidly growing electric field inside the gap acts just like a 'displacement current' I_{d} = ε_{0}(dΦ_{E}/dt), keeping current continuous everywhere. And to build jaw-dropping millions of volts for nuclear accelerators, the Van de Graaff generator rides charge continuously up a moving silk belt into a hollow metal dome!",
+        "aha": "Displacement current I_{d} = ε_{0}(dΦ_{E}/dt) completes circuit continuity across a capacitor gap, while a Van de Graaff generator accumulates charge inside a hollow dome to reach megavolt potentials.",
+        "example": {
+          "prompt": "A parallel-plate capacitor of area A = 0.05 m^{2} has its electric field increasing uniformly at dE/dt = 2 × 10^{11} V/(m·s). Find the displacement current I_{d} (ε_{0} = 8.85 × 10^{-12} F/m).",
+          "steps": [
+            {
+              "math": "Φ_{E} = E A  ⇒  dΦ_{E}/dt = A (dE/dt)",
+              "why": "For a uniform electric field perpendicular to fixed plate area A, flux rate equals area times field rate."
+            },
+            {
+              "math": "I_{d} = ε_{0} (dΦ_{E}/dt) = 8.85 × 10^{-12} × 0.05 × 2 × 10^{11}",
+              "why": "Apply Maxwell's displacement current formula across the air gap."
+            },
+            {
+              "math": "I_{d} = 8.85 × 10^{-2} A = 0.0885 A (88.5 mA)",
+              "why": "This displacement current in the gap equals the exact conduction current flowing in the external wires!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In a Van de Graaff generator, charge is sprayed directly onto the OUTSIDE of the dome.",
+          "reality": "Charge MUST be delivered to the INSIDE of the hollow dome via the collector comb! Because any charge given to the inside of a hollow conductor immediately flows to its outer surface regardless of how high the outer potential already is, voltage can climb to millions of volts."
+        },
+        "check": {
+          "q": "Why is the high-voltage dome of a Van de Graaff generator made into a large, smooth metal sphere rather than a box with sharp corners?",
+          "opts": [
+            "Spheres are cheaper to manufacture",
+            "Smooth large curvature prevents high local electric fields and corona discharge leakage at sharp points",
+            "A sphere has zero capacitance"
+          ],
+          "ans": 1,
+          "why": "Charge concentrates intensely at sharp points (action of points), ionizing air and leaking charge away; a smooth sphere minimizes corona leakage."
+        }
+      }
     }
   ],
   "formulas": [

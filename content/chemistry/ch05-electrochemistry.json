@@ -23,7 +23,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1TwsvH4JrsNjOKSIZ1wpWgYb0bfxcqWxl/view",
-      "pageRange": "90–98"
+      "pageRange": "90–98",
+      "deep": {
+        "hook": "Imagine commuters walking through a crowded train station versus a wide-open plaza. When you dilute an electrolyte solution, total conductivity per cm^{3} (kappa) drops because there are fewer ions in each drop, yet each individual mole of ions moves far more freely without bumping into neighbours—so molar conductivity (Lambda) rises! At infinite dilution, ions are so far apart they don't even notice their partners, letting you simply add up each ion's independent speed (Kohlrausch's law).",
+        "aha": "Molar conductivity Lambda = 1000 kappa / c rises with dilution, and at infinite dilution Kohlrausch's law gives Lambda_{0} = n_{+} lambda_{+}^{0} + n_{-} lambda_{-}^{0}.",
+        "example": {
+          "prompt": "Given Lambda_{0} (S cm^{2} mol^{-1}) for HCl = 426, NaCl = 126, and CH_{3}COONa = 91, calculate Lambda_{0} for weak acid CH_{3}COOH.",
+          "steps": [
+            {
+              "math": "Lambda_{0}(CH_{3}COOH) = lambda^{0}(CH_{3}COO^{-}) + lambda^{0}(H^{+})",
+              "why": "By Kohlrausch's law, infinite-dilution conductivity of a weak electrolyte equals the sum of its independent ion conductivities."
+            },
+            {
+              "math": "Lambda_{0}(CH_{3}COOH) = Lambda_{0}(CH_{3}COONa) + Lambda_{0}(HCl) - Lambda_{0}(NaCl)",
+              "why": "Combine three strong electrolytes so Na^{+} and Cl^{-} cancel out cleanly, leaving only CH_{3}COO^{-} and H^{+}."
+            },
+            {
+              "math": "Lambda_{0}(CH_{3}COOH) = 91 + 426 - 126 = 391 S cm^{2} mol^{-1}",
+              "why": "Direct graphical extrapolation fails for weak electrolytes, making Kohlrausch's algebraic trick essential."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Both conductivity (kappa) and molar conductivity (Lambda) increase when you dilute a solution.",
+          "reality": "Conductivity kappa DECREASES on dilution (fewer ions per unit volume), while molar conductivity Lambda INCREASES (larger volume holds 1 mole, increasing ion mobility and dissociation)!"
+        },
+        "check": {
+          "q": "For a weak electrolyte like acetic acid, how is degree of dissociation (alpha) calculated from molar conductivity?",
+          "opts": [
+            "alpha = Lambda_{0} / Lambda",
+            "alpha = Lambda / Lambda_{0}",
+            "alpha = kappa x Lambda_{0}"
+          ],
+          "ans": 1,
+          "why": "Since Lambda_{0} represents 100% dissociation at infinite dilution, the ratio Lambda / Lambda_{0} directly gives the fraction dissociated."
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +71,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1p6ZP-0oNXGrYwkiOVs8IRj7n1C-Fu6It/view",
-      "pageRange": "98–103"
+      "pageRange": "98–103",
+      "deep": {
+        "hook": "Electroplating a silver spoon works like a strict vending machine that accepts only electrons as coins. Each Ag^{+} ion costs 1 electron, each Cu^{2+} ion costs 2 electrons, and 1 mole of electrons always carries the exact charge of 1 Faraday (96,500 coulombs). Count the total coulombs of current you feed in (Q = I t), and Faraday's law predicts down to the milligram how much metal coats the spoon.",
+        "aha": "Faraday's first law links charge directly to deposited mass: W = (I t M) / (n F), where 1 Faraday = 96,500 C/mol of electrons.",
+        "example": {
+          "prompt": "A current of 2.0 A is passed through aqueous CuSO_{4} for 965 seconds. Calculate the mass of copper deposited at the cathode (M_{Cu} = 63.5 g/mol, F = 96500 C/mol).",
+          "steps": [
+            {
+              "math": "Q = I x t = 2.0 A x 965 s = 1930 C",
+              "why": "Multiply current in amperes by time in seconds to find total electric charge passed through the cell."
+            },
+            {
+              "math": "Cu^{2+} + 2 e^{-} -> Cu(s)  =>  n = 2 mol e^{-} per mol Cu",
+              "why": "Write the cathode reduction half-reaction to determine the mole ratio n = 2 electrons per copper atom."
+            },
+            {
+              "math": "W = (Q x M) / (n x F) = (1930 x 63.5) / (2 x 96500) = 0.635 g",
+              "why": "Notice 1930 / 96500 = 0.02 mol e^{-}, which deposits 0.01 mol Cu = 0.635 g cleanly."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to convert time from minutes/hours into SECONDS before using Q = I t.",
+          "reality": "1 Ampere = 1 Coulomb per SECOND! Always multiply minutes by 60 (and hours by 3600) first, and check the ion charge n (Ag^{+}: 1, Cu^{2+}: 2, Al^{3+}: 3)."
+        },
+        "check": {
+          "q": "How many Faradays of electricity are required to deposit 1 mole of aluminium from molten Al_{2}O_{3}?",
+          "opts": [
+            "1 F",
+            "2 F",
+            "3 F"
+          ],
+          "ans": 2,
+          "why": "Al^{3+} + 3 e^{-} -> Al requires 3 moles of electrons per mole of Al, which equals 3 Faradays (3 × 96500 C)."
+        }
+      }
     },
     {
       "id": "s03",
@@ -50,7 +120,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Ub-ZvRCTUAWk5RlH63I8nWdtvSMIKkFP/view",
-      "pageRange": "103–110"
+      "pageRange": "103–110",
+      "deep": {
+        "hook": "Every AA battery in your remote is a controlled downhill waterfall for electrons—just like the classic Daniell cell. Zinc gives up electrons eagerly at the negative anode, sending them through the wire to copper ions waiting at the positive cathode, while the salt bridge quietly balances ion charges so the circuit never jams. As the cell runs and reactant ions get used up, the Nernst equation tells you exactly how the voltage gradually drops.",
+        "aha": "Cell EMF obeys E_{cell} = E_{cell}^{0} - (0.0592/n) log_{10} Q at 298 K, and converts directly into useful work via Delta G^{0} = -n F E_{cell}^{0}.",
+        "example": {
+          "prompt": "Calculate E_{cell} at 298 K for Zn | Zn^{2+}(0.1 M) || Cu^{2+}(1.0 M) | Cu, given E_{cell}^{0} = +1.10 V.",
+          "steps": [
+            {
+              "math": "Zn(s) + Cu^{2+}(aq) -> Zn^{2+}(aq) + Cu(s)  =>  n = 2,  Q = [Zn^{2+}] / [Cu^{2+}]",
+              "why": "Solid electrodes have unit activity (1), so the reaction quotient Q includes only aqueous ion concentrations."
+            },
+            {
+              "math": "E_{cell} = E_{cell}^{0} - (0.0592 / 2) log_{10}(0.1 / 1.0)",
+              "why": "Substitute n = 2 and the given concentrations into the 298 K Nernst equation."
+            },
+            {
+              "math": "E_{cell} = 1.10 - 0.0296 x (-1) = 1.10 + 0.0296 = +1.13 V",
+              "why": "Because product [Zn^{2+}] is lower than reactant [Cu^{2+}], log_{10}(0.1) = -1 makes the cell voltage HIGHER than standard 1.10 V."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In a galvanic cell, the anode is positive and the cathode is negative (confusing it with an electrolytic cell).",
+          "reality": "Use the golden rule 'LOAN' for galvanic cells: Left = Oxidation = Anode = Negative! Oxidation ALWAYS happens at the anode and reduction at the cathode in EVERY cell, but the anode is (−) in a galvanic cell."
+        },
+        "check": {
+          "q": "For a galvanic cell reaction to be spontaneous, what must be the signs of E_{cell}^{0} and Delta G^{0}?",
+          "opts": [
+            "E_{cell}^{0} > 0 and Delta G^{0} < 0",
+            "E_{cell}^{0} < 0 and Delta G^{0} < 0",
+            "E_{cell}^{0} > 0 and Delta G^{0} > 0"
+          ],
+          "ans": 0,
+          "why": "Since Delta G^{0} = -n F E_{cell}^{0}, a positive cell voltage gives a negative Gibbs energy change, indicating spontaneity."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Daniell Cell & Nernst Voltage Simulator",
+          "params": {
+            "preset": "daniell",
+            "zn": 0.1,
+            "cu": 1
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c5-daniell.svg",
+          "ref": "Balbharati Chem Ch 5 · Fig 5.6",
+          "caption": "Daniell galvanic cell Zn | Zn²⁺ || Cu²⁺ | Cu showing electron flow and salt bridge.",
+          "hotspots": [
+            {
+              "x": 21,
+              "y": 42,
+              "label": "Zn Anode (Oxidation)",
+              "note": "Negative electrode where Zn(s) → Zn²⁺(aq) + 2e⁻ occurs."
+            },
+            {
+              "x": 50,
+              "y": 22,
+              "label": "Salt Bridge (KCl/Agar)",
+              "note": "Maintains electrical neutrality in both half-cells and completes the internal circuit."
+            },
+            {
+              "x": 79,
+              "y": 42,
+              "label": "Cu Cathode (Reduction)",
+              "note": "Positive electrode where Cu²⁺(aq) + 2e⁻ → Cu(s); E°_cell = +1.10 V."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s04",
@@ -65,7 +204,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1lIJoQurOrOY7GzCJCnocqYCPjJtAkpyU/view",
-      "pageRange": "110–119"
+      "pageRange": "110–119",
+      "deep": {
+        "hook": "You can't measure the height of a mountain without agreeing on sea level = 0 m; in electrochemistry, the Standard Hydrogen Electrode (SHE, E^{0} = 0.00 V) is our universal 'sea level' for ranking every metal's pull on electrons. Using that ranking, engineers build rechargeable lead-acid car batteries (where recharging simply reverses the discharge chemistry) and spacecraft H_{2}-O_{2} fuel cells that turn hydrogen gas straight into electricity and pure drinking water!",
+        "aha": "SHE (0.00 V) anchors the electrochemical series, lead accumulators store reversible redox energy, and H_{2}-O_{2} fuel cells deliver clean ~70% efficiency with only H_{2}O as exhaust.",
+        "example": {
+          "prompt": "Write the anode, cathode, and overall reactions of the H_{2}-O_{2} fuel cell in hot aqueous KOH and compute its standard EMF.",
+          "steps": [
+            {
+              "math": "Anode (-): 2 H_{2}(g) + 4 OH^{-}(aq) -> 4 H_{2}O(l) + 4 e^{-}",
+              "why": "Hydrogen gas is oxidized at the porous carbon anode in alkaline KOH medium, releasing 4 electrons."
+            },
+            {
+              "math": "Cathode (+): O_{2}(g) + 2 H_{2}O(l) + 4 e^{-} -> 4 OH^{-}(aq)",
+              "why": "Oxygen gas accepts those 4 electrons at the cathode, regenerating the OH^{-} ions consumed at the anode."
+            },
+            {
+              "math": "Net: 2 H_{2}(g) + O_{2}(g) -> 2 H_{2}O(l),   E_{cell}^{0} = 0.40 - (-0.83) = +1.23 V",
+              "why": "KOH ions cancel completely; unlike thermal power plants, direct electrochemical conversion reaches ~70% efficiency with zero pollution."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A fuel cell is just a regular battery that eventually runs out and must be recharged from a wall socket.",
+          "reality": "A fuel cell NEVER goes dead as long as H_{2} and O_{2} fuel gases are continuously supplied! Also remember: in a lead storage battery during DISCHARGE, H_{2}SO_{4} is consumed and its density drops."
+        },
+        "check": {
+          "q": "In the electrochemical series, a species with a MORE POSITIVE standard reduction potential E_{red}^{0} is a:",
+          "opts": [
+            "Stronger reducing agent (easily oxidized)",
+            "Stronger oxidizing agent (easily reduced)",
+            "Poor conductor of electricity"
+          ],
+          "ans": 1,
+          "why": "High positive E_{red}^{0} (like F_{2} at +2.87 V) means strong tendency to gain electrons (be reduced), making it a powerful oxidizing agent."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Standard vs Non-Standard Cell EMF Explorer",
+          "params": {
+            "preset": "daniell",
+            "zn": 1,
+            "cu": 1
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c5-fuelcell.svg",
+          "ref": "Balbharati Chem Ch 5 · Fig 5.12",
+          "caption": "H₂–O₂ fuel cell with porous carbon electrodes, hot aqueous KOH electrolyte, and clean H₂O product.",
+          "hotspots": [
+            {
+              "x": 24,
+              "y": 54,
+              "label": "Anode (−) H₂ Oxidation",
+              "note": "2H₂(g) + 4OH⁻(aq) → 4H₂O(l) + 4e⁻ at porous carbon catalyst."
+            },
+            {
+              "x": 50,
+              "y": 54,
+              "label": "Hot aq. KOH Electrolyte",
+              "note": "Conducts OH⁻ ions from cathode to anode while separating H₂ and O₂ gases."
+            },
+            {
+              "x": 76,
+              "y": 54,
+              "label": "Cathode (+) O₂ Reduction",
+              "note": "O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq); overall E° = 1.23 V, ~70% efficiency."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

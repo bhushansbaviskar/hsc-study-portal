@@ -24,7 +24,77 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1FY9wxRQ6qdIJ2UvW9AjB5JfAFspiEdXY/view",
-      "pageRange": "112–124"
+      "pageRange": "112–124",
+      "deep": {
+        "hook": "Imagine two laser beams crossing at the origin (0, 0). Instead of writing two separate equations y − m_{1}x = 0 and y − m_{2}x = 0, multiplying them together fuses both lasers into one neat homogeneous equation ax^{2} + 2hxy + by^{2} = 0 — and you can read their slopes and the exact angle between them without ever factoring it!",
+        "aha": "A homogeneous equation ax^{2} + 2hxy + by^{2} = 0 (with h^{2} ≥ ab) encodes two lines through the origin whose slopes obey m_{1} + m_{2} = −2h/b and m_{1}m_{2} = a/b.",
+        "example": {
+          "prompt": "Find the acute angle between the pair of lines represented by 3x^{2} − 4√3 xy + 3y^{2} = 0.",
+          "steps": [
+            {
+              "math": "Compare with ax^{2} + 2hxy + by^{2} = 0  =>  a = 3,  2h = −4√3 (h = −2√3),  b = 3",
+              "why": "Remember the middle term is 2hxy, so h is HALF the coefficient of xy."
+            },
+            {
+              "math": "tan θ = |2√(h^{2} − ab) / (a + b)| = |2√(12 − 9) / (3 + 3)|",
+              "why": "Substitute a, h, b into the acute-angle formula; check h^{2} − ab = 3 > 0 so lines are real and distinct."
+            },
+            {
+              "math": "tan θ = 2√3 / 6 = 1/√3  =>  θ = 30° (or π/6)",
+              "why": "Since tan 30° = 1/√3, the acute angle between the two lines is 30°."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Taking h equal to the full coefficient of xy instead of half of it.",
+          "reality": "The standard form has 2hxy! Forgetting to divide the xy-coefficient by 2 is the #1 error in Chapter 4 board problems."
+        },
+        "check": {
+          "q": "When are the two lines represented by ax^{2} + 2hxy + by^{2} = 0 perpendicular to each other?",
+          "opts": [
+            "h^{2} = ab",
+            "a + b = 0",
+            "h = 0"
+          ],
+          "ans": 1,
+          "why": "Lines are perpendicular when m_{1}m_{2} = −1, i.e., a/b = −1, which gives a + b = 0 (making tan θ undefined, θ = 90°)."
+        },
+        "lab": {
+          "type": "maths_vec_lpp",
+          "title": "Angle Between Two Rays Through the Origin",
+          "params": {
+            "preset": "vectors",
+            "th": 45,
+            "la": 3.5,
+            "lb": 3
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m1-pair-lines.svg",
+          "ref": "Balbharati Maths I Ch 4 · §4.3",
+          "caption": "Homogeneous second-degree equation ax² + 2hxy + by² = 0 representing two lines through origin with acute angle θ.",
+          "hotspots": [
+            {
+              "x": 31,
+              "y": 72,
+              "label": "Origin Intersection O",
+              "note": "Every homogeneous equation of degree 2 represents a pair of lines through (0, 0) if h² ≥ ab."
+            },
+            {
+              "x": 42,
+              "y": 56,
+              "label": "Acute Angle θ",
+              "note": "tan θ = |2√(h² − ab) / (a + b)|; lines are perpendicular iff a + b = 0."
+            },
+            {
+              "x": 80,
+              "y": 46,
+              "label": "Sum & Product of Slopes",
+              "note": "m₁ + m₂ = −2h/b and m₁m₂ = a/b directly give angle and bisector relations."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +106,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1RND33jhBwT_9edkG8rXan9-668izaxFm/view",
-      "pageRange": "124–132"
+      "pageRange": "124–132",
+      "deep": {
+        "hook": "What if those two crossing laser beams meet somewhere AWAY from the origin, like at (2, −1)? Shifting the intersection adds linear terms (2gx + 2fy) and a constant c. Not every general quadratic equation splits into two straight lines (it could be a circle or parabola!) — the determinant test Δ = 0 is the exact metal-detector that tells you it splits cleanly into two lines.",
+        "aha": "The general equation ax^{2} + 2hxy + by^{2} + 2gx + 2fy + c = 0 represents a pair of lines if Δ = abc + 2fgh − af^{2} − bg^{2} − ch^{2} = 0 and h^{2} ≥ ab.",
+        "example": {
+          "prompt": "Find k if 2x^{2} + 5xy + 2y^{2} + 4x + 5y + k = 0 represents a pair of straight lines.",
+          "steps": [
+            {
+              "math": "a = 2, h = 5/2, b = 2, g = 2, f = 5/2, c = k",
+              "why": "Extract a, b, c directly and take HALF of the coefficients of xy, x, and y for h, g, f."
+            },
+            {
+              "math": "Δ = abc + 2fgh − af^{2} − bg^{2} − ch^{2} = 0  =>  4k + 25 − 25/2 − 8 − (25/4)k = 0",
+              "why": "A pair of straight lines requires the 3×3 symmetric determinant Δ to vanish."
+            },
+            {
+              "math": "−(9/4)k + 9/2 = 0  =>  k = 2",
+              "why": "Solve the linear equation for k; also note h^{2} − ab = 25/4 − 4 > 0 confirms real lines."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Checking only Δ = 0 is enough, or forgetting that the angle between the lines still depends only on a, h, b.",
+          "reality": "The linear terms 2gx + 2fy + c only shift the intersection point — the angle formula tan θ = |2√(h^{2} − ab)/(a + b)| and perpendicular condition a + b = 0 remain completely unchanged!"
+        },
+        "check": {
+          "q": "If ax^{2} + 2hxy + by^{2} + 2gx + 2fy + c = 0 represents a pair of perpendicular lines, which condition must hold?",
+          "opts": [
+            "a + b = 0 (along with Δ = 0)",
+            "g + f = 0",
+            "c = 0"
+          ],
+          "ans": 0,
+          "why": "Shifting two lines without rotating them preserves the angle between them, so perpendicularity still requires a + b = 0."
+        }
+      }
     }
   ],
   "formulas": [

@@ -24,7 +24,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1NRsgAhfR7yH22lIfNcvvZMmTo590tRky/view",
-      "pageRange": "288–291"
+      "pageRange": "288–291",
+      "deep": {
+        "hook": "Look at the wall socket in your room: it says '230 V AC, 50 Hz', which means the voltage flips direction 100 times every second, spending equal time positive and negative! Its plain full-cycle average is zero, yet your kettle still boils water because heat depends on I² — so engineers measure AC by its 'effective' DC-equivalent heating value called RMS.",
+        "aha": "RMS value (E_rms = E_0/√2 ≈ 0.707 E_0) is the steady DC voltage that produces the exact same heat per second as the oscillating AC wave.",
+        "example": {
+          "prompt": "An Indian household AC supply has an RMS voltage of E_rms = 220 V at frequency f = 50 Hz. Find its peak voltage E_0, angular frequency ω, and average voltage over one positive half-cycle.",
+          "steps": [
+            {
+              "math": "E_{0} = √(2)  E_{rms} = 1.414 × 220 ≈ 311.1 V",
+              "why": "Peak voltage is √2 times larger than RMS — that is why 220 V AC insulation must actually survive swings up to ±311 V!"
+            },
+            {
+              "math": "ω = 2π f = 2 × 3.142 × 50 = 314.2 rad/s",
+              "why": "Angular frequency converts cycles per second (Hz) into radians per second for the sine wave e = E_0 sin(ωt)."
+            },
+            {
+              "math": "E_{avg} = (2 E_{0}) / π = (2 × 311.1) / 3.142 ≈ 198.0 V",
+              "why": "Over a positive half-cycle, the average height of a sine wave is 2/π ≈ 0.637 of the peak, slightly below the RMS value."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think 230 V AC never exceeds 230 V, or confuse half-cycle average (0.637 E_0) with RMS (0.707 E_0).",
+          "reality": "AC voltmeters and ammeters ALWAYS display RMS values; the actual peak is 1.414× higher (325 V for 230 V mains), which makes 230 V AC more dangerous than 230 V DC!"
+        },
+        "check": {
+          "q": "Why is the average value of a sinusoidal AC current over one complete cycle equal to zero, even though an electric heater still gets hot?",
+          "opts": [
+            "Positive and negative half-cycles cancel in I, but heating power I²R is always positive",
+            "The current only flows during the positive half-cycle",
+            "Heaters automatically convert AC into DC inside the nichrome wire"
+          ],
+          "ans": 0,
+          "why": "Reversing current direction does not cool a resistor — electrons bumping back and forth still generate heat proportional to I² every half-cycle."
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +72,87 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1y6tvZYbkWOX0-X6ngR02sX1eiI7OueAL/view",
-      "pageRange": "291–298"
+      "pageRange": "291–298",
+      "deep": {
+        "hook": "Imagine three teammates pulling a cart to a musical beat: the resistor pulls right on the beat (in phase), the inductor reacts sluggishly behind the beat (current lags voltage by 90°), and the capacitor jumps ahead of the beat (current leads voltage by 90°). Because their voltages peak at different instants, you cannot simply add V_R + V_L + V_C — you add them like perpendicular arrows (phasors)!",
+        "aha": "In a series LCR circuit, inductor and capacitor oppose each other along the vertical phasor axis, giving total impedance Z = √[R² + (X_L − X_C)²] and phase angle tan φ = (X_L − X_C)/R.",
+        "example": {
+          "prompt": "A series LCR circuit has R = 6 Ω, inductive reactance X_L = 14 Ω, and capacitive reactance X_C = 6 Ω connected to a 200 V AC source. Find the impedance Z, phase angle φ, and RMS current I_rms.",
+          "steps": [
+            {
+              "math": "X_{L} - X_{C} = 14 - 6 = 8 Ω",
+              "why": "Inductive and capacitive voltages are 180° out of phase, so their reactances subtract directly to leave net inductive reactance."
+            },
+            {
+              "math": "Z = √(R^{2} + (X_{L} - X_{C})^{2}) = √(6^{2} + 8^{2}) = √(100) = 10 Ω",
+              "why": "Since resistive voltage and net reactive voltage are 90° apart on the phasor diagram, Pythagoras' theorem gives the total impedance Z."
+            },
+            {
+              "math": "I_{rms} = E_{rms} / Z = 200 / 10 = 20 A,  tanφ = 8 / 6 ⇒ φ ≈ 53.1^{°}",
+              "why": "Ohm's law for AC uses Z in place of R, and since X_L > X_C, the supply voltage leads the current by 53.1°."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students add voltages arithmetically (V = V_R + V_L + V_C) and wonder how V_L alone can exceed the 200 V supply!",
+          "reality": "V_L and V_C point in opposite directions on the phasor diagram and partially cancel each other, so V = √[V_R² + (V_L − V_C)²]. Draw the phasor triangle in MSBSHSE board exams to guarantee full credit!"
+        },
+        "check": {
+          "q": "As the AC frequency f is increased, how do inductive reactance X_L and capacitive reactance X_C behave?",
+          "opts": [
+            "X_L increases linearly with f, while X_C decreases inversely with f",
+            "Both X_L and X_C increase with frequency f",
+            "Both X_L and X_C stay constant like ordinary resistance R"
+          ],
+          "ans": 0,
+          "why": "Since X_L = 2πfL and X_C = 1/(2πfC), faster oscillations are blocked more strongly by an inductor but pass more easily through a capacitor."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "ac_rlc",
+          "title": "Series LCR Impedance & Frequency Explorer",
+          "params": {
+            "preset": "ac_rlc"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p13-rlc-phasor.svg",
+          "ref": "Balbharati Physics Ch. 13, Fig. 13.10",
+          "caption": "Series LCR AC circuit voltage phasor diagram and corresponding impedance triangle.",
+          "hotspots": [
+            {
+              "x": 39,
+              "y": 58,
+              "label": "Resistive voltage (V_R) & current I",
+              "note": "In phase with each other along the reference horizontal axis."
+            },
+            {
+              "x": 19,
+              "y": 33,
+              "label": "Net reactive voltage (V_L − V_C)",
+              "note": "V_L leads I by 90° and V_C lags I by 90°; their vector difference is perpendicular to V_R."
+            },
+            {
+              "x": 33,
+              "y": 43,
+              "label": "Resultant supply voltage (V)",
+              "note": "Vector sum V = √[V_R² + (V_L − V_C)²] leading current by phase angle φ."
+            },
+            {
+              "x": 76,
+              "y": 49,
+              "label": "Impedance (Z)",
+              "note": "Total opposition Z = √[R² + (X_L − X_C)²]; reaches minimum Z = R at resonance (X_L = X_C)."
+            },
+            {
+              "x": 67,
+              "y": 64,
+              "label": "Phase angle (φ)",
+              "note": "tan φ = (X_L − X_C)/R and power factor cos φ = R / Z."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -50,7 +165,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1XXFA7Z9wW-hOkgJYgq5F6LU6FIEppXjI/view",
-      "pageRange": "298–300"
+      "pageRange": "298–300",
+      "deep": {
+        "hook": "Picture pushing a child on a playground swing: if you push in sync with the swing, you add real energy; if you push sideways against the ropes at 90°, you sweat hard yet do zero useful work! In an AC circuit, only the in-phase component of current delivers real power to the load, while pure inductors and capacitors just borrow energy for a quarter-cycle and hand it straight back.",
+        "aha": "True average AC power is P_avg = E_rms I_rms cos φ, where power factor cos φ = R/Z drops to zero in a pure inductor or capacitor ('wattless current').",
+        "example": {
+          "prompt": "An AC circuit draws I_rms = 5 A from a 220 V supply with impedance Z = 44 Ω and resistance R = 22 Ω. Calculate the power factor cos φ and true average power consumed.",
+          "steps": [
+            {
+              "math": "cosφ = R / Z = 22 / 44 = 0.5",
+              "why": "From the impedance triangle, the power factor equals the ratio of true resistance R to total impedance Z."
+            },
+            {
+              "math": "P_{app} = E_{rms} I_{rms} = 220 × 5 = 1100 VA",
+              "why": "Multiplying voltage and current gives the apparent power, which overestimates real energy usage whenever voltage and current are out of phase."
+            },
+            {
+              "math": "P_{avg} = E_{rms} I_{rms} cosφ = 1100 × 0.5 = 550 W",
+              "why": "Only half of the apparent power actually turns into heat or mechanical work; the other half merely sloshes back and forth in the reactive elements."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students compute AC power as P = E_rms × I_rms for every circuit, forgetting the power factor cos φ.",
+          "reality": "P = E_rms I_rms works ONLY for a pure resistor or at series resonance (where cos φ = 1). In a pure L or C, φ = ±90° so cos φ = 0 and average power is strictly ZERO!"
+        },
+        "check": {
+          "q": "In an ideal LC tank circuit with zero resistance, what happens to the total energy as charge oscillates between the capacitor and inductor?",
+          "opts": [
+            "It trades continuously between electric field energy (½CV²) and magnetic field energy (½LI²) without loss",
+            "It disappears completely after the first quarter-cycle",
+            "It doubles every cycle due to self-induction"
+          ],
+          "ans": 0,
+          "why": "Just like a frictionless pendulum swapping potential and kinetic energy, an ideal LC circuit bounces energy endlessly between C and L with zero heat loss."
+        }
+      }
     },
     {
       "id": "s04",
@@ -64,7 +214,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1XAZpV6D8EJLQB2ShPhzRwQkkkRhZxcLj/view",
-      "pageRange": "300–305"
+      "pageRange": "300–305",
+      "deep": {
+        "hook": "When you twist the tuning dial on an FM radio to 98.3 MHz, hundreds of radio stations are hitting the antenna at once — yet you hear only one crystal-clear channel! Inside the radio is a series LCR circuit whose natural resonant frequency matches 98.3 MHz so that X_L cancels X_C completely, letting that single station's current surge to a huge peak.",
+        "aha": "At series resonance (X_L = X_C), impedance shrinks to its minimum Z = R at f_r = 1/(2π√(LC)), and a high Q-factor (Q = ω_r L/R) makes the tuning peak razor-sharp.",
+        "example": {
+          "prompt": "A radio tuning LCR circuit has L = 1 mH, C = 10 pF, and R = 5 Ω. Find its resonant frequency f_r and quality factor Q.",
+          "steps": [
+            {
+              "math": "f_{r} = 1 / (2π√(L C)) = 1 / (2 × 3.142 × √(10^{-3} × 10^{-11}))",
+              "why": "Resonance occurs when 2πf_r L = 1/(2πf_r C), so first plug L and C in SI units (Henries and Farads)."
+            },
+            {
+              "math": "f_{r} = 1 / (6.284 × 10^{-7}) ≈ 1.59 × 10^{6} Hz = 1.59 MHz",
+              "why": "At 1.59 MHz the inductive and capacitive reactances cancel out completely, allowing maximum current for that broadcast frequency."
+            },
+            {
+              "math": "Q = 1 / R√(L / C) = 1 / 5√((10^{-3}) / (10^{-11})) = 10^{4} / 5 = 2000",
+              "why": "A high Q-factor of 2000 means the resonance peak is very narrow and selective, cleanly separating nearby radio stations."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think increasing resistance R shifts the resonant frequency f_r, or that a choke coil limits AC current by wasting heat like a resistor.",
+          "reality": "Resonant frequency f_r = 1/(2π√(LC)) does NOT depend on R — raising R only flattens the peak (lowers Q). A choke coil limits AC current using high inductive reactance X_L with minimal R, so cos φ ≈ 0 and almost no power is wasted!"
+        },
+        "check": {
+          "q": "How does lowering the resistance R in a series LCR circuit affect its resonance curve?",
+          "opts": [
+            "The peak current becomes taller and narrower (higher Q-factor) at the same f_r",
+            "The resonant frequency f_r shifts to a higher value",
+            "The peak current drops and becomes flatter"
+          ],
+          "ans": 0,
+          "why": "Since I_max = E_rms/R and Q = ω_r L/R, smaller R boosts the peak height and sharpens selectivity while keeping f_r = 1/(2π√(LC)) fixed."
+        },
+        "lab": {
+          "type": "circuit_em",
+          "preset": "ac_rlc",
+          "title": "Tune to Series Resonance & Test Q-Factor",
+          "params": {
+            "preset": "ac_rlc"
+          }
+        }
+      }
     }
   ],
   "formulas": [

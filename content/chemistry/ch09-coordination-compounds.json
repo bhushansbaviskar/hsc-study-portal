@@ -24,7 +24,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1e8fqWPe7wDs4KPJCO8z47JmFVpTG-9kS/view",
-      "pageRange": "192–199"
+      "pageRange": "192–199",
+      "deep": {
+        "hook": "Picture a metal ion at the centre of a circle with ligands holding onto it like hands: water or NH_{3} grabs with one hand (monodentate), ethylenediamine grabs with two hands like a crab claw (bidentate chelate), and EDTA^{4-} wraps around with six hands at once (hexadentate)! Alfred Werner realized a metal has two distinct roles: its primary valency (charge/oxidation state, satisfied by free counter-ions) and its secondary valency (coordination number, fixed in 3D geometry inside the square brackets).",
+        "aha": "Inside [M(L)_{n}], ligands donate lone pairs to satisfy the directional secondary valency (CN), while IUPAC names the cation first, ligands alphabetically, then metal(oxidation state).",
+        "example": {
+          "prompt": "Write the IUPAC name and determine the coordination number and oxidation state of Co in [Co(NH_{3})_{5}Cl]Cl_{2}.",
+          "steps": [
+            {
+              "math": "Oxidation state: x + 5(0) + 1(-1) = +2  =>  x = +3  (Co^{III})",
+              "why": "Two outer Cl^{-} counter-ions mean the complex cation carries a +2 charge; neutral NH_{3} contributes 0 and inner Cl^{-} contributes -1."
+            },
+            {
+              "math": "Coordination number = 5 (NH_{3}) + 1 (Cl^{-}) = 6",
+              "why": "All six monodentate ligands inside the square brackets donate one lone pair each directly to cobalt."
+            },
+            {
+              "math": "IUPAC name: Pentaamminechloridocobalt(III) chloride",
+              "why": "List ligands alphabetically ignoring multiplier prefixes ('ammine' before 'chlorido'), then metal with Roman numeral (III), then counter-anion."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Alphabetize ligands using prefixes like 'di-', 'tri-', 'penta-' (putting 'pentaammine' after 'chlorido'), or use '-ate' for cationic complexes.",
+          "reality": "IGNORE 'di/tri/tetra/penta' when alphabetizing! 'ammine' (a) comes before 'chlorido' (c). And add '-ate' to the metal name (e.g., ferrate, cobaltate) ONLY when the coordination sphere itself is an ANION!"
+        },
+        "check": {
+          "q": "How many donor atoms does one EDTA^{4-} (ethylenediaminetetraacetate) ligand use to bind a central metal ion?",
+          "opts": [
+            "2 (bidentate)",
+            "4 (tetradentate)",
+            "6 (hexadentate: 2 N and 4 O atoms)"
+          ],
+          "ans": 2,
+          "why": "EDTA^{4-} wraps around a metal ion using 2 nitrogen lone pairs and 4 carboxylate oxygen lone pairs—6 donor sites in total."
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +72,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/11t-5bur9ejds1M-UjHwMC0Z6TJFdTuGi/view",
-      "pageRange": "199–202"
+      "pageRange": "199–202",
+      "deep": {
+        "hook": "Just as main-group atoms try to reach a noble-gas octet, Sidgwick noticed many metal complexes collect ligand electrons until their Effective Atomic Number (EAN) matches the next noble gas (36 Kr, 54 Xe, 86 Rn). Meanwhile, swapping a ligand inside the square brackets with a counter-ion outside is like trading a player on the field with a substitute on the bench—same team roster (molecular formula), completely different ions released in water (ionization isomerism)!",
+        "aha": "EAN = Z - X + Y tracks total electrons around the metal (often 36, 54, or 86), while structural and stereoisomers keep the same formula but differ in connectivity or 3D ligand arrangement.",
+        "example": {
+          "prompt": "Calculate the EAN of Fe (Z = 26) in K_{4}[Fe(CN)_{6}] and identify the isomerism between [Co(NH_{3})_{5}Br]SO_{4} and [Co(NH_{3})_{5}SO_{4}]Br.",
+          "steps": [
+            {
+              "math": "In K_{4}[Fe(CN)_{6}]: Fe oxidation state = +2  =>  X = 2 electrons lost",
+              "why": "Four K^{+} ions give the complex anion a -4 charge; with six CN^{-} (-6), Fe must be +2."
+            },
+            {
+              "math": "Y = 2 x CN = 2 x 6 = 12;   EAN = Z - X + Y = 26 - 2 + 12 = 36 (Krypton)",
+              "why": "Six monodentate CN^{-} ligands donate 2 electrons each (12 total), bringing Fe to Krypton's noble-gas count of 36."
+            },
+            {
+              "math": "[Co(NH_{3})_{5}Br]SO_{4} (gives white BaSO_{4} ppt) vs [Co(NH_{3})_{5}SO_{4}]Br (gives pale-yellow AgBr ppt) = Ionization isomers",
+              "why": "Swapping Br^{-} and SO_{4}^{2-} across the coordination bracket yields different free counter-ions in aqueous solution."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to multiply coordination number by 2 when computing Y in EAN = Z - X + Y.",
+          "reality": "Each coordinate bond donates a PAIR of electrons (2 e^{-}), so Y = 2 × (Coordination Number)! Also watch bidentate ligands like 'en': [Co(en)_{3}]^{3+} has CN = 6, so Y = 12, not 6."
+        },
+        "check": {
+          "q": "Which type of isomerism is exhibited by the pair [Co(NH_{3})_{5}(NO_{2})]Cl_{2} and [Co(NH_{3})_{5}(ONO)]Cl_{2}?",
+          "opts": [
+            "Ionization isomerism",
+            "Linkage isomerism",
+            "Coordination isomerism"
+          ],
+          "ans": 1,
+          "why": "NO_{2}^{-} is an ambidentate ligand that can bind either through N (nitro) or through O (nitrito), producing linkage isomers."
+        }
+      }
     },
     {
       "id": "s03",
@@ -50,7 +120,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1veIJ9Sl08DQgTUEUOli2SB1fB1bGzsS5/view",
-      "pageRange": "202–209"
+      "pageRange": "202–209",
+      "deep": {
+        "hook": "Imagine five identical d-orbital rooms on the same floor of a hotel. When six negatively charged ligands walk straight down the x, y, and z hallways (octahedral field), the two rooms facing the hallway (e_{g}: d_{x^{2}-y^{2}}, d_{z^{2}}) get pushed way up in energy by repulsion, while the three rooms tucked between hallways (t_{2g}: d_{xy}, d_{yz}, d_{xz}) drop comfortably lower! Whether electrons crowd into the cheaper downstairs rooms (strong-field, low-spin) or spread upstairs (weak-field, high-spin) depends on whether the staircase gap Delta_{0} is bigger or smaller than the pairing penalty P.",
+        "aha": "In an octahedral crystal field, d-orbitals split into lower t_{2g} (-0.4 Delta_{0}) and upper e_{g} (+0.6 Delta_{0}); strong ligands (Delta_{0} > P) force low-spin pairing while weak ligands (Delta_{0} < P) give high-spin complexes.",
+        "example": {
+          "prompt": "Compare hybridization, geometry, and magnetism of [Ni(CN)_{4}]^{2-} vs [NiCl_{4}]^{2-} (Ni: Z = 28).",
+          "steps": [
+            {
+              "math": "Ni^{2+} = [Ar] 3d^{8} (initially 2 unpaired electrons in 3d)",
+              "why": "In both complexes, nickel is in the +2 oxidation state with eight 3d electrons."
+            },
+            {
+              "math": "[Ni(CN)_{4}]^{2-}: strong CN^{-} pairs all 8 d-e^{-} -> 1 empty 3d orbital -> dsp^{2} -> Square planar, diamagnetic (0 unpaired)",
+              "why": "Strong-field CN^{-} forces pairing, freeing one 3d orbital to hybridize with 4s and two 4p orbitals."
+            },
+            {
+              "math": "[NiCl_{4}]^{2-}: weak Cl^{-} cannot pair d-e^{-} -> uses 4s + three 4p -> sp^{3} -> Tetrahedral, paramagnetic (2 unpaired, mu = 2.83 BM)",
+              "why": "Weak-field Cl^{-} leaves the two 3d electrons unpaired, giving tetrahedral geometry and paramagnetism."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "All 4-coordinate complexes are tetrahedral, or t_{2g} is higher in energy than e_{g} in an octahedral field.",
+          "reality": "In an OCTAHEDRAL field, e_{g} is HIGHER (+0.6 Delta_{0}) and t_{2g} is LOWER (-0.4 Delta_{0})! (It flips only in tetrahedral fields, where Delta_{t} = (4/9) Delta_{0}.) And 4-coordinate d^{8} strong-field complexes like [Ni(CN)_{4}]^{2-} are SQUARE PLANAR."
+        },
+        "check": {
+          "q": "For a d^{6} octahedral complex with a strong-field ligand like CN^{-} (Delta_{0} > P), what is its electronic configuration and magnetic nature?",
+          "opts": [
+            "t_{2g}^{4} e_{g}^{2}, strongly paramagnetic (4 unpaired e^{-})",
+            "t_{2g}^{6} e_{g}^{0}, diamagnetic (0 unpaired e^{-})",
+            "t_{2g}^{3} e_{g}^{3}, paramagnetic (6 unpaired e^{-})"
+          ],
+          "ans": 1,
+          "why": "When Delta_{0} > P, all 6 electrons pair up inside the lower three t_{2g} orbitals (t_{2g}^{6} e_{g}^{0}), leaving zero unpaired electrons (diamagnetic)."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Octahedral CFT Splitting & Spin Lab",
+          "params": {
+            "preset": "cft",
+            "d": "6",
+            "field": "strong"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c9-cft.svg",
+          "ref": "Balbharati Chem Ch 9 · Fig 9.6",
+          "caption": "Octahedral crystal field splitting of five degenerate d-orbitals into t_2g and e_g sets.",
+          "hotspots": [
+            {
+              "x": 21,
+              "y": 50,
+              "label": "Degenerate d-Orbitals",
+              "note": "All five d-orbitals have equal energy in a free metal ion or spherical field."
+            },
+            {
+              "x": 66,
+              "y": 25,
+              "label": "e_g Set (+0.6 Δ_o)",
+              "note": "d_(x²−y²) and d_(z²) point directly along ligand axes and experience greater repulsion."
+            },
+            {
+              "x": 66,
+              "y": 69,
+              "label": "t_2g Set (−0.4 Δ_o)",
+              "note": "d_xy, d_yz, d_xz lie between axes and are stabilized below the barycentre."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

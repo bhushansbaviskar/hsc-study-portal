@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1zZDRGjDw3ZflOkCKu0PqutVpjgcNnGJs/view",
-      "pageRange": "324–330"
+      "pageRange": "324–330",
+      "deep": {
+        "hook": "Imagine a staircase where you are allowed to stand ONLY on Step 1, Step 2, or Step 3 — never hovering in mid-air between steps! Classical physics predicted electrons circling a nucleus should lose energy and crash into the centre in a nanosecond, but Niels Bohr saved the atom by declaring that electrons only occupy discrete 'energy steps' called stationary orbits.",
+        "aha": "Bohr quantized angular momentum to L = nh/(2π), locking hydrogen electrons into discrete radii r_n = 0.529 n² Å and energies E_n = −13.6/n² eV, with photons emitted or absorbed only during jumps (hν = E_i − E_f).",
+        "example": {
+          "prompt": "Calculate the radius, orbital energy, and binding (ionization) energy of an electron in the n = 2 excited state of a hydrogen atom (r_1 = 0.529 Å, E_1 = −13.6 eV).",
+          "steps": [
+            {
+              "math": "r_{n} = r_{1} n^{2} ⇒ r_{2} = 0.529 × 2^{2} = 2.116 Å",
+              "why": "In Bohr's model, orbit radius grows as the square of the principal quantum number n, so the 2nd orbit is 4 times wider than the 1st."
+            },
+            {
+              "math": "E_{n} = -13.6 / n^{2} eV ⇒ E_{2} = -13.6 / 2^{2} = -3.4 eV",
+              "why": "Total energy is negative (bound state) and scales inversely as n², becoming closer to zero as the electron moves farther out."
+            },
+            {
+              "math": "E_{ion} = E_{∞} - E_{2} = 0 - (-3.4) = +3.4 eV",
+              "why": "To free the electron completely (reach n = ∞ where E = 0), we must supply +3.4 eV of positive energy."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students forget the minus sign in E_n = −13.6/n² eV, or think higher n means lower energy because 13.6/n² gets smaller.",
+          "reality": "Because E_n is NEGATIVE, −3.4 eV (n = 2) is HIGHER than −13.6 eV (n = 1)! Also remember: speed decreases as v_n ∝ 1/n while radius grows as r_n ∝ n²."
+        },
+        "check": {
+          "q": "When an electron in a hydrogen atom jumps from orbit n = 3 down to n = 1, how does its orbital speed v and total energy E change?",
+          "opts": [
+            "Speed increases (3× faster), while total energy decreases (more negative, releasing a photon)",
+            "Both speed and total energy increase",
+            "Speed decreases while total energy stays constant"
+          ],
+          "ans": 0,
+          "why": "Closer to the nucleus, Coulomb attraction is much stronger so v_n ∝ 1/n triples, while total energy drops from −1.51 eV to −13.6 eV, emitting a 12.09 eV UV photon."
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "bohr",
+          "title": "Bohr Hydrogen Orbit & Energy Jump Simulator",
+          "params": {
+            "preset": "bohr"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +81,87 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1-HLEUWKhEBqX72ta_kzFLn8jBLR1q-7V/view",
-      "pageRange": "330–333"
+      "pageRange": "330–333",
+      "deep": {
+        "hook": "Every element glows with its own glowing 'barcode' of razor-sharp coloured lines — that is how astronomers know what distant stars are made of without ever visiting them! Why only specific colours? Because de Broglie showed an electron orbit must fit an exact whole number of standing waves around its loop (2πr_n = nλ), just like a guitar string only plays specific harmonics!",
+        "aha": "Electron jumps between quantized orbits emit discrete spectral barcodes obeying Rydberg's formula 1/λ = R(1/n_f² − 1/n_i²), sorted into Lyman (UV, n_f = 1), Balmer (Visible, n_f = 2), and Paschen (IR, n_f = 3).",
+        "example": {
+          "prompt": "Calculate the wavelength of the first spectral line (H-α, red line) of the Balmer series in hydrogen, using R = 1.097 × 10⁷ m⁻¹.",
+          "steps": [
+            {
+              "math": "n_{f} = 2,  n_{i} = 3",
+              "why": "All Balmer lines end at n_f = 2; the first (longest-wavelength) line comes from the smallest jump just above it, n_i = 3 → 2."
+            },
+            {
+              "math": "1 / λ = R(1 / 2^{2} - 1 / 3^{2}) = 1.097 × 10^{7}(1 / 4 - 1 / 9) = 1.097 × 10^{7} × 5 / 36",
+              "why": "Substitute n_f and n_i into Rydberg's formula to compute the wavenumber 1/λ in m⁻¹."
+            },
+            {
+              "math": "λ = 36 / (5 × 1.097 × 10^{7}) ≈ 6.563 × 10^{-7} m = 656.3 nm",
+              "why": "Taking the reciprocal gives 656.3 nm — the famous deep-red H-α line glowing in nebulae and hydrogen discharge tubes!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students forget to take the RECIPROCAL after computing 1/λ, or mix up series limit (n_i = ∞, shortest λ) with first line (n_i = n_f + 1, longest λ).",
+          "reality": "Always invert 1/λ at the end! Remember: biggest energy jump (n_i = ∞ → n_f) gives SHORTEST wavelength (series limit); smallest jump (n_f + 1 → n_f) gives LONGEST wavelength."
+        },
+        "check": {
+          "q": "Which spectral series of hydrogen lies in the visible region of the electromagnetic spectrum?",
+          "opts": [
+            "Balmer series (transitions ending at n_f = 2)",
+            "Lyman series (transitions ending at n_f = 1)",
+            "Paschen series (transitions ending at n_f = 3)"
+          ],
+          "ans": 0,
+          "why": "Lyman jumps to n = 1 release large UV energies (> 10.2 eV), Paschen jumps to n = 3 release small IR energies, and Balmer jumps to n = 2 hit the sweet spot of visible light!"
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "bohr",
+          "title": "Explore Lyman, Balmer & Paschen Spectral Lines",
+          "params": {
+            "preset": "bohr"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p15-bohr-levels.svg",
+          "ref": "Balbharati Physics Ch. 15, Fig. 15.5",
+          "caption": "Quantized energy levels of the Bohr hydrogen atom and transitions producing Lyman, Balmer, and Paschen series.",
+          "hotspots": [
+            {
+              "x": 50,
+              "y": 88,
+              "label": "Ground state (n = 1, −13.6 eV)",
+              "note": "Lowest energy orbit; ionization energy of hydrogen is +13.6 eV."
+            },
+            {
+              "x": 29,
+              "y": 69,
+              "label": "Lyman series (UV)",
+              "note": "Transitions from n ≥ 2 down to n = 1 emit high-energy ultraviolet photons."
+            },
+            {
+              "x": 54,
+              "y": 39,
+              "label": "Balmer series (Visible)",
+              "note": "Transitions from n ≥ 3 down to n = 2 produce the visible H-α, H-β, H-γ spectral lines."
+            },
+            {
+              "x": 73,
+              "y": 24,
+              "label": "Paschen series (IR)",
+              "note": "Transitions ending at n = 3 emit lower-energy infrared photons."
+            },
+            {
+              "x": 50,
+              "y": 11,
+              "label": "Ionization limit (n = ∞, 0 eV)",
+              "note": "Electron escapes the atom completely; levels obey E_n = −13.6 / n² eV."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +175,81 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1RpNwJs-iaUX0zruXGVAfguSChY99TERa/view",
-      "pageRange": "333–343"
+      "pageRange": "333–343",
+      "deep": {
+        "hook": "Imagine 1000 students flipping coins every minute, and anyone who flips 'tails' sits down: after 1 minute ~500 remain, after 2 minutes ~250, after 3 minutes ~125 — you can never tell which individual coin will land tails, yet the crowd shrinks by half like clockwork! Radioactive nuclei decay with that exact statistical clock, letting scientists date ancient fossils and power medical scans.",
+        "aha": "Radioactive decay obeys the exponential law N(t) = N_0 e^(−λt), cutting remaining nuclei in half every constant half-life T_½ = 0.693/λ, while nuclear stability comes from mass defect binding energy ΔE_b = Δm c².",
+        "example": {
+          "prompt": "A radioactive isotope has a half-life of T_½ = 10 hours. Find its decay constant λ, and calculate what fraction of the original sample remains undecayed after 30 hours.",
+          "steps": [
+            {
+              "math": "λ = 0.693 / (T_{1/2}) = 0.693 / 10 = 0.0693 hr^{-1}",
+              "why": "Decay constant λ is the probability of decay per unit time, linked to half-life by ln(2) ≈ 0.693."
+            },
+            {
+              "math": "n = t / (T_{1/2}) = 30 / 10 = 3 half-lives",
+              "why": "Counting how many half-lives fit into the elapsed time avoids messy exponentials whenever t is a clean multiple of T_½."
+            },
+            {
+              "math": "N / N_{0} = (1 / 2)^{n} = (1 / 2)^{3} = 1 / 8 = 12.5%",
+              "why": "Each 10-hour half-life halves what is left (100% → 50% → 25% → 12.5%), leaving 1/8 undecayed and 7/8 decayed."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students think that if 50% decays in 1 half-life, then 100% will decay in 2 half-lives!",
+          "reality": "After 2 half-lives, 25% STILL remains (half of the remaining half!). Also note in MSBSHSE numericals: check whether the question asks for fraction REMAINING (N/N_0) or fraction DECAYED (1 − N/N_0)."
+        },
+        "check": {
+          "q": "How does nuclear density compare between a tiny carbon nucleus (A = 12) and a huge uranium nucleus (A = 238)?",
+          "opts": [
+            "They have almost the exact same nuclear density because R = R₀ A^(1/3) makes volume ∝ A",
+            "Uranium is ~20 times denser than carbon",
+            "Carbon is denser because its nucleons are packed tighter"
+          ],
+          "ans": 0,
+          "why": "Since volume V = (4/3)πR³ = (4/3)πR₀³ A scales directly with mass number A, mass/volume cancels A completely — all nuclei share the same ~2.3 × 10¹⁷ kg/m³ density!"
+        },
+        "lab": {
+          "type": "quantum_logic",
+          "preset": "decay",
+          "title": "Radioactive Decay & Half-Life Simulator",
+          "params": {
+            "preset": "decay"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p15-decay-curve.svg",
+          "ref": "Balbharati Physics Ch. 15, Fig. 15.9",
+          "caption": "Exponential radioactive decay law N(t) = N₀ e^(−λt) highlighting successive half-lives.",
+          "hotspots": [
+            {
+              "x": 16,
+              "y": 18,
+              "label": "Initial nuclei (N₀)",
+              "note": "Number of undecayed radioactive parent nuclei present at t = 0."
+            },
+            {
+              "x": 36,
+              "y": 51,
+              "label": "First half-life (T₁/₂, N₀/2)",
+              "note": "50% of nuclei decay in T₁/₂ = ln(2)/λ ≈ 0.693/λ; independent of initial sample size."
+            },
+            {
+              "x": 55,
+              "y": 67,
+              "label": "Second half-life (2T₁/₂, N₀/4)",
+              "note": "Only 25% of original nuclei remain after two half-lives."
+            },
+            {
+              "x": 74,
+              "y": 75,
+              "label": "Third half-life (3T₁/₂, N₀/8)",
+              "note": "After n half-lives, N = N₀ / 2ⁿ; decay approaches zero asymptotically."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

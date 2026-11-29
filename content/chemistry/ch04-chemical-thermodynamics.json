@@ -78,7 +78,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1416FB36DYWyBjOQHJvACNpzMBNmwF7A-/view",
-      "pageRange": "63–68"
+      "pageRange": "63–68",
+      "deep": {
+        "hook": "Cut a hot cup of tea cleanly in half: each half has half the volume and half the mass (extensive properties depend on amount), yet both halves are still at the exact same 70 deg C temperature and same density (intensive properties don't care about size). And when a gas expands inside a car cylinder, it pushes the piston outward and spends its own energy—so IUPAC gives work done BY the system a minus sign: W = -P_{ext} Delta V.",
+        "aha": "Extensive properties scale with size while intensive ones do not, and IUPAC defines PV work as W = -P_{ext} Delta V (negative on expansion, positive on compression).",
+        "example": {
+          "prompt": "Two moles of an ideal gas expand from 5 dm^{3} to 15 dm^{3} against a constant external pressure of 2 bar. Calculate the work done in joules (1 dm^{3} bar = 100 J).",
+          "steps": [
+            {
+              "math": "Delta V = V_{2} - V_{1} = 15 - 5 = +10 dm^{3}",
+              "why": "Volume increases during expansion, so Delta V is positive."
+            },
+            {
+              "math": "W = -P_{ext} Delta V = -(2 bar)(10 dm^{3}) = -20 dm^{3} bar",
+              "why": "Apply the IUPAC PV-work formula; the minus sign shows the gas loses energy doing work on the surroundings."
+            },
+            {
+              "math": "W = -20 x 100 J = -2000 J = -2.0 kJ",
+              "why": "Convert dm^{3} bar to SI joules using 1 dm^{3} bar = 100 J (watch: 1 L atm = 101.3 J)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Mixing up Physics (W = +P Delta V) and Chemistry IUPAC (W = -P_{ext} Delta V) sign conventions.",
+          "reality": "In Chemistry (Balbharati IUPAC), think like a bank account of the SYSTEM: energy coming IN (+Q, +W compression) is POSITIVE; energy going OUT (-Q, -W expansion) is NEGATIVE!"
+        },
+        "check": {
+          "q": "When an ideal gas expands freely into a vacuum (P_{ext} = 0), how much PV work is done?",
+          "opts": [
+            "Maximum negative work",
+            "Zero (W = 0)",
+            "Positive work equal to nRT"
+          ],
+          "ans": 1,
+          "why": "Since W = -P_{ext} Delta V and P_{ext} = 0 in a vacuum, the gas pushes against nothing and does zero work."
+        }
+      }
     },
     {
       "id": "s02",
@@ -139,7 +174,67 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1XmeCO5vHkiATVbKYamv73r54z1PKN6Zk/view",
-      "pageRange": "68–72"
+      "pageRange": "68–72",
+      "deep": {
+        "hook": "Imagine lowering a heavy weight from a shelf: drop it suddenly in one step and you get a sloppy thud (irreversible work), but lower it gently grain-by-grain on a balanced pulley and you extract every last drop of useful work (reversible maximum work). By the First Law (Delta U = Q + W), energy is never created or destroyed—heat absorbed either raises internal energy or goes out as work.",
+        "aha": "Isothermal reversible expansion extracts maximum work W_{max} = -2.303 nRT log_{10}(V_{2}/V_{1}), while the First Law conserves energy as Delta U = Q + W.",
+        "example": {
+          "prompt": "Calculate the maximum work done when 2 moles of an ideal gas expand isothermally and reversibly from 10 dm^{3} to 20 dm^{3} at 300 K (R = 8.314 J K^{-1} mol^{-1}).",
+          "steps": [
+            {
+              "math": "W_{max} = -2.303 n R T log_{10}(V_{2} / V_{1})",
+              "why": "Use the isothermal reversible work formula because the expansion is slow and reversible at constant T."
+            },
+            {
+              "math": "W_{max} = -2.303 x 2 x 8.314 x 300 x log_{10}(20 / 10)",
+              "why": "Substitute n = 2, R = 8.314 J/K·mol, T = 300 K, and the volume ratio V_{2}/V_{1} = 2."
+            },
+            {
+              "math": "W_{max} = -11488.3 x 0.3010 = -3458 J = -3.46 kJ",
+              "why": "Since Delta U = 0 for an isothermal ideal gas process, the gas absorbs Q = +3.46 kJ of heat to perform this work."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Since Delta U = 0 in an isothermal expansion of an ideal gas, no heat is exchanged (Q = 0).",
+          "reality": "Delta U = 0 means Q = -W, NOT Q = 0! For a gas to expand without cooling down, it MUST absorb heat from the surroundings equal to the work it performs."
+        },
+        "check": {
+          "q": "For an ideal gas expanding from V_{1} to V_{2} at constant temperature, how does reversible work |W_{rev}| compare with irreversible work |W_{irrev}|?",
+          "opts": [
+            "|W_{rev}| > |W_{irrev}|",
+            "|W_{rev}| < |W_{irrev}|",
+            "|W_{rev}| = |W_{irrev}|"
+          ],
+          "ans": 0,
+          "why": "Reversible expansion keeps P_{ext} infinitesimally close to P_{gas} throughout, capturing the full area under the PV hyperbola rather than a smaller rectangle."
+        },
+        "figure": {
+          "src": "assets/fig/c4-pv-work.svg",
+          "ref": "Balbharati Chem Ch 4 · Fig 4.5–4.6",
+          "caption": "Comparison of isothermal reversible maximum work (area under curve) vs irreversible work (−P_ext ΔV).",
+          "hotspots": [
+            {
+              "x": 27,
+              "y": 25,
+              "label": "Initial State (P₁, V₁)",
+              "note": "Ideal gas expands isothermally (T = const, ΔU = 0) from V₁ to V₂."
+            },
+            {
+              "x": 54,
+              "y": 42,
+              "label": "Reversible Work (W_max)",
+              "note": "Total area under PV = const hyperbola: W_max = −2.303 nRT log₁₀(V₂/V₁)."
+            },
+            {
+              "x": 53,
+              "y": 73,
+              "label": "Irreversible Work",
+              "note": "Single-step expansion against constant P₂: W_irrev = −P₂(V₂ − V₁); |W_rev| > |W_irrev|."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -201,7 +296,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1eQD3aeBKZ6NLzsuyyz7R-6T_zO6BfHsu/view",
-      "pageRange": "72–82"
+      "pageRange": "72–82",
+      "deep": {
+        "hook": "Most chemistry happens in open beakers at constant room pressure, where expanding gases push back the atmosphere. Enthalpy (H = U + PV) bundles internal energy and that atmosphere-pushing work together so Delta H equals heat exchanged at constant pressure. And just like your altitude gain climbing a mountain doesn't depend on whether you took the straight trail or switchbacks, Hess's law says total Delta H depends only on start and finish!",
+        "aha": "Enthalpy links to internal energy via Delta H = Delta U + Delta n_{g} R T, and Hess's law lets us add/subtract reaction enthalpies like algebraic equations.",
+        "example": {
+          "prompt": "For N_{2}(g) + 3 H_{2}(g) -> 2 NH_{3}(g) at 298 K, Delta H = -92.4 kJ. Calculate Delta U (R = 8.314 J K^{-1} mol^{-1}).",
+          "steps": [
+            {
+              "math": "Delta n_{g} = n_{products(g)} - n_{reactants(g)} = 2 - (1 + 3) = -2 mol",
+              "why": "Count ONLY gaseous moles on each side to find the net change in gas moles."
+            },
+            {
+              "math": "Delta n_{g} R T = (-2)(8.314 x 10^{-3} kJ K^{-1} mol^{-1})(298 K) = -4.955 kJ",
+              "why": "Convert R to kJ K^{-1} mol^{-1} (divide by 1000) so it matches Delta H in kJ—never mix J and kJ!"
+            },
+            {
+              "math": "Delta U = Delta H - Delta n_{g} R T = -92.4 - (-4.955) = -87.45 kJ",
+              "why": "Subtract the negative Delta n_{g}RT term from Delta H to get internal energy change."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Include solids and liquids when counting Delta n_{g}, or forget to convert R = 8.314 J into kJ.",
+          "reality": "ONLY gases count in Delta n_{g}! Solids and liquids have negligible volume change. And always convert R to 8.314 × 10^{-3} kJ K^{-1} mol^{-1} when Delta H is in kJ."
+        },
+        "check": {
+          "q": "For which reaction is Delta H strictly equal to Delta U at constant temperature?",
+          "opts": [
+            "H_{2}(g) + I_{2}(g) -> 2 HI(g)",
+            "PCl_{5}(g) -> PCl_{3}(g) + Cl_{2}(g)",
+            "2 SO_{2}(g) + O_{2}(g) -> 2 SO_{3}(g)"
+          ],
+          "ans": 0,
+          "why": "In H_{2}(g) + I_{2}(g) -> 2 HI(g), gaseous moles are 2 on both sides, so Delta n_{g} = 0 and Delta H = Delta U."
+        }
+      }
     },
     {
       "id": "s04",
@@ -262,7 +392,52 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/14HqWRJuxMjwxt1xHxokkyglYoPKhZhV7/view",
-      "pageRange": "82–89"
+      "pageRange": "82–89",
+      "deep": {
+        "hook": "Drop an ice cube on a warm kitchen counter: it absorbs heat (endothermic, Delta H > 0), yet melts all by itself! Why? Because nature loves spreading out energy and increasing disorder (entropy, Delta S > 0). Gibbs free energy (Delta G = Delta H - T Delta S) is the ultimate referee that weighs energy release (Delta H) against disorder gain (T Delta S): whenever Delta G < 0, the reaction runs spontaneously.",
+        "aha": "A process is spontaneous at constant T and P iff Delta G = Delta H - T Delta S < 0, where temperature T decides whether enthalpy or entropy wins.",
+        "example": {
+          "prompt": "For a reaction, Delta H = +40 kJ/mol and Delta S = +120 J K^{-1} mol^{-1}. Above what temperature does it become spontaneous?",
+          "steps": [
+            {
+              "math": "Delta S = 120 J K^{-1} mol^{-1} = 0.120 kJ K^{-1} mol^{-1}",
+              "why": "Convert Delta S from J to kJ so both terms in Delta G = Delta H - T Delta S share identical units."
+            },
+            {
+              "math": "At equilibrium (Delta G = 0): T_{eq} = Delta H / Delta S = 40 / 0.120 = 333.3 K",
+              "why": "Setting Delta G = 0 finds the crossover temperature where enthalpy and entropy exactly balance."
+            },
+            {
+              "math": "For T > 333.3 K, T Delta S > Delta H  =>  Delta G < 0 (Spontaneous)",
+              "why": "Because both Delta H and Delta S are positive, high temperature lets the favourable -T Delta S term win."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "All exothermic reactions (Delta H < 0) are spontaneous, and all endothermic reactions (Delta H > 0) are non-spontaneous.",
+          "reality": "Spontaneity is decided by Delta G = Delta H - T Delta S, NOT Delta H alone! Melting ice and dissolving NH_{4}NO_{3} are endothermic (Delta H > 0) yet spontaneous because Delta S is large and positive."
+        },
+        "check": {
+          "q": "A reaction has Delta H < 0 and Delta S > 0. Under what temperature condition is it spontaneous?",
+          "opts": [
+            "Only at high temperatures",
+            "Only at low temperatures",
+            "At ALL temperatures"
+          ],
+          "ans": 2,
+          "why": "When Delta H is negative and Delta S is positive, both terms in Delta G = Delta H - T Delta S are negative at every temperature T > 0."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Gibbs Free Energy & Spontaneity Lab",
+          "params": {
+            "preset": "gibbs",
+            "T": 300,
+            "dH": 40,
+            "dS": 120
+          }
+        }
+      }
     }
   ],
   "formulas": [

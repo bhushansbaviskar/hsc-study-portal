@@ -23,7 +23,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1oQUR86dh9QmcYFeZqr3nrvKYTl_dE-gd/view",
-      "pageRange": "234–240"
+      "pageRange": "234–240",
+      "deep": {
+        "hook": "Think of primary (1 deg), secondary (2 deg), and tertiary (3 deg) alcohols like doors with 2, 1, or 0 spare keys (alpha-hydrogens) attached to the C–OH carbon. Mild oxidizers like PCC remove one alpha-H and stop cleanly at an aldehyde (1 deg) or ketone (2 deg), while a 3 deg alcohol has ZERO alpha-hydrogens so it stubbornly resists normal oxidation! Meanwhile, in the Lucas test (conc. HCl + anhy. ZnCl_{2}), 3 deg alcohol forms a super-stable 3 deg carbocation and turns cloudy IMMEDIATELY.",
+        "aha": "Lucas test distinguishes 3 deg (instant turbidity) > 2 deg (~5 min) > 1 deg (no turbidity at RT), while PCC selectively oxidizes 1 deg alcohols to aldehydes without over-oxidizing to acids.",
+        "example": {
+          "prompt": "Distinguish ethanol (1 deg), propan-2-ol (2 deg), and 2-methylpropan-2-ol (3 deg) using (a) Lucas reagent and (b) oxidation with PCC vs acidified K_{2}Cr_{2}O_{7}.",
+          "steps": [
+            {
+              "math": "Lucas test (conc. HCl / anhy. ZnCl_{2}): 3 deg -> instant turbidity; 2 deg -> 5 min; 1 deg -> clear at RT",
+              "why": "The reaction goes via carbocation formation (S_{N}1); stability order 3 deg > 2 deg > 1 deg directly sets how fast insoluble R–Cl droplets appear."
+            },
+            {
+              "math": "CH_{3}CH_{2}OH --(PCC / CH_{2}Cl_{2})--> CH_{3}CHO;   CH_{3}CH_{2}OH --(K_{2}Cr_{2}O_{7}/H^{+})--> CH_{3}COOH",
+              "why": "PCC in anhydrous CH_{2}Cl_{2} stops cleanly at ethanal, whereas aqueous acidified dichromate oxidizes ethanal further to acetic acid."
+            },
+            {
+              "math": "(CH_{3})_{3}C-OH --(PCC or mild K_{2}Cr_{2}O_{7})--> No reaction (Cu at 573 K gives alkene: 2-methylpropene)",
+              "why": "Tertiary alcohol lacks an alpha-H atom on the C–OH carbon, so hot Cu at 573 K causes dehydration instead of dehydrogenation."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Hot copper at 573 K oxidizes ALL alcohols (including 3 deg alcohols) into aldehydes or ketones.",
+          "reality": "With Cu at 573 K: 1 deg -> aldehyde, 2 deg -> ketone, but 3 deg alcohol undergoes DEHYDRATION to an ALKENE (isobutylene) + H_{2}O! This is a favourite MSBSHSE 1-mark trap."
+        },
+        "check": {
+          "q": "Which reagent cleanly converts a primary alcohol (R–CH_{2}OH) into an aldehyde (R–CHO) without over-oxidizing it to a carboxylic acid?",
+          "opts": [
+            "Acidified KMnO_{4} with heating",
+            "PCC (Pyridinium chlorochromate) in CH_{2}Cl_{2}",
+            "Concentrated H_{2}SO_{4} at 443 K"
+          ],
+          "ans": 1,
+          "why": "PCC is a mild, anhydrous oxidizing agent that selectively oxidizes 1 deg alcohols to aldehydes and stops right there."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Alcohol Oxidation & Reagent Selectivity Lab",
+          "params": {
+            "preset": "organic",
+            "rx": "pcc"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +79,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/18S5kXEdIQlCwpH-K29dTYL4C1Au1qvp2/view",
-      "pageRange": "240–247"
+      "pageRange": "240–247",
+      "deep": {
+        "hook": "Why is phenol (C_{6}H_{5}OH) a million times more acidic than ethanol even though both carry the exact same –OH group? Picture handing a hot potato (negative charge) to one person versus a circle of 6 friends: in ethoxide (C_{2}H_{5}O^{-}), oxygen gets stuck holding the whole negative charge alone, whereas in phenoxide (C_{6}H_{5}O^{-}), the benzene ring shares that negative charge across the ortho and para carbons by resonance! That same electron-rich ring also makes phenol react wildly with bromine water or conc. HNO_{3}.",
+        "aha": "Resonance stabilization of phenoxide ion makes phenol acidic and activates ortho/para positions so strongly that conc. HNO_{3} gives 2,4,6-trinitrophenol (picric acid) and Br_{2}/H_{2}O gives 2,4,6-tribromophenol.",
+        "example": {
+          "prompt": "Write the Cumene process for industrial phenol manufacture and compare phenol's reaction with dilute HNO_{3} vs concentrated HNO_{3}.",
+          "steps": [
+            {
+              "math": "Cumene (isopropylbenzene) + O_{2} -> Cumene hydroperoxide --(dil. H_{2}SO_{4}, heat)--> Phenol + Acetone",
+              "why": "Air oxidation of cumene followed by acid cleavage is the chief commercial route because it yields valuable acetone as a by-product."
+            },
+            {
+              "math": "Phenol + dil. HNO_{3} (298 K) -> o-Nitrophenol + p-Nitrophenol",
+              "why": "Under mild dilute conditions, mono-nitration occurs at the activated ortho and para positions (separated by steam distillation)."
+            },
+            {
+              "math": "Phenol + conc. HNO_{3} / conc. H_{2}SO_{4} -> 2,4,6-Trinitrophenol (Picric acid)",
+              "why": "Strong –OH activation pushes nitration onto all three available ortho/para ring positions simultaneously."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Phenol reacts with NaHCO_{3} (baking soda) to release CO_{2} effervescence just like carboxylic acids.",
+          "reality": "Phenol is acidic enough to dissolve in strong NaOH, but WEAKER than carbonic acid (H_{2}CO_{3}), so it gives NO CO_{2} with NaHCO_{3}! That is the classic lab test distinguishing carboxylic acids from phenols."
+        },
+        "check": {
+          "q": "How can a mixture of o-nitrophenol and p-nitrophenol be separated easily in the laboratory?",
+          "opts": [
+            "By adding aqueous NaHCO_{3}",
+            "By steam distillation (o-nitrophenol is steam-volatile due to intramolecular H-bonding)",
+            "By reacting with Zn dust"
+          ],
+          "ans": 1,
+          "why": "o-Nitrophenol forms internal (intramolecular) H-bonds so it vaporizes easily with steam, whereas p-nitrophenol forms intermolecular H-bonds and stays behind."
+        }
+      }
     },
     {
       "id": "s03",
@@ -49,7 +127,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1wM7iJm9o9KVmd8dzo-gTg9hC_HVSErOf/view",
-      "pageRange": "247–253"
+      "pageRange": "247–253",
+      "deep": {
+        "hook": "Building an unsymmetrical ether like tert-butyl methyl ether by Williamson synthesis is like threading a needle in an S_{N}2 reaction: you MUST put the tiny, unhindered methyl group on the alkyl halide (CH_{3}Br) and the bulky tert-butyl group on the alkoxide ((CH_{3})_{3}C-O^{-}Na^{+})! Flip them around by using a 3 deg alkyl halide, and the strong alkoxide base can't squeeze in for S_{N}2—it simply rips off a proton instead to give an alkene!",
+        "aha": "Williamson ether synthesis (R-ONa + R'-X -> R-O-R') follows S_{N}2 and requires a 1 deg alkyl halide (R'-X), while HI cleavage of anisole always preserves the strong Ar–O bond to give phenol + CH_{3}I.",
+        "example": {
+          "prompt": "Synthesize tert-butyl methyl ether via Williamson synthesis and predict the products when anisole reacts with excess HI.",
+          "steps": [
+            {
+              "math": "(CH_{3})_{3}C-O^{-}Na^{+} + CH_{3}-Br -> (CH_{3})_{3}C-O-CH_{3} + NaBr",
+              "why": "Use primary halide CH_{3}Br with bulky sodium tert-butoxide so clean S_{N}2 backside attack succeeds in high yield."
+            },
+            {
+              "math": "Why NOT (CH_{3})_{3}C-Br + CH_{3}ONa? -> Gives (CH_{3})_{2}C=CH_{2} (2-methylpropene) + CH_{3}OH",
+              "why": "With a 3 deg halide, steric crowding blocks S_{N}2 and E2 elimination dominates to form an alkene."
+            },
+            {
+              "math": "C_{6}H_{5}-O-CH_{3} (Anisole) + HI --(373 K)--> C_{6}H_{5}-OH (Phenol) + CH_{3}I",
+              "why": "The Ar–O bond has partial double-bond character from benzene resonance, so I^{-} attacks the methyl carbon instead and breaks only the O–CH_{3} bond."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Anisole + HI breaks the phenyl–oxygen bond to give iodobenzene (C_{6}H_{5}I) and methanol (CH_{3}OH).",
+          "reality": "NEVER break the sp^{2} Ar–O bond with HI! Resonance strengthens C_{6}H_{5}–O, so anisole + HI ALWAYS gives PHENOL (C_{6}H_{5}OH) + METHYL IODIDE (CH_{3}I)."
+        },
+        "check": {
+          "q": "To prepare ethyl tert-butyl ether in high yield by Williamson synthesis, which pair of reactants MUST you choose?",
+          "opts": [
+            "Sodium ethoxide + tert-butyl bromide",
+            "Sodium tert-butoxide + ethyl bromide",
+            "Ethanol + tert-butanol with NaOH"
+          ],
+          "ans": 1,
+          "why": "Williamson synthesis requires the alkyl halide to be primary (ethyl bromide) so S_{N}2 substitution dominates over alkene elimination."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Williamson Synthesis (SN2 vs Elimination) Lab",
+          "params": {
+            "preset": "sn1_sn2",
+            "sub": "1°",
+            "nuc": "strong"
+          }
+        }
+      }
     }
   ],
   "formulas": [

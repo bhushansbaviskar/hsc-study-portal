@@ -24,7 +24,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1ePKZqg3SKRaj1X1GFcKi0DRV3tviRyET/view",
-      "pageRange": "227–245"
+      "pageRange": "227–245",
+      "deep": {
+        "hook": "Imagine running a small bakery making cakes (x) and pastries (y) with limited flour and oven hours. Each resource limit draws a straight fence on a graph, and the shaded polygon inside all fences is every legal production plan. Because profit Z = ax + by is a flat tilted plane, the highest profit (or lowest cost) ALWAYS sits right on a sharp corner of that polygon — never floating in the middle!",
+        "aha": "By the Fundamental Theorem of LPP, the optimal value of Z = ax + by over a bounded feasible polygon always occurs at one of its corner points (vertices).",
+        "example": {
+          "prompt": "Maximize Z = 3x + 2y subject to x + y ≤ 4, x + 2y ≤ 6, x ≥ 0, y ≥ 0.",
+          "steps": [
+            {
+              "math": "Boundary lines: x + y = 4 passes through (4,0),(0,4);  x + 2y = 6 passes through (6,0),(0,3)",
+              "why": "Convert each inequality to an equation and plot its X and Y intercepts in the first quadrant."
+            },
+            {
+              "math": "Intersection of x + y = 4 and x + 2y = 6 gives y = 2, x = 2  =>  Corners: O(0,0), A(4,0), B(2,2), C(0,3)",
+              "why": "Test the origin (0,0) to shade the common feasible polygon and list all four boundary vertices."
+            },
+            {
+              "math": "Z(O)=0, Z(A)=12, Z(B)=10, Z(C)=6  =>  Max Z = 12 at A(4, 0)",
+              "why": "Evaluate Z = 3x + 2y at every corner point and pick the largest value."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to check the non-negativity constraints x ≥ 0, y ≥ 0 or failing to label the shaded feasible region clearly.",
+          "reality": "In MSBSHSE 4-mark LPP graph questions, you earn marks for: (1) intercept table, (2) neat axes + shaded feasible region in Quadrant I, (3) corner-point Z table, and (4) final statement of max/min value AND point."
+        },
+        "check": {
+          "q": "If two adjacent corner points B and C give the exact same maximum value of Z = 20, what does that mean?",
+          "opts": [
+            "There is no solution",
+            "Every point on the line segment joining B and C is also an optimal solution",
+            "Only the midpoint of BC is optimal"
+          ],
+          "ans": 1,
+          "why": "Because Z is linear, tying at two adjacent corners means the entire edge between them achieves the same optimal value (infinitely many optimal solutions)."
+        },
+        "lab": {
+          "type": "maths_vec_lpp",
+          "title": "LPP Feasible Region & Corner Point Optimizer",
+          "params": {
+            "preset": "lpp",
+            "obj": "3,2"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m1-lpp.svg",
+          "ref": "Balbharati Maths I Ch 7 · §7.2",
+          "caption": "Linear programming convex feasible region and optimal corner point evaluation.",
+          "hotspots": [
+            {
+              "x": 27,
+              "y": 69,
+              "label": "Feasible Region",
+              "note": "Common shaded convex polygon satisfying all linear inequalities and x ≥ 0, y ≥ 0."
+            },
+            {
+              "x": 39,
+              "y": 53,
+              "label": "Corner Point (x, y)",
+              "note": "Fundamental Theorem of LPP: maximum/minimum of Z = ax + by occurs at a vertex."
+            },
+            {
+              "x": 57,
+              "y": 83,
+              "label": "Boundary Intercept",
+              "note": "Test all corner vertices in Z = ax + by to find the global optimum."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

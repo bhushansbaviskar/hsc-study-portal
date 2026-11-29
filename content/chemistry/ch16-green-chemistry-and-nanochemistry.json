@@ -24,7 +24,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/19KWf_oMAXpJwUHGzREWg9a9tZvQlCpQ4/view",
-      "pageRange": "340–345"
+      "pageRange": "340–345",
+      "deep": {
+        "hook": "Imagine baking a cake where 90% of the flour and eggs end up thrown in the trash as dirty scraps—terrible, right? Traditional chemical factories used to work like that, creating tonnes of toxic waste to make one kilogram of medicine! Green Chemistry flips the script with 12 smart principles: prevent waste BEFORE it forms, use reusable catalysts instead of one-time stoichiometric reagents, and maximize Atom Economy so almost every reactant atom ends up inside the final useful product.",
+        "aha": "Green Chemistry prevents pollution at the source using 12 principles, measuring efficiency via % Atom Economy = (Formula weight of desired product / Sum of formula weights of all reactants) x 100.",
+        "example": {
+          "prompt": "Calculate the % Atom Economy for converting 1-bromobutane into but-1-ene (elimination) vs addition of H_{2} to ethene to make ethane.",
+          "steps": [
+            {
+              "math": "Addition: CH_{2}=CH_{2} (28) + H_{2} (2) -> CH_{3}-CH_{3} (30)  =>  % AE = (30 / 30) x 100 = 100%",
+              "why": "Every single reactant atom is incorporated into the desired product with zero by-product waste—addition reactions achieve ideal 100% atom economy."
+            },
+            {
+              "math": "Elimination: C_{4}H_{9}Br (137) + KOH (56) -> C_{4}H_{8} (56) + KBr + H_{2}O",
+              "why": "Sum the formula weights of ALL reactants (137 + 56 = 193) and compare against ONLY the desired alkene product (56)."
+            },
+            {
+              "math": "% Atom Economy = (56 / 193) x 100 = 29.0%",
+              "why": "Over 70% of the starting material mass becomes unwanted KBr and H_{2}O waste, showing why green chemists favour catalytic addition routes."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "100% percentage yield automatically means 100% Atom Economy (no waste).",
+          "reality": "Yield and Atom Economy are DIFFERENT! A reaction can have 100% chemical yield yet terrible 29% Atom Economy if the balanced equation itself generates bulky stoichiometric by-products like KBr or Na_{2}SO_{4}."
+        },
+        "check": {
+          "q": "Which Green Chemistry principle explains why industrial processes prefer small amounts of reusable catalysts (like V_{2}O_{5} or enzymes) over excess stoichiometric reagents?",
+          "opts": [
+            "Use of Catalysis (Principle #9) lowers activation energy, cuts energy use, and minimizes waste",
+            "Increasing stoichiometric excess to force faster reactions",
+            "Replacing all catalysts with non-biodegradable solvents"
+          ],
+          "ans": 0,
+          "why": "Catalysts work in tiny reusable quantities, lower reaction temperature/energy demand, and dramatically reduce chemical waste."
+        },
+        "lab": {
+          "type": "chem_thermo_echem",
+          "title": "Green Chemistry Principle #9: Catalysis Lab",
+          "params": {
+            "preset": "kinetics",
+            "cat": "on",
+            "T": 300
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -39,7 +83,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1W4gR5cfm_cOzomReL2z-XJ67u64kBMR5/view",
-      "pageRange": "345–352"
+      "pageRange": "345–352",
+      "deep": {
+        "hook": "Cut a solid gold cube into a billion tiny nanoscale dust specks (1–100 nm wide), and something magical happens: the gold stops looking yellow and turns ruby red! Why? At the nanoscale, an enormous fraction of atoms sit right on the surface instead of buried inside (huge surface-area-to-volume ratio), completely changing optical colour, catalytic speed, and strength. Scientists build these nanomaterials either by carving big blocks down (top-down) or assembling atoms up (bottom-up, like the Sol-Gel process).",
+        "aha": "Nanomaterials (1–100 nm) exhibit huge surface-to-volume ratios and size-tuned properties across 0D/1D/2D dimensions, synthesized by bottom-up (Sol-Gel) or top-down routes for clean water, medicine, and electronics.",
+        "example": {
+          "prompt": "Classify nanomaterials by dimension (0D, 1D, 2D), write the Sol-Gel hydrolysis step, and name two real-world Balbharati applications.",
+          "steps": [
+            {
+              "math": "0D: Nanoparticles & quantum dots (all 3 dims < 100 nm); 1D: Nanotubes, nanowires; 2D: Graphene, nanofilms",
+              "why": "Dimension counts how many spatial directions extend BEYOND the 100 nm nanoscale (0D = none, 1D = length only, 2D = flat sheet)."
+            },
+            {
+              "math": "Sol-Gel hydrolysis: M(OR)_{n} + H_{2}O -> M(OR)_{n-1}(OH) + ROH  (followed by condensation -> gel -> oxide)",
+              "why": "Metal alkoxides hydrolyse and condense at room temperature in a wet-chemical bottom-up route to form pure nano-oxides like TiO_{2} and SiO_{2}."
+            },
+            {
+              "math": "Applications: Ag nanoparticles kill E. coli in water filters; TiO_{2}/ZnO block UV in sunscreens; Lotus-effect self-cleaning glass",
+              "why": "Massive reactive surface area lets tiny doses of Ag or TiO_{2} nanoparticles purify water and scatter UV light cleanly."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "1D nanomaterials (like carbon nanotubes) have 1 dimension inside the nanoscale (< 100 nm).",
+          "reality": "Careful—it's the OPPOSITE! The number counts dimensions OUTSIDE the nanoscale: 0D (all 3 dims < 100 nm), 1D (2 dims < 100 nm, 1 dim long like a wire), 2D (1 dim < 100 nm, 2 dims wide like a thin film)."
+        },
+        "check": {
+          "q": "Which nanoparticle is famously used in water purification membranes to destroy E. coli bacteria?",
+          "opts": [
+            "Silver (Ag) nanoparticles",
+            "Bulk iron filings",
+            "Graphite powder"
+          ],
+          "ans": 0,
+          "why": "Silver nanoparticles have potent antimicrobial activity due to their high surface-to-volume ratio, efficiently removing E. coli from drinking water."
+        }
+      }
     }
   ],
   "formulas": [

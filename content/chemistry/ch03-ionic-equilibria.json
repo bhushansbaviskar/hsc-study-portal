@@ -24,7 +24,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/13XFsQPld10DkIC5I5B7XjBAEcKfovnre/view",
-      "pageRange": "47–51"
+      "pageRange": "47–51",
+      "deep": {
+        "hook": "Think of a weak acid like vinegar (CH_{3}COOH) in water as a shy crowd of couples holding hands: in a packed room (concentrated solution), only a few couples let go, but as you add more water (dilute the room), the ions drift far apart and rarely bump back together, so a higher fraction splits up! That is Ostwald's dilution law—and meanwhile, acids and bases are simply proton donors/acceptors (Bronsted-Lowry) or electron-pair acceptors/donors (Lewis).",
+        "aha": "For a weak electrolyte, degree of dissociation grows with dilution as alpha = sqrt(K_{a} / c), while Bronsted-Lowry defines acids as H^{+} donors and Lewis as e^{-}-pair acceptors.",
+        "example": {
+          "prompt": "A 0.1 M solution of acetic acid (CH_{3}COOH) has K_{a} = 1.8 x 10^{-5}. Calculate its degree of dissociation alpha and [H_{3}O^{+}].",
+          "steps": [
+            {
+              "math": "K_{a} = (alpha^{2} c) / (1 - alpha) approx alpha^{2} c",
+              "why": "Since K_{a} is very small (1.8 x 10^{-5}), alpha << 1, so we safely approximate (1 - alpha) approx 1."
+            },
+            {
+              "math": "alpha = sqrt(K_{a} / c) = sqrt(1.8 x 10^{-5} / 0.1) = sqrt(1.8 x 10^{-4}) = 0.0134 (1.34%)",
+              "why": "Take the square root of K_{a}/c; notice 1.34% is well below 5%, confirming our approximation is valid."
+            },
+            {
+              "math": "[H_{3}O^{+}] = alpha c = 0.0134 x 0.1 = 1.34 x 10^{-3} M",
+              "why": "Multiply initial concentration c by the dissociated fraction alpha to get hydronium ion concentration."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Ostwald's dilution law K_{a} = alpha^{2} c / (1 - alpha) applies to strong electrolytes like HCl and NaOH.",
+          "reality": "Ostwald's dilution law applies ONLY to WEAK electrolytes! Strong electrolytes are already ~100% ionized (alpha = 1), so there is no dynamic equilibrium between undissociated molecules and ions."
+        },
+        "check": {
+          "q": "According to Bronsted-Lowry theory, what is the conjugate base of H_{2}PO_{4}^{-}?",
+          "opts": [
+            "H_{3}PO_{4}",
+            "HPO_{4}^{2-}",
+            "PO_{4}^{3-}"
+          ],
+          "ans": 1,
+          "why": "A conjugate base is formed by removing ONE proton (H^{+}) from the acid: H_{2}PO_{4}^{-} minus H^{+} gives HPO_{4}^{2-}."
+        }
+      }
     },
     {
       "id": "s02",
@@ -38,7 +73,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1vituoWuDl3I1FXNPWL-xYHNWE4Qu1Kb6/view",
-      "pageRange": "51–53"
+      "pageRange": "51–53",
+      "deep": {
+        "hook": "Even ultra-pure drinking water isn't completely still—about two out of every billion water molecules trade a proton to become H_{3}O^{+} and OH^{-}, keeping their product locked at 10^{-14} at 25 deg C like two ends of a seesaw. Because writing 0.0000001 M is clumsy, chemists use the logarithmic pH scale (0 to 14): lemon juice sits near pH 2, pure water at pH 7, and soapy baking soda above pH 8.",
+        "aha": "At 298 K, water's ionic product locks [H_{3}O^{+}][OH^{-}] = 10^{-14}, which translates on the log scale into pH + pOH = 14.",
+        "example": {
+          "prompt": "Calculate the pH and pOH of a 0.002 M aqueous solution of Ba(OH)_{2} (a strong diacidic base) at 298 K.",
+          "steps": [
+            {
+              "math": "Ba(OH)_{2} -> Ba^{2+} + 2 OH^{-}  =>  [OH^{-}] = 2 x 0.002 = 4 x 10^{-3} M",
+              "why": "Each formula unit of strong base Ba(OH)_{2} releases TWO hydroxide ions, doubling [OH^{-}]."
+            },
+            {
+              "math": "pOH = -log_{10}(4 x 10^{-3}) = 3 - log_{10}(4) = 3 - 0.6021 = 2.398",
+              "why": "Use log(a x 10^{-n}) = n - log(a) with log_{10}(4) = 2 log_{10}(2) = 0.6021."
+            },
+            {
+              "math": "pH = 14 - pOH = 14 - 2.398 = 11.60",
+              "why": "Subtract pOH from 14 at 298 K; a value well above 7 confirms a strongly basic solution."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Lowering pH by 1 unit (say from pH 4 to pH 3) makes a solution just slightly more acidic.",
+          "reality": "pH is a base-10 LOGARITHMIC scale! Dropping pH by 1 unit multiplies [H_{3}O^{+}] by 10 times; dropping from pH 5 to pH 2 makes the solution 1,000 times more acidic."
+        },
+        "check": {
+          "q": "If a solution at 298 K has [H_{3}O^{+}] = 1 x 10^{-9} M, what are its pH and nature?",
+          "opts": [
+            "pH = 9, basic",
+            "pH = 5, acidic",
+            "pH = 9, acidic"
+          ],
+          "ans": 0,
+          "why": "pH = -log_{10}(10^{-9}) = 9; since pH > 7 at 298 K, [OH^{-}] exceeds [H_{3}O^{+}] and the solution is basic."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "pH Scale & Henderson-Hasselbalch Explorer",
+          "params": {
+            "preset": "ph",
+            "pka": 4.75,
+            "ratio": 1
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c3-ph-scale.svg",
+          "ref": "Balbharati Chem Ch 3 · §3.5–3.7",
+          "caption": "pH scale (0–14), Henderson-Hasselbalch buffer region, and Ostwald's dilution law curve.",
+          "hotspots": [
+            {
+              "x": 32,
+              "y": 39,
+              "label": "Acidic Buffer Zone",
+              "note": "CH₃COOH + CH₃COONa resists pH change around pKₐ = 4.74; pH = pKₐ + log([Salt]/[Acid])."
+            },
+            {
+              "x": 50,
+              "y": 20,
+              "label": "Neutral Point (pH 7)",
+              "note": "At 298 K, [H₃O⁺] = [OH⁻] = 10⁻⁷ M and K_w = 10⁻¹⁴."
+            },
+            {
+              "x": 36,
+              "y": 65,
+              "label": "Ostwald Dilution Curve",
+              "note": "Degree of dissociation α = √(Kₐ/C) increases with dilution, approaching 1 at infinite dilution."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -52,7 +156,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1BMjudn5w9-rC0P5y33TCfSLWx-hV6SXb/view",
-      "pageRange": "53–58"
+      "pageRange": "53–58",
+      "deep": {
+        "hook": "Why does your blood stay right around pH 7.4 even after you drink tangy lemonade or eat spicy food? Because blood is a buffer—a chemical shock absorber containing both a weak acid (to neutralize incoming base) and its conjugate salt (to mop up incoming acid). And when you dissolve a salt in water, its ions 'remember' their parent acid and base: the stronger parent always wins the pH tug-of-war!",
+        "aha": "A salt's solution reflects its stronger parent (SA+WB is acidic, WA+SB is basic), while a buffer holds pH steady near pK_{a} via pH = pK_{a} + log_{10}([Salt]/[Acid]).",
+        "example": {
+          "prompt": "Calculate the pH of an acidic buffer containing 0.1 M CH_{3}COOH (pK_{a} = 4.74) and 0.2 M CH_{3}COONa.",
+          "steps": [
+            {
+              "math": "pH = pK_{a} + log_{10}([Salt] / [Acid])",
+              "why": "Write the Henderson-Hasselbalch equation for an acidic buffer made of a weak acid and its conjugate base salt."
+            },
+            {
+              "math": "pH = 4.74 + log_{10}(0.2 / 0.1) = 4.74 + log_{10}(2)",
+              "why": "Substitute the given concentrations; the salt-to-acid ratio simplifies neatly to 2."
+            },
+            {
+              "math": "pH = 4.74 + 0.3010 = 5.04",
+              "why": "Adding log_{10}(2) = 0.3010 shifts the pH slightly above pK_{a} because the basic salt is in excess."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "All neutral-looking salts like NH_{4}Cl or CH_{3}COONa give a neutral solution with pH = 7 in water.",
+          "reality": "Only Strong Acid + Strong Base salts (like NaCl, KNO_{3}) give pH 7! NH_{4}Cl (from strong HCl + weak NH_{4}OH) hydrolyses to give an ACIDIC solution (pH < 7), while CH_{3}COONa gives a BASIC solution (pH > 7)."
+        },
+        "check": {
+          "q": "An aqueous solution of sodium carbonate (Na_{2}CO_{3}) turns red litmus blue because Na_{2}CO_{3} is a salt of:",
+          "opts": [
+            "Strong acid and strong base",
+            "Weak acid (H_{2}CO_{3}) and strong base (NaOH)",
+            "Strong acid and weak base"
+          ],
+          "ans": 1,
+          "why": "CO_{3}^{2-} hydrolyses in water to release OH^{-} ions, making the solution alkaline (pH > 7)."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "Buffer Capacity & Ratio Simulator",
+          "params": {
+            "preset": "ph",
+            "pka": 4.75,
+            "ratio": 2
+          }
+        }
+      }
     },
     {
       "id": "s04",
@@ -65,7 +213,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1TvDPUif_xNuikfLs-0DcqKsSUdPrCC5J/view",
-      "pageRange": "58–62"
+      "pageRange": "58–62",
+      "deep": {
+        "hook": "Imagine a tiny cafe with only 10 seats (that's the solubility limit K_{sp}). If 10 guests sit down, the cafe is saturated; if a bus drops off extra guests of the same group (a common ion), existing guests are forced out the door (precipitation!). That is how chemists selectively precipitate one metal ion while leaving another dissolved, simply by pushing the Ionic Product (IP) above K_{sp}.",
+        "aha": "A sparingly soluble salt A_{x}B_{y} obeys K_{sp} = x^{x} y^{y} S^{x+y}, precipitates whenever IP > K_{sp}, and becomes less soluble when a common ion is added.",
+        "example": {
+          "prompt": "The solubility of CaF_{2} in pure water at 298 K is 2.0 x 10^{-4} mol/dm^{3}. Calculate its solubility product K_{sp}.",
+          "steps": [
+            {
+              "math": "CaF_{2}(s) <=> Ca^{2+}(aq) + 2 F^{-}(aq)",
+              "why": "Write the dissociation equilibrium so we get the exact ion stoichiometric coefficients x = 1 and y = 2."
+            },
+            {
+              "math": "K_{sp} = [Ca^{2+}][F^{-}]^{2} = (S)(2S)^{2} = 4 S^{3}",
+              "why": "If S mol/L dissolves, it yields S mol/L of Ca^{2+} and 2S mol/L of F^{-}; remember to square the factor of 2 as well!"
+            },
+            {
+              "math": "K_{sp} = 4 x (2.0 x 10^{-4})^{3} = 4 x 8.0 x 10^{-12} = 3.2 x 10^{-11}",
+              "why": "Cube S first and multiply by 4 to obtain the equilibrium solubility product."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "For CaF_{2} (AB_{2} type), K_{sp} = S × (2S) = 2S^{2} or K_{sp} = 2S^{3}.",
+          "reality": "Always raise BOTH the coefficient AND S to the power of the stoichiometric coefficient! For AB_{2}: (S)^{1}(2S)^{2} = 4S^{3}. For A_{2}B_{3}: (2S)^{2}(3S)^{3} = 108S^{5}."
+        },
+        "check": {
+          "q": "Adding solid NaCl to a saturated solution of sparingly soluble AgCl causes more AgCl to precipitate because:",
+          "opts": [
+            "NaCl increases the value of K_{sp} of AgCl",
+            "Common Cl^{-} ion shifts AgCl(s) <=> Ag^{+} + Cl^{-} backward (IP > K_{sp})",
+            "Na^{+} reacts chemically with Ag^{+}"
+          ],
+          "ans": 1,
+          "why": "K_{sp} depends only on temperature; extra Cl^{-} raises Ionic Product above K_{sp}, driving precipitation via Le Chatelier's principle."
+        }
+      }
     }
   ],
   "formulas": [

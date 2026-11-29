@@ -86,7 +86,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1SHdBkkQuxpitZnaSZj_lZHvf30FuaPAi/view",
-      "pageRange": "1–3"
+      "pageRange": "1–3",
+      "deep": {
+        "hook": "Imagine soldiers standing in neat parade rows versus a crowd rushing out of a cinema hall. In a crystalline solid like table salt, particles lock into a repeating 3D parade, so heat breaks all identical bonds at one sharp melting temperature. In glass or rubber (amorphous solids), particles freeze in random jumbles, so weak bonds melt first and the solid softens slowly over a range of temperatures.",
+        "aha": "Long-range geometric order makes crystalline solids melt sharply and behave anisotropically, whereas disordered amorphous solids are supercooled liquids that soften gradually.",
+        "example": {
+          "prompt": "Classify quartz, quartz glass, and CaCO_{3} (calcite vs aragonite) using crystalline/amorphous and polymorphism concepts.",
+          "steps": [
+            {
+              "math": "Quartz (SiO_{2}) -> Crystalline; Quartz glass -> Amorphous",
+              "why": "Quartz has repeating SiO_{4} tetrahedral chains giving a sharp melting point, while rapidly cooled quartz glass freezes in a random network."
+            },
+            {
+              "math": "Calcite (trigonal) & Aragonite (orthorhombic) = Polymorphs of CaCO_{3}",
+              "why": "One single chemical compound crystallising into two different geometric structures under different conditions is polymorphism."
+            },
+            {
+              "math": "NaF & MgO (both cubic 1:1) = Isomorphous pair",
+              "why": "Two different substances having the exact same crystal structure and identical 1:1 atomic ratio exhibit isomorphism."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Crystalline solids are isotropic because they look completely uniform and symmetric from the outside.",
+          "reality": "Crystalline solids are ANISOTROPIC (refractive index and electrical conductivity vary with direction) because particle spacing differs along different axes; amorphous solids are isotropic because randomness averages out in every direction!"
+        },
+        "check": {
+          "q": "Old cathedral glass windows are slightly thicker at the bottom than at the top because glass is:",
+          "opts": [
+            "An anisotropic crystalline solid with sharp cleavage",
+            "An amorphous supercooled liquid that flows extremely slowly",
+            "A polymorphic metal alloy that expands under sunlight"
+          ],
+          "ans": 1,
+          "why": "Glass lacks long-range order and behaves like an ultra-viscous supercooled liquid, slowly sagging downward under gravity over centuries."
+        }
+      }
     },
     {
       "id": "s02",
@@ -160,7 +195,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1RGjNfQrtOWbkO6-JNy1in7oeZaCqQGmG/view",
-      "pageRange": "3–4"
+      "pageRange": "3–4",
+      "deep": {
+        "hook": "Think of four different ways to hold people together: magnets snapping opposite poles (ionic), holding hands in a giant climbing net (covalent network), sharing a common swimming pool of balls (metallic), and politely sitting next to strangers on a bus (molecular). That single difference in bonding explains why diamond cuts steel, copper carries electricity, salt shatters when hammered, and dry ice vanishes at room temperature.",
+        "aha": "A crystalline solid's hardness, melting point, and conductivity are set directly by whether its particles are held by ionic, covalent-network, metallic, or weak intermolecular forces.",
+        "example": {
+          "prompt": "Predict the type of crystalline solid and electrical conductivity (solid vs molten) for NaCl, Diamond, Copper, and Solid CO_{2}.",
+          "steps": [
+            {
+              "math": "NaCl: Ionic solid -> insulator in solid, conductor when molten/aqueous",
+              "why": "Ions are locked in the crystal lattice in solid state, so they cannot carry charge until melting or dissolving frees them."
+            },
+            {
+              "math": "Diamond (C): Covalent network -> hard, very high m.p., insulator",
+              "why": "Every sp^{3} carbon forms four localized covalent bonds with no free electrons, whereas graphite conducts via delocalized pi-electrons."
+            },
+            {
+              "math": "Cu: Metallic (conducts always); Dry ice CO_{2}: Non-polar molecular (soft, volatile)",
+              "why": "Copper has a sea of mobile valence electrons in both solid and liquid states, while CO_{2} molecules are held only by weak London dispersion forces."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Ionic solids like NaCl conduct electricity in the solid state because they are made of charged Na^{+} and Cl^{-} ions.",
+          "reality": "Solid NaCl is an electrical INSULATOR! Electricity needs MOBILE charge carriers; ions only move and conduct when NaCl is molten or dissolved in water. Always mention 'molten/aqueous state' in MSBSHSE answers."
+        },
+        "check": {
+          "q": "Which crystalline solid is soft, has a very low melting point, and is an electrical insulator in both solid and liquid states?",
+          "opts": [
+            "Ionic solid (KCl)",
+            "Molecular solid (I_{2} or solid CO_{2})",
+            "Metallic solid (Ag)"
+          ],
+          "ans": 1,
+          "why": "Molecular solids consist of neutral molecules held by weak van der Waals forces, giving low melting points and no free ions or electrons."
+        }
+      }
     },
     {
       "id": "s03",
@@ -231,7 +301,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1Nw626oNn8Cp0WLXbhY3mEt-1-tzrUJjq/view",
-      "pageRange": "4–6"
+      "pageRange": "4–6",
+      "deep": {
+        "hook": "Picture wallpaper with a repeating floral pattern: the invisible grid of dots where each flower sits is the crystal lattice, the flower itself is the basis, and the smallest rectangular tile you can stamp side-by-side to rebuild the whole wall is the unit cell. In 3D crystals, twisting the tile's three edge lengths (a, b, c) and three corner angles (alpha, beta, gamma) creates exactly 7 crystal systems and 14 Bravais lattices.",
+        "aha": "Every crystal equals Lattice (geometric points) + Basis (attached atoms), built by repeating one unit cell defined by edges a, b, c and angles alpha, beta, gamma.",
+        "example": {
+          "prompt": "Compare the unit cell parameters of Cubic, Tetragonal, and Orthorhombic crystal systems and count their Bravais lattices.",
+          "steps": [
+            {
+              "math": "Cubic: a = b = c, alpha = beta = gamma = 90 deg (3 Bravais: SC, BCC, FCC)",
+              "why": "Maximum symmetry has all three edges equal and perpendicular, supporting primitive, body-centred, and face-centred variations."
+            },
+            {
+              "math": "Tetragonal: a = b != c, alpha = beta = gamma = 90 deg (2 Bravais: Primitive, BC)",
+              "why": "Stretching a cube along one axis breaks edge equality while keeping all right angles."
+            },
+            {
+              "math": "Orthorhombic: a != b != c, alpha = beta = gamma = 90 deg (4 Bravais: P, BC, FC, End-C)",
+              "why": "Orthorhombic is the ONLY crystal system that displays all four lattice types (primitive, body, face, and end-centred)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "There are 7 × 4 = 28 Bravais lattices because each of the 7 crystal systems can be primitive, body, face, or end-centred.",
+          "reality": "Only 14 Bravais lattices exist in 3D space! Several centred variations collapse into simpler equivalent lattices by symmetry. Remember the MSBSHSE favourite: Cubic has 3, Orthorhombic has 4, Triclinic has 1."
+        },
+        "check": {
+          "q": "A crystal has a != b != c and alpha = beta = gamma = 90 deg. Which crystal system is it?",
+          "opts": [
+            "Triclinic",
+            "Orthorhombic",
+            "Monoclinic"
+          ],
+          "ans": 1,
+          "why": "Orthorhombic has all three edges unequal like a matchbox, yet every corner angle remains 90 deg."
+        }
+      }
     },
     {
       "id": "s04",
@@ -305,7 +410,75 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1u--U_55VDdODZ9ogTnck1y7QUowRGB45/view",
-      "pageRange": "6–8"
+      "pageRange": "6–8",
+      "deep": {
+        "hook": "Imagine a giant apartment block of identical glass cubes stacked wall-to-wall. A chandelier hanging in the middle of your room belongs 100% to you, a window on the wall is shared between 2 rooms (1/2 each), and a pillar at the corner is shared by 8 rooms meeting there (1/8 each). Counting atoms inside a cubic unit cell works with that exact same room-sharing arithmetic.",
+        "aha": "Each corner contributes 1/8, each face-centre 1/2, and the body-centre 1, giving exactly Z = 1 (SC), Z = 2 (BCC), and Z = 4 (FCC) atoms per unit cell.",
+        "example": {
+          "prompt": "Calculate the number of atoms per unit cell (Z) in Simple Cubic (SC), Body-Centred Cubic (BCC), and Face-Centred Cubic (FCC) lattices.",
+          "steps": [
+            {
+              "math": "SC: Z = 8 corners x (1/8) = 1 atom",
+              "why": "Each of the 8 cube corners is shared equally among 8 adjacent unit cells meeting at that vertex."
+            },
+            {
+              "math": "BCC: Z = 8 x (1/8) + 1 body centre = 1 + 1 = 2 atoms",
+              "why": "The central atom sits completely inside the unit cell and is not shared with any neighbouring cell."
+            },
+            {
+              "math": "FCC: Z = 8 x (1/8) + 6 faces x (1/2) = 1 + 3 = 4 atoms",
+              "why": "Each of the 6 face-centred atoms is split evenly between the two unit cells sharing that face."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "An FCC unit cell contains 8 + 6 = 14 atoms because you can see 14 spheres drawn on the cube.",
+          "reality": "You see 14 lattice sites, NOT 14 whole atoms! Always multiply each site by its sharing fraction (corner 1/8, face 1/2, edge 1/4, body 1) to get Z = 4 for FCC."
+        },
+        "check": {
+          "q": "In a cubic alloy, atom A sits at all 8 corners and atom B sits at all 6 face centres. What is the formula of the alloy?",
+          "opts": [
+            "AB_{3}",
+            "A_{8}B_{6}",
+            "A_{3}B"
+          ],
+          "ans": 0,
+          "why": "A contributes 8 × (1/8) = 1 atom and B contributes 6 × (1/2) = 3 atoms per unit cell, so the simplest formula is AB_{3}."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "Cubic Unit Cell Explorer (SC / BCC / FCC)",
+          "params": {
+            "preset": "lattice",
+            "lat": "FCC"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c1-unitcells.svg",
+          "ref": "Balbharati Chem Ch 1 · Fig 1.8",
+          "caption": "Cubic unit cells: Simple Cubic (Z=1), Body-Centred Cubic (Z=2), and Face-Centred Cubic (Z=4).",
+          "hotspots": [
+            {
+              "x": 17,
+              "y": 40,
+              "label": "Simple Cubic (SC)",
+              "note": "8 corner particles × 1/8 = 1 atom/unit cell; packing efficiency 52.4%."
+            },
+            {
+              "x": 49,
+              "y": 40,
+              "label": "Body-Centred Cubic (BCC)",
+              "note": "8 corners (1) + 1 body centre = 2 atoms/unit cell; packing efficiency 68%."
+            },
+            {
+              "x": 81,
+              "y": 40,
+              "label": "Face-Centred Cubic (FCC)",
+              "note": "8 corners (1) + 6 face centres (3) = 4 atoms/unit cell; packing efficiency 74%."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s05",
@@ -376,7 +549,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/16qPgTyDoY6cZWg6_OSNRenSpvTpkDlEo/view",
-      "pageRange": "8–10"
+      "pageRange": "8–10",
+      "deep": {
+        "hook": "How do you weigh a shipping container packed with identical bowling balls? Multiply the number of balls inside (n) by the mass of one ball (M / N_{A}), then divide by the container's volume (a^{3}). That single common-sense ratio gives the exact density of a crystal, letting chemists measure an atom's molar mass just from X-ray edge length!",
+        "aha": "Crystal density rho = (n M) / (a^{3} N_{A}) directly connects microscopic unit-cell geometry (n, a) with macroscopic density (rho) and molar mass (M).",
+        "example": {
+          "prompt": "Gold (M = 197 g/mol) crystallises in FCC (n = 4) with edge length a = 408 pm. Calculate its density rho (N_{A} = 6.022 x 10^{23} mol^{-1}).",
+          "steps": [
+            {
+              "math": "a = 408 pm = 4.08 x 10^{-8} cm  =>  a^{3} = 6.792 x 10^{-23} cm^{3}",
+              "why": "Convert picometres to centimetres (1 pm = 10^{-10} cm) before cubing so density comes out in standard g/cm^{3}."
+            },
+            {
+              "math": "rho = (n x M) / (a^{3} x N_{A}) = (4 x 197) / (6.792 x 10^{-23} x 6.022 x 10^{23})",
+              "why": "Substitute Z = 4 for FCC, molar mass M, cell volume a^{3}, and Avogadro's number; notice 10^{-23} and 10^{23} cancel cleanly!"
+            },
+            {
+              "math": "rho = 788 / 40.90 = 19.27 g/cm^{3}",
+              "why": "Dividing mass of 4 gold atoms by unit-cell volume yields the famous high density of solid gold."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Plug a directly in picometres (pm) or use 1 pm = 10^{-12} cm when calculating density in g/cm^{3}.",
+          "reality": "1 pm = 10^{-12} m = 10^{-10} cm! Forgetting the factor of 100 between m and cm makes a^{3} off by 10^{6} — the #1 numerical mistake in Balbharati Ch 1 board exams."
+        },
+        "check": {
+          "q": "If a metal has molar mass M, edge length a (in cm), and density rho (in g/cm^{3}), which expression finds the lattice type n?",
+          "opts": [
+            "n = (rho a^{3} N_{A}) / M",
+            "n = (M N_{A}) / (rho a^{3})",
+            "n = (rho M) / (a^{3} N_{A})"
+          ],
+          "ans": 0,
+          "why": "Rearranging rho = nM / (a^{3} N_{A}) isolates n = rho a^{3} N_{A} / M, which evaluates to 1 (SC), 2 (BCC), or 4 (FCC)."
+        }
+      }
     },
     {
       "id": "s06",
@@ -456,7 +664,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1z2wPBWz7zfF-QjtZIJR664Allo7VHhF5/view",
-      "pageRange": "8–11"
+      "pageRange": "8–11",
+      "deep": {
+        "hook": "Look at how a fruit seller stacks oranges in a pyramid at the market. They never stack oranges directly on top of one another in wobbly columns; instead, each new orange nestles snugly into the hollow dimple between three oranges below. Choosing which dimples to fill on the third layer creates either ABAB hexagonal close packing (hcp) or ABCABC cubic close packing (ccp/fcc), leaving tiny tetrahedral and octahedral pockets in between.",
+        "aha": "In both hcp (ABAB) and ccp/fcc (ABCABC) close packing, every sphere touches 12 neighbours (CN = 12) and N spheres generate 2N tetrahedral voids and N octahedral voids.",
+        "example": {
+          "prompt": "In a compound, anions B form ccp lattice and cations A occupy 1/3 of the tetrahedral voids. Find the chemical formula of the compound.",
+          "steps": [
+            {
+              "math": "Let number of ccp spheres (B) = N",
+              "why": "Start by assigning N to the close-packed host lattice so void counts can be written as simple multiples of N."
+            },
+            {
+              "math": "Tetrahedral voids = 2N  =>  Cations A = (1/3) x 2N = (2/3)N",
+              "why": "Every close-packed sphere generates two tetrahedral voids, and only one-third of those voids are filled by A."
+            },
+            {
+              "math": "A : B = (2/3)N : N = 2 : 3  =>  Formula is A_{2}B_{3}",
+              "why": "Multiply both sides by 3 to eliminate the fraction and write the simplest whole-number stoichiometry."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "There are more octahedral voids than tetrahedral voids because octahedral voids are bigger.",
+          "reality": "Smaller voids are MORE numerous! For N close-packed spheres, there are 2N tetrahedral voids (bounded by 4 spheres) and only N octahedral voids (bounded by 6 spheres)."
+        },
+        "check": {
+          "q": "A close-packed crystal contains 0.5 mol of oxide ions (O^{2-}). How many tetrahedral and octahedral voids are present?",
+          "opts": [
+            "0.5 mol tetrahedral and 1.0 mol octahedral",
+            "1.0 mol tetrahedral and 0.5 mol octahedral",
+            "0.5 mol tetrahedral and 0.5 mol octahedral"
+          ],
+          "ans": 1,
+          "why": "For N = 0.5 mol of close-packed ions, tetrahedral voids = 2N = 1.0 mol and octahedral voids = N = 0.5 mol."
+        }
+      }
     },
     {
       "id": "s07",
@@ -528,7 +771,50 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1hWhQvAfPyaaxJeBo5yMGp660t9WKA3FC/view",
-      "pageRange": "11–14"
+      "pageRange": "11–14",
+      "deep": {
+        "hook": "Try packing tennis balls into a cardboard shoebox: no matter how tightly you arrange them, air gaps always remain between the curved balls. If you stack them in simple square rows (SC), almost half the box is wasted air (47.6% empty)! Staggering them into BCC or FCC fills far more space, reaching nature's geometric ceiling of 74% for identical spheres.",
+        "aha": "Packing efficiency jumps from 52.4% (SC, a = 2r) to 68.0% (BCC, a = 4r/sqrt(3)) to 74.0% (FCC/hcp, a = 2*sqrt(2)*r) as spheres touch along edges, body diagonals, or face diagonals.",
+        "example": {
+          "prompt": "Derive the packing efficiency of a Body-Centred Cubic (BCC) unit cell from its body diagonal geometry.",
+          "steps": [
+            {
+              "math": "Body diagonal = sqrt(3) a = 4r  =>  a = 4r / sqrt(3)",
+              "why": "In BCC, spheres touch along the cube's interior body diagonal spanning two corner radii plus one full centre diameter (r + 2r + r = 4r)."
+            },
+            {
+              "math": "V_{atoms} = 2 x (4/3) pi r^{3} = (8/3) pi r^{3};  V_{cell} = a^{3} = 64 r^{3} / (3 sqrt(3))",
+              "why": "Multiply the volume of one sphere by Z = 2 atoms for BCC, and cube the edge length a in terms of r."
+            },
+            {
+              "math": "Packing % = [(8/3) pi r^{3} / (64 r^{3} / 3 sqrt(3))] x 100 = (pi sqrt(3) / 8) x 100 = 68.0%",
+              "why": "The r^{3} terms cancel completely, proving packing efficiency is a pure geometric constant independent of atom size."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Larger atoms pack more efficiently than smaller atoms in the same crystal lattice.",
+          "reality": "Packing efficiency is 100% INDEPENDENT of atomic radius r! Whether the spheres are tiny lithium atoms or huge lead atoms, r^{3} cancels out, giving 52.4% (SC), 68% (BCC), and 74% (FCC) every time."
+        },
+        "check": {
+          "q": "What percentage of a Simple Cubic (SC) unit cell is EMPTY void space?",
+          "opts": [
+            "26.0%",
+            "32.0%",
+            "47.6%"
+          ],
+          "ans": 2,
+          "why": "SC atoms occupy only 52.4% of the cube volume, leaving 100% − 52.4% = 47.6% empty void space."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "Packing Efficiency & Edge-Radius Lab",
+          "params": {
+            "preset": "lattice",
+            "lat": "BCC"
+          }
+        }
+      }
     },
     {
       "id": "s08",
@@ -599,7 +885,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1V4Ohzo7Wk5a7pFSw9ijPbuVPi0tsnGpA/view",
-      "pageRange": "14–16"
+      "pageRange": "14–16",
+      "deep": {
+        "hook": "Suppose someone hands you a 10 g gold ring and asks how many microscopic unit-cell 'bricks' make it up. You don't even need the molar mass or Avogadro's number! Just divide the ring's total volume (mass / density = x / rho) by the volume of one tiny brick (a^{3}), and you immediately know the exact count of unit cells.",
+        "aha": "For x grams of any cubic crystal, total unit cells = x / (rho a^{3}) and total atoms = x n / (rho a^{3}), bypassing molar mass completely.",
+        "example": {
+          "prompt": "A BCC metal (n = 2) has density rho = 7.2 g/cm^{3} and edge length a = 2.88 x 10^{-8} cm. Find the number of unit cells and atoms in 100 g of the metal.",
+          "steps": [
+            {
+              "math": "a^{3} = (2.88 x 10^{-8})^{3} = 2.389 x 10^{-23} cm^{3}",
+              "why": "First compute the volume of a single cubic unit cell in cm^{3} to match the density units."
+            },
+            {
+              "math": "Unit cells = x / (rho a^{3}) = 100 / (7.2 x 2.389 x 10^{-23}) = 5.81 x 10^{23}",
+              "why": "Total sample volume (x/rho) divided by one unit cell's volume (a^{3}) gives the exact count of unit cells."
+            },
+            {
+              "math": "Atoms = n x (unit cells) = 2 x 5.81 x 10^{23} = 1.16 x 10^{24} atoms",
+              "why": "Each BCC unit cell holds n = 2 atoms, so multiplying unit cells by 2 gives the total number of metal atoms."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "You must always calculate molar mass M first before finding the number of unit cells in x grams.",
+          "reality": "Notice that M and N_{A} cancel out! Using Unit cells = x / (rho a^{3}) directly saves two full calculation steps and prevents rounding errors in MSBSHSE numericals."
+        },
+        "check": {
+          "q": "If 50 g of an FCC metal (n = 4) contains 2.5 x 10^{23} unit cells, how many atoms are present in that 50 g sample?",
+          "opts": [
+            "2.5 x 10^{23} atoms",
+            "5.0 x 10^{23} atoms",
+            "1.0 x 10^{24} atoms"
+          ],
+          "ans": 2,
+          "why": "Every FCC unit cell contains 4 atoms, so 4 × 2.5 × 10^{23} = 1.0 × 10^{24} atoms."
+        }
+      }
     },
     {
       "id": "s09",
@@ -682,7 +1003,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1yVypl7qVbc5risJAJXA2SkgBI0MG4_PS/view",
-      "pageRange": "16–20"
+      "pageRange": "16–20",
+      "deep": {
+        "hook": "Even the most carefully tiled floor has occasional flaws: maybe a pair of black-and-white tiles is missing completely (Schottky defect, making the floor lighter), or a small tile slipped out of its spot and got wedged in a crack nearby (Frenkel defect, same total weight!). Remarkably, these tiny imperfections give rubies their red colour and make heated table salt glow yellow via trapped electrons called F-centres.",
+        "aha": "Schottky defects remove paired cation-anion vacancies (lowering density), whereas Frenkel defects shift a small cation into an interstitial void (keeping density unchanged).",
+        "example": {
+          "prompt": "Distinguish Schottky and Frenkel defects in ionic crystals and identify the unique halide that exhibits both.",
+          "steps": [
+            {
+              "math": "Schottky: equal cation & anion vacancies -> density DECREASES (NaCl, KCl, CsCl)",
+              "why": "Because ions actually leave the crystal lattice while keeping electrical neutrality, mass drops while volume stays constant."
+            },
+            {
+              "math": "Frenkel: small cation moves to interstitial void -> density UNCHANGED (ZnS, AgCl, AgI)",
+              "why": "No ion leaves the crystal—it merely relocates into an empty pocket, favoured when cation is much smaller than anion."
+            },
+            {
+              "math": "AgBr shows BOTH Schottky and Frenkel defects; NaCl heated in Na vapour forms F-centres",
+              "why": "Ag^{+} has an intermediate radius allowing both mechanisms, while F-centres are anionic vacancies trapping unpaired electrons that absorb visible light."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Frenkel defect lowers crystal density because it creates a vacancy at the cation's original site.",
+          "reality": "Density is UNCHANGED in a Frenkel defect! The cation did not leave the crystal—it is still sitting inside a nearby interstitial void, so total mass per unit volume stays identical."
+        },
+        "check": {
+          "q": "Which ionic crystal is the classic Balbharati example that shows BOTH Schottky and Frenkel defects?",
+          "opts": [
+            "NaCl",
+            "AgBr",
+            "ZnS"
+          ],
+          "ans": 1,
+          "why": "Silver bromide (AgBr) has an ionic radius ratio right at the boundary, allowing it to form both paired vacancies and interstitial Ag^{+} ions."
+        }
+      }
     },
     {
       "id": "s10",
@@ -760,7 +1116,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1sqGpirV-dx5jsFwE2sorNubJNU85IMUb/view",
-      "pageRange": "20–23"
+      "pageRange": "20–23",
+      "deep": {
+        "hook": "Think of a two-story highway: the ground floor (valence band) is bumper-to-bumper with cars (electrons) that can't move, while the expressway upstairs (conduction band) is wide open. In metals, the ramps overlap so cars zoom upstairs freely; in silicon semiconductors, there is a small ramp jump that heat helps cars clear; in glass insulators, the upper deck is impossibly high up.",
+        "aha": "Electrical conductivity is governed by the energy band gap between the filled valence band and empty conduction band: zero in metals, small in semiconductors, and huge in insulators.",
+        "example": {
+          "prompt": "Explain why heating a copper wire reduces its conductivity, whereas heating a silicon chip increases its conductivity.",
+          "steps": [
+            {
+              "math": "Metals (Cu): Valence & conduction bands overlap (E_{g} = 0)",
+              "why": "Copper already has plenty of free conduction electrons at room temperature, so heating does not meaningfully increase carrier count."
+            },
+            {
+              "math": "Heating Cu -> stronger lattice vibrations -> more electron scattering -> conductivity drops",
+              "why": "Thermal agitation of metal cations obstructs drifting electrons, increasing electrical resistance."
+            },
+            {
+              "math": "Semiconductors (Si): Small band gap E_{g} -> heat excites more e^{-} across gap -> conductivity rises",
+              "why": "In Si/Ge, raising temperature exponentially boosts the number of electrons jumping into the conduction band, outweighing scattering."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "All solids conduct electricity better when heated because electrons move faster at higher temperatures.",
+          "reality": "Only SEMICONDUCTORS increase conductivity with temperature! Metals actually become WORSE conductors when heated because vibrating kernels scatter the free electrons."
+        },
+        "check": {
+          "q": "In band theory, an insulator fails to conduct electricity at room temperature because:",
+          "opts": [
+            "It has no valence electrons at all",
+            "Its valence and conduction bands overlap completely",
+            "The forbidden energy gap between filled valence band and empty conduction band is very large"
+          ],
+          "ans": 2,
+          "why": "Thermal energy at room temperature cannot push electrons across a large forbidden band gap, so the conduction band remains empty."
+        }
+      }
     },
     {
       "id": "s11",
@@ -835,7 +1226,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1tN2WmsZttR7T52X1CPk3Lage1e1RP4hU/view",
-      "pageRange": "23–25"
+      "pageRange": "23–25",
+      "deep": {
+        "hook": "Pure silicon is like a chess board where every square holds 4 bonding electrons—neat, but a bit sluggish. Swap just one silicon atom in a million with phosphorus (5 valence electrons), and that 5th spare electron roams free (n-type); swap with boron (3 valence electrons), and the missing seat acts like a moving positive bubble or 'hole' (p-type). Meanwhile, unpaired spinning electrons act like tiny bar magnets, turning iron into a permanent ferromagnet.",
+        "aha": "Group-15 doping adds free negative electrons (n-type) and Group-13 doping creates positive holes (p-type), while unpaired electron spins govern diamagnetism, paramagnetism, and ferromagnetism.",
+        "example": {
+          "prompt": "Predict the semiconductor type when Ge (Group 14) is doped with As (Group 15) vs Ga (Group 13), and classify NaCl, O_{2}, and Fe magnetically.",
+          "steps": [
+            {
+              "math": "Ge + As (Group 15, 5 valence e^{-}) -> n-type semiconductor",
+              "why": "Four electrons form covalent bonds with Ge neighbours while the fifth extra electron becomes a mobile negative carrier."
+            },
+            {
+              "math": "Ge + Ga (Group 13, 3 valence e^{-}) -> p-type semiconductor",
+              "why": "Ga lacks one electron to complete four bonds, creating an electron-deficient positive hole that moves as nearby electrons hop in."
+            },
+            {
+              "math": "NaCl: Diamagnetic (all paired); O_{2}: Paramagnetic (unpaired); Fe: Ferromagnetic (aligned domains)",
+              "why": "Paired spins cancel magnetic fields, isolated unpaired spins align weakly, and iron's domains lock together permanently."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "An n-type semiconductor carries a net negative electrical charge, and a p-type carries a net positive charge.",
+          "reality": "BOTH n-type and p-type semiconductors are 100% ELECTRICALLY NEUTRAL overall! Neutral P or B atoms (protons = electrons) were added to neutral Si—the letters 'n' and 'p' only name the majority mobile charge carrier."
+        },
+        "check": {
+          "q": "Which magnetic material retains permanent magnetism even after the external magnetic field is removed?",
+          "opts": [
+            "Diamagnetic (e.g., H_{2}O, NaCl)",
+            "Paramagnetic (e.g., Cu^{2+}, O_{2})",
+            "Ferromagnetic (e.g., Fe, Co, Ni, CrO_{2})"
+          ],
+          "ans": 2,
+          "why": "In ferromagnetic solids, magnetic domains align parallel and stay locked in alignment even after the external field is switched off."
+        }
+      }
     },
     {
       "id": "s12",
@@ -901,7 +1327,42 @@
         ]
       },
       "driveUrl": "https://drive.google.com/file/d/1D3iBsdUt2Lf5xUcGEN8jGBy22ng5gnA5/view",
-      "pageRange": "25–27"
+      "pageRange": "25–27",
+      "deep": {
+        "hook": "Board numericals in Solid State are like detective puzzles where every clue connects through one master web: lattice type gives Z and the r-to-a link, density links Z, M, and a^{3}, and packing/defects explain real-world properties. Once you spot which single unit conversion (pm to cm!) is hiding in the question, the rest drops out cleanly in three lines.",
+        "aha": "Mastering Solid State board problems comes down to linking Z (1, 2, 4), edge-radius geometry, rho = nM/(a^{3}N_{A}), and strict 1 pm = 10^{-10} cm conversions.",
+        "example": {
+          "prompt": "An element with molar mass 27 g/mol forms a cubic unit cell with edge length 405 pm and density 2.7 g/cm^{3}. Identify the cubic lattice type.",
+          "steps": [
+            {
+              "math": "a = 405 pm = 4.05 x 10^{-8} cm  =>  a^{3} = 6.643 x 10^{-23} cm^{3}",
+              "why": "Convert picometres to centimetres first so a^{3} matches density in g/cm^{3}."
+            },
+            {
+              "math": "n = (rho a^{3} N_{A}) / M = (2.7 x 6.643 x 10^{-23} x 6.022 x 10^{23}) / 27",
+              "why": "Rearrange the density equation to solve for Z (number of atoms per unit cell)."
+            },
+            {
+              "math": "n = 108.0 / 27 = 4  =>  Face-Centred Cubic (FCC / ccp)",
+              "why": "Getting Z = 4 uniquely identifies the unit cell as Face-Centred Cubic (this metal is Aluminium)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Mixing up atomic radius r with edge length a when plugging into rho = nM / (a^{3} N_{A}).",
+          "reality": "The density formula ALWAYS uses unit-cell edge length a, NEVER atomic radius r! If the problem gives r, first convert: a = 2r (SC), a = 4r/sqrt(3) (BCC), or a = 2*sqrt(2)*r (FCC)."
+        },
+        "check": {
+          "q": "If an FCC metal has atomic radius r = 141.4 pm, what is its unit-cell edge length a?",
+          "opts": [
+            "282.8 pm",
+            "400.0 pm",
+            "163.3 pm"
+          ],
+          "ans": 1,
+          "why": "For FCC, a = 2 * sqrt(2) * r = 2 * 1.414 * 141.4 pm = 400.0 pm."
+        }
+      }
     }
   ],
   "board": [

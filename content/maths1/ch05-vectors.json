@@ -70,7 +70,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1GXLHjem6Ldcpley3zR8of6olGGs-wX6M/view",
-      "pageRange": "133–151"
+      "pageRange": "133–151",
+      "deep": {
+        "hook": "Think of a vector as a treasure-map instruction: 'Walk 3 steps east and 4 steps north.' Unlike a plain distance, it carries BOTH size and direction. If you want to find a checkpoint dividing a road from A to B in ratio m : n, the section formula takes a weighted average of the two endpoints — just like finding the balance point of a seesaw!",
+        "aha": "A point R dividing AB internally in ratio m : n has position vector r = (mb + na)/(m + n), and three vectors are coplanar iff their scalar triple product [a b c] = 0.",
+        "example": {
+          "prompt": "Find the position vector of point R dividing the join of A(2î − ĵ + 3k̂) and B(−î + 2ĵ + 6k̂) internally in the ratio 2 : 1.",
+          "steps": [
+            {
+              "math": "r = (m·b + n·a) / (m + n)  with m = 2, n = 1",
+              "why": "Notice the cross-pairing: ratio m multiplies the FAR endpoint b, and n multiplies a."
+            },
+            {
+              "math": "2b + 1a = 2(−î + 2ĵ + 6k̂) + (2î − ĵ + 3k̂) = 0î + 3ĵ + 15k̂",
+              "why": "Add corresponding î, ĵ, k̂ components carefully to form the numerator vector."
+            },
+            {
+              "math": "r = (3ĵ + 15k̂) / 3 = ĵ + 5k̂",
+              "why": "Divide each component by m + n = 3 to obtain the position vector of R."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Multiplying m with a and n with b in the section formula, or using '+' instead of '−' for external division.",
+          "reality": "Remember: internal division is (mb + na)/(m + n), and external division replaces '+' with '−': (mb − na)/(m − n)."
+        },
+        "check": {
+          "q": "Three non-zero vectors a, b, c are coplanar if and only if:",
+          "opts": [
+            "a + b + c = 0",
+            "Scalar triple product [a b c] = 0",
+            "a · b = 0"
+          ],
+          "ans": 1,
+          "why": "|[a b c]| equals the volume of the parallelepiped formed by a, b, c; volume is 0 precisely when all three lie in the same plane."
+        }
+      }
     },
     {
       "id": "s02",
@@ -125,7 +160,52 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/13cmgHCkX_7b4gaaXz6hJB25EqhGwfqjf/view",
-      "pageRange": "151–164"
+      "pageRange": "151–164",
+      "deep": {
+        "hook": "Imagine shining a flashlight straight down onto vector b to see the shadow cast by vector a. The dot product a · b measures how strongly two vectors point along the same direction (shadow length × |b|). When two vectors meet at 90°, the shadow shrinks to zero — so dot product = 0 is the fastest perpendicularity test in geometry!",
+        "aha": "The dot product a · b = |a||b| cos θ gives a pure scalar: zero means perpendicular, and dividing by |b| gives the exact projection of a along b.",
+        "example": {
+          "prompt": "Find the scalar projection of a = 2î + 3ĵ + 2k̂ on b = î + 2ĵ + k̂.",
+          "steps": [
+            {
+              "math": "a · b = (2)(1) + (3)(2) + (2)(1) = 2 + 6 + 2 = 10",
+              "why": "Multiply matching î, ĵ, k̂ components and sum them to compute the dot product."
+            },
+            {
+              "math": "|b| = √(1^{2} + 2^{2} + 1^{2}) = √6",
+              "why": "We need the magnitude of the target vector b onto which vector a is being projected."
+            },
+            {
+              "math": "Projection of a on b = (a · b) / |b| = 10 / √6",
+              "why": "Dividing a · b by |b| leaves |a| cos θ, the exact signed shadow length of a along b."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Dividing by |a| instead of |b| when finding the projection of a ON b.",
+          "reality": "Always divide by the magnitude of the vector AFTER the word 'on'! Projection of a ON b is (a · b)/|b|."
+        },
+        "check": {
+          "q": "If a line makes angles α, β, γ with the X, Y, Z axes, what is the value of cos^{2}α + cos^{2}β + cos^{2}γ?",
+          "opts": [
+            "0",
+            "1",
+            "3"
+          ],
+          "ans": 1,
+          "why": "The direction cosines (l, m, n) = (cos α, cos β, cos γ) form a unit vector along the line, so l^{2} + m^{2} + n^{2} = 1."
+        },
+        "lab": {
+          "type": "maths_vec_lpp",
+          "title": "Dot Product & Scalar Projection Lab",
+          "params": {
+            "preset": "vectors",
+            "th": 60,
+            "la": 4,
+            "lb": 3
+          }
+        }
+      }
     },
     {
       "id": "s03",
@@ -180,7 +260,77 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1_hQB1W-oE2f342BzxuxhgqwU6J_juaEP/view",
-      "pageRange": "164–193"
+      "pageRange": "164–193",
+      "deep": {
+        "hook": "When you tighten a bolt with a wrench, pushing straight along the handle does nothing, while pushing at 90° twists the bolt straight out of the wall. That's the cross product a × b: it produces a NEW vector perpendicular to both a and b, and its length equals the exact area of the parallelogram spanned by them!",
+        "aha": "The cross product a × b is perpendicular to both a and b with magnitude |a × b| = |a||b| sin θ (parallelogram area), while |[a b c]| gives parallelepiped volume.",
+        "example": {
+          "prompt": "Find the area of the triangle with adjacent sides a = î + 2ĵ + 3k̂ and b = 3î − 2ĵ + k̂.",
+          "steps": [
+            {
+              "math": "a × b = | î  ĵ  k̂ ; 1  2  3 ; 3 −2  1 | = î(2 + 6) − ĵ(1 − 9) + k̂(−2 − 6)",
+              "why": "Expand the 3×3 determinant to obtain the vector cross product a × b."
+            },
+            {
+              "math": "a × b = 8î + 8ĵ − 8k̂  =>  |a × b| = √(64 + 64 + 64) = 8√3",
+              "why": "The magnitude |a × b| represents the area of the full parallelogram formed by a and b."
+            },
+            {
+              "math": "Area of triangle = (1/2)|a × b| = 4√3 sq. units",
+              "why": "A triangle is half of the parallelogram spanned by the same two adjacent sides."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Assuming a × b = b × a (commutative) or forgetting the ½ factor for triangle area.",
+          "reality": "Cross product is ANTI-commutative (b × a = −(a × b)), and triangle area is ½|a × b| while tetrahedron volume is (1/6)|[a b c]|."
+        },
+        "check": {
+          "q": "If two non-zero vectors a and b are parallel (collinear), what is a × b?",
+          "opts": [
+            "1",
+            "0 (zero vector)",
+            "|a||b|"
+          ],
+          "ans": 1,
+          "why": "For parallel vectors θ = 0° or 180°, so sin θ = 0 and the parallelogram collapses to zero area, giving a × b = 0."
+        },
+        "lab": {
+          "type": "maths_vec_lpp",
+          "title": "Cross Product & Parallelogram Area Explorer",
+          "params": {
+            "preset": "vectors",
+            "th": 90,
+            "la": 3.5,
+            "lb": 3
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m1-vector-ops.svg",
+          "ref": "Balbharati Maths I Ch 5 · §5.3–5.4",
+          "caption": "Geometric meaning of scalar dot product (projection |a|cos θ) and vector cross product (parallelogram area |a×b|).",
+          "hotspots": [
+            {
+              "x": 19,
+              "y": 71,
+              "label": "Scalar Projection |a| cos θ",
+              "note": "Projection of a on b is (a·b)/|b|; a ⊥ b iff a·b = 0."
+            },
+            {
+              "x": 57,
+              "y": 35,
+              "label": "Perpendicular Vector a × b",
+              "note": "Direction follows right-hand thumb rule, normal to the plane of a and b."
+            },
+            {
+              "x": 74,
+              "y": 63,
+              "label": "Parallelogram Area |a × b|",
+              "note": "|a × b| = |a||b| sin θ; triangle area with adjacent sides a, b is ½|a × b|."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

@@ -24,7 +24,49 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/12kLPMV_EVpbJCipj_qz3g-NS7GsutmyR/view",
-      "pageRange": "109–112"
+      "pageRange": "109–112",
+      "deep": {
+        "hook": "Pull a child on a playground swing back and let go: the farther you pull them from the center, the harder gravity tugs them back toward the middle! That 'pull-back proportional to stretch' is the signature of Simple Harmonic Motion (S.H.M.). Whether it is a car's shock-absorber spring, a vibrating guitar string, or a swinging pendulum, every gentle back-and-forth vibration obeys the exact same differential equation.",
+        "aha": "Linear S.H.M. occurs whenever restoring force is directly proportional and opposite to displacement (F = −kx), yielding differential equation d^{2}x/dt^{2} + ω^{2}x = 0 with ω = √(k/m).",
+        "example": {
+          "prompt": "A block of mass m = 0.5 kg attached to a spring of force constant k = 50 N/m performs linear S.H.M. Find its angular frequency ω and time period T.",
+          "steps": [
+            {
+              "math": "ω = √(k / m) = √(50 / 0.5) = √(100) = 10 rad/s",
+              "why": "Angular frequency is set by the ratio of spring stiffness k to mass inertia m."
+            },
+            {
+              "math": "T = 2π / ω = (2 × 3.142) / 10",
+              "why": "One full oscillation spans 2π radians of phase, so divide 2π by angular frequency ω."
+            },
+            {
+              "math": "T = 0.628 s",
+              "why": "Notice the time period does NOT depend on how far you pulled the spring (amplitude A)!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "In F = −kx, the minus sign means the force is always in the negative x-direction.",
+          "reality": "The minus sign means F is ALWAYS OPPOSITE to displacement x: when x is positive (right), F pulls left; when x is negative (left), F pushes right—always pointing toward the mean position. Mention this in 2-mark 'Define Linear S.H.M.' answers!"
+        },
+        "check": {
+          "q": "At which position during linear S.H.M. is the restoring force F = −kx equal to zero?",
+          "opts": [
+            "At the positive extreme position (x = +A)",
+            "At the mean equilibrium position (x = 0)",
+            "Halfway between mean and extreme (x = A/2)"
+          ],
+          "ans": 1,
+          "why": "When displacement x = 0 at the mean position, F = −k(0) = 0, though the particle shoots right past due to its maximum momentum."
+        },
+        "lab": {
+          "type": "wave_shm",
+          "title": "Explore S.H.M. Wave & Restoring Motion",
+          "params": {
+            "preset": "shm"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -39,7 +81,80 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1777pPOzTGhws0Sxiok_FJ8j9mJ2KAX6v/view",
-      "pageRange": "112–118"
+      "pageRange": "112–118",
+      "deep": {
+        "hook": "Watch the shadow of a rotating ceiling-fan tip cast onto a side wall by a horizontal torch: the fan tip moves smoothly in a circle, yet its wall shadow glides back and forth in pure S.H.M.! Right at the middle the shadow zips at top speed with zero acceleration; at the turn-around ends it pauses for an instant (v = 0) while acceleration pulls hardest to reverse its motion.",
+        "aha": "S.H.M. is the projection of uniform circular motion on a diameter: x = A sin(ωt + φ), v = ±ω√(A^{2} − x^{2}), and a = −ω^{2}x, with velocity leading displacement by π/2.",
+        "example": {
+          "prompt": "A particle executes S.H.M. of amplitude A = 10 cm and angular frequency ω = 4 rad/s. Find its maximum speed v_{max} and speed at displacement x = 6 cm.",
+          "steps": [
+            {
+              "math": "v_{max} = A ω = 0.10 × 4 = 0.40 m/s",
+              "why": "Speed peaks at the mean position (x = 0) where all energy is kinetic."
+            },
+            {
+              "math": "v = ω √(A^{2} − x^{2}) = 4 × √(0.10^{2} − 0.06^{2})",
+              "why": "Use the velocity-displacement relation for any intermediate position x."
+            },
+            {
+              "math": "v = 4 × √(0.0064) = 4 × 0.08 = 0.32 m/s",
+              "why": "At x = 6 cm (a 3-4-5 triangle!), the particle still retains 80% of its maximum speed."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "At the extreme position where velocity is zero, acceleration must also be zero.",
+          "reality": "At the extreme position (x = ±A), velocity is momentarily zero, but restoring force and acceleration are MAXIMUM (|a_{max}| = ω^{2}A) because that is what turns the particle around!"
+        },
+        "check": {
+          "q": "What is the phase difference between displacement x(t) and acceleration a(t) in linear S.H.M.?",
+          "opts": [
+            "0 rad (in phase)",
+            "π/2 rad (90°)",
+            "π rad (180°, completely opposite phase)"
+          ],
+          "ans": 2,
+          "why": "Since a = −ω^{2}x = ω^{2}A sin(ωt + φ + π), acceleration is always directed opposite to displacement, a phase shift of π radians."
+        },
+        "lab": {
+          "type": "wave_shm",
+          "title": "Explore S.H.M. Amplitude, Frequency & Phase",
+          "params": {
+            "preset": "shm"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p5-shm-phasor.svg",
+          "ref": "Balbharati Physics Ch. 5, Fig. 5.9",
+          "caption": "Projection of uniform circular motion on a diameter producing simple harmonic motion x(t) and velocity v(t).",
+          "hotspots": [
+            {
+              "x": 38,
+              "y": 32,
+              "label": "Reference particle P",
+              "note": "Revolves at constant angular speed ω around a circle of radius equal to amplitude A."
+            },
+            {
+              "x": 25,
+              "y": 32,
+              "label": "SHM projection (x = A sin ωt)",
+              "note": "Foot of the perpendicular oscillates linearly along the vertical diameter between +A and −A."
+            },
+            {
+              "x": 62,
+              "y": 30,
+              "label": "Displacement wave x(t)",
+              "note": "Sinusoidal variation with period T = 2π/ω; acceleration a = −ω²x is opposite in phase."
+            },
+            {
+              "x": 68,
+              "y": 74,
+              "label": "Velocity wave v(t)",
+              "note": "Leads displacement by π/2 rad: v = Aω cos(ωt), peaking at the mean position."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -53,7 +168,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1I1Lcg4vbfn6Jgbf5sAT0xjlvdxIXkOud/view",
-      "pageRange": "118–122"
+      "pageRange": "118–122",
+      "deep": {
+        "hook": "Think of an oscillating swing as a continuous relay race between two kinds of energy: at the highest point all energy is stored as potential energy (PE), and as it swoops through the bottom all of that PE transforms into kinetic energy (KE)! Yet the total bank balance E = KE + PE never drops by a single Joule. And when two S.H.M.s of the same frequency push the same particle together, their amplitudes combine just like vectors!",
+        "aha": "In S.H.M., KE = ½k(A^{2} − x^{2}) and PE = ½kx^{2} trade off while total energy E = ½kA^{2} stays constant; two collinear S.H.M.s combine to R = √(A_{1}^{2} + A_{2}^{2} + 2A_{1}A_{2} cos Δφ).",
+        "example": {
+          "prompt": "At what displacement x from the mean position is the kinetic energy of a particle in S.H.M. equal to its potential energy (amplitude = A)?",
+          "steps": [
+            {
+              "math": "KE = PE  ⇒  ½ k (A^{2} − x^{2}) = ½ k x^{2}",
+              "why": "Equate the standard S.H.M. kinetic and potential energy expressions at displacement x."
+            },
+            {
+              "math": "A^{2} − x^{2} = x^{2}  ⇒  2 x^{2} = A^{2}",
+              "why": "Cancel ½k from both sides and collect the x^{2} terms."
+            },
+            {
+              "math": "x = ± A / √2 ≈ ±0.707 A",
+              "why": "At 70.7% of the amplitude (NOT at A/2!), energy splits 50-50 between KE and PE."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "KE equals PE halfway to the extreme position (x = A/2).",
+          "reality": "At x = A/2, PE = ½k(A/2)^{2} = ¼E while KE = ¾E! Because energy scales as x^{2}, the 50-50 split happens at x = A/√2. Also remember KE and PE oscillate at TWICE the frequency (2n) of the S.H.M.!"
+        },
+        "check": {
+          "q": "If the amplitude A of an S.H.M. is doubled while keeping mass and frequency fixed, how does its total mechanical energy E change?",
+          "opts": [
+            "It doubles",
+            "It becomes four times larger",
+            "It stays the same"
+          ],
+          "ans": 1,
+          "why": "Total energy E = ½mω^{2}A^{2} is proportional to A^{2}, so doubling amplitude quadruples the total energy."
+        }
+      }
     },
     {
       "id": "s04",
@@ -66,7 +216,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/190KOZixncAcjhlJ50sCPTQAv_awFf2qR/view",
-      "pageRange": "122–125"
+      "pageRange": "122–125",
+      "deep": {
+        "hook": "Grandfather wall clocks have kept time for centuries using nothing more than a brass bob swinging on a rod! Galileo famously discovered by watching a swaying church chandelier against his own pulse that a pendulum's tick-tock time does NOT care whether the bob is light or heavy, nor how wide a gentle swing is—it depends only on string length L and gravity g. A 'seconds pendulum' takes 1 second each way (T = 2 s) and is almost exactly 1 meter long!",
+        "aha": "For small angles, a simple pendulum executes S.H.M. with period T = 2π√(L/g), independent of mass and amplitude; a seconds pendulum has T = 2 s and length L = g/π^{2} ≈ 0.994 m.",
+        "example": {
+          "prompt": "Calculate the length of a seconds pendulum at a place where g = 9.8 m/s^{2}.",
+          "steps": [
+            {
+              "math": "T = 2 s  and  T = 2π √(L / g)",
+              "why": "A seconds pendulum completes one half-swing per second, so its full period is 2 seconds."
+            },
+            {
+              "math": "2 = 2π √(L / 9.8)  ⇒  1 = π^{2} (L / 9.8)",
+              "why": "Divide both sides by 2 and square to remove the square root."
+            },
+            {
+              "math": "L = 9.8 / (3.142)^{2} ≈ 0.993 m",
+              "why": "Nearly 1 meter—which is why grandfather clock pendulums are about a meter tall!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "A seconds pendulum has a time period of T = 1 second.",
+          "reality": "A seconds pendulum has T = 2 seconds (1 second to swing left-to-right, 1 second to swing back)! Putting T = 1 s in numericals gives a length 4 times too short—a classic MSBSHSE trap."
+        },
+        "check": {
+          "q": "If you take a pendulum clock from Earth to the Moon (where g_{Moon} = g_{Earth}/6), what happens to the clock?",
+          "opts": [
+            "It runs faster (gains time)",
+            "It runs slower (loses time)",
+            "It keeps the exact same time"
+          ],
+          "ans": 1,
+          "why": "Since T = 2π√(L/g), smaller gravity g makes each swing take √6 ≈ 2.45 times longer, so the clock ticks slower."
+        }
+      }
     },
     {
       "id": "s05",
@@ -80,7 +265,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1NHAHug-M5Coi7NsV8JB-ndtoAiNQ4ezb/view",
-      "pageRange": "125–130"
+      "pageRange": "125–130",
+      "deep": {
+        "hook": "Push a playground swing once and stop: air drag and hinge friction steadily shrink each swing until it stops—that is damped oscillation. Now push the swing gently in rhythm with its natural tick-tock frequency, and the swing climbs sky-high! That dramatic boost when driving frequency matches natural frequency is resonance—useful for tuning a radio, yet dangerous enough to collapse a bridge if soldiers march in step!",
+        "aha": "Angular S.H.M. obeys τ = −cθ (giving T = 2π√(I/μB) for a bar magnet), friction causes damped decay, and forced vibrations peak sharply at resonance when f_{drive} = f_{natural}.",
+        "example": {
+          "prompt": "A bar magnet of moment of inertia I = 4 × 10^{-5} kg·m^{2} and magnetic dipole moment μ = 0.4 A·m^{2} oscillates in a uniform magnetic field B = 10^{-3} T. Find its period T.",
+          "steps": [
+            {
+              "math": "T = 2π √(I / (μ B))",
+              "why": "The restoring magnetic torque τ = −μB sinθ ≈ −μBθ drives angular S.H.M. with c = μB."
+            },
+            {
+              "math": "T = 2 × 3.142 × √((4 × 10^{-5}) / (0.4 × 10^{-3}))",
+              "why": "Substitute moment of inertia I, dipole moment μ, and magnetic field B in SI units."
+            },
+            {
+              "math": "T = 6.284 × √(0.1) ≈ 1.99 s",
+              "why": "Stronger magnetic field B pulls the magnet back faster, shortening its oscillation period."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Damping only reduces amplitude and never changes the oscillation frequency.",
+          "reality": "Light damping lowers the angular frequency slightly to ω' = √(k/m − (b/2m)^{2}) while amplitude decays exponentially as A(t) = A_{0}e^{-bt/2m}. In MSBSHSE theory answers, draw the exponentially decaying envelope around the sine wave!"
+        },
+        "check": {
+          "q": "Why are soldiers ordered to 'break step' (not march in unison) while crossing a suspension bridge?",
+          "opts": [
+            "To reduce their total weight on the bridge",
+            "To avoid matching the bridge's natural frequency and triggering destructive resonance",
+            "To increase air damping around the cables"
+          ],
+          "ans": 1,
+          "why": "If marching cadence matches the bridge's natural oscillation frequency, resonance builds dangerously large vibrations that can snap the structure."
+        }
+      }
     }
   ],
   "formulas": [

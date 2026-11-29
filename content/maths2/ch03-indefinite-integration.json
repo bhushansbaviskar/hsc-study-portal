@@ -70,7 +70,50 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1pAIO_yERmc5A5l5clOAQIE8kE0ZVdsRe/view",
-      "pageRange": "95–112"
+      "pageRange": "95–112",
+      "deep": {
+        "hook": "Integration is differentiation played in reverse — like rewinding a movie from velocity back to position! Because any constant disappears when you differentiate, rewinding always leaves an unknown constant '+ c'. And substitution is just the Chain Rule in reverse: spot a chunk f(x) sitting right next to its own derivative f'(x)dx, swap in t = f(x), and the whole integral shrinks to a one-liner!",
+        "aha": "Whenever an integrand contains f(x) together with its derivative f'(x)dx, substitute t = f(x) — especially for ∫ f'(x)/f(x) dx = log|f(x)| + c.",
+        "example": {
+          "prompt": "Evaluate ∫ (2x + 3) / (x^{2} + 3x + 5) dx.",
+          "steps": [
+            {
+              "math": "Let t = x^{2} + 3x + 5  =>  dt = (2x + 3) dx",
+              "why": "Notice the numerator (2x + 3) is the exact derivative of the denominator x^{2} + 3x + 5."
+            },
+            {
+              "math": "I = ∫ (1/t) dt = log|t| + c",
+              "why": "Replacing the expression with t turns it into the elementary standard integral ∫ (1/t) dt."
+            },
+            {
+              "math": "I = log|x^{2} + 3x + 5| + c",
+              "why": "Always substitute back in terms of the original variable x and include the constant + c."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting '+ c' at the end of an indefinite integral, or forgetting to replace t back with x.",
+          "reality": "Dropping '+ c' costs ½ mark on every indefinite integral in HSC board exams — make '+ c' an automatic reflex!"
+        },
+        "check": {
+          "q": "What is ∫ e^{x} [sin x + cos x] dx?",
+          "opts": [
+            "e^{x} cos x + c",
+            "e^{x} sin x + c",
+            "e^{x} (sin x + cos x) + c"
+          ],
+          "ans": 1,
+          "why": "Using the golden corollary ∫ e^{x}[f(x) + f'(x)] dx = e^{x} f(x) + c with f(x) = sin x and f'(x) = cos x gives e^{x} sin x + c."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Antiderivative & Area Accumulation Explorer",
+          "params": {
+            "preset": "integral",
+            "n": 10
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -130,7 +173,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1uyXIWA-vqBNPemVPOGaXRPFJNhncJKtA/view",
-      "pageRange": "112–125"
+      "pageRange": "112–125",
+      "deep": {
+        "hook": "Any messy quadratic denominator like x^{2} + 6x + 13 looks intimidating until you complete the square: (x + 3)^{2} + 2^{2}! The moment you rewrite ax^{2} + bx + c as a sum or difference of two squares, every single integral drops neatly into one of the six famous special formulas (tan^{-1}, sin^{-1}, or log).",
+        "aha": "Complete the square on ax^{2} + bx + c (making the x^{2} coefficient 1 first) to reduce 1/(ax^{2} + bx + c) and 1/√(ax^{2} + bx + c) into standard X^{2} ± a^{2} forms.",
+        "example": {
+          "prompt": "Evaluate ∫ dx / (x^{2} + 4x + 13).",
+          "steps": [
+            {
+              "math": "x^{2} + 4x + 13 = (x^{2} + 4x + 4) + 9 = (x + 2)^{2} + 3^{2}",
+              "why": "Add and subtract (half of 4)^{2} = 4 to complete the square into X^{2} + a^{2} form."
+            },
+            {
+              "math": "I = ∫ dx / [(x + 2)^{2} + 3^{2}]",
+              "why": "Recognize the standard form ∫ dx / (X^{2} + a^{2}) = (1/a) tan^{-1}(X/a) + c with X = x + 2 and a = 3."
+            },
+            {
+              "math": "I = (1/3) tan^{-1}((x + 2)/3) + c",
+              "why": "Apply the formula directly (since dX/dx = 1) and add the integration constant + c."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Forgetting to factor out 'a' when the coefficient of x^{2} is not 1 (e.g., 2x^{2} + 4x + 5), or confusing log|(x − a)/(x + a)| with log|(a + x)/(a − x)|.",
+          "reality": "ALWAYS pull out the coefficient of x^{2} before completing the square! And check signs: x^{2} − a^{2} has (x − a) on top; a^{2} − x^{2} has (a + x) on top."
+        },
+        "check": {
+          "q": "Which standard formula evaluates ∫ dx / √(a^{2} − x^{2})?",
+          "opts": [
+            "(1/a) sin^{-1}(x/a) + c",
+            "sin^{-1}(x/a) + c",
+            "log|x + √(a^{2} − x^{2})| + c"
+          ],
+          "ans": 1,
+          "why": "Unlike tan^{-1} which carries a 1/a outside, ∫ dx / √(a^{2} − x^{2}) = sin^{-1}(x/a) + c has NO 1/a factor in front!"
+        }
+      }
     },
     {
       "id": "s03",
@@ -190,7 +268,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1TFY-xbTF-b6I47nN2U6fb0TzuBLrUwTM/view",
-      "pageRange": "125–150"
+      "pageRange": "125–150",
+      "deep": {
+        "hook": "When two unrelated functions multiply (like x · e^{x} or x · log x), plain substitution gets stuck. Integration by Parts is the Product Rule in reverse — and the LIATE priority list (Log, Inverse-trig, Algebraic, Trig, Exponential) tells you which factor is easier to differentiate (u) vs integrate (v). Meanwhile, Partial Fractions breaks a complicated fraction back into bite-sized simple fractions before integrating!",
+        "aha": "Choose u by LIATE for ∫ u v dx = u∫v dx − ∫[(du/dx)∫v dx] dx, and split proper rational functions P(x)/Q(x) into partial fractions before integrating.",
+        "example": {
+          "prompt": "Evaluate ∫ x · e^{x} dx using integration by parts.",
+          "steps": [
+            {
+              "math": "By LIATE: u = x (Algebraic),  v = e^{x} (Exponential)",
+              "why": "Algebraic (A) comes before Exponential (E) in LIATE, so choosing u = x makes du/dx = 1 simplify the second integral."
+            },
+            {
+              "math": "I = x ∫ e^{x} dx − ∫ [ (d/dx(x)) · ∫ e^{x} dx ] dx = x e^{x} − ∫ 1 · e^{x} dx",
+              "why": "Substitute u and v carefully into the by-parts formula u∫v dx − ∫(u' ∫v dx) dx."
+            },
+            {
+              "math": "I = x e^{x} − e^{x} + c = e^{x}(x − 1) + c",
+              "why": "Integrate the remaining e^{x}, factor out e^{x}, and attach + c."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Applying partial fractions directly to an IMPROPER rational function where degree(numerator) ≥ degree(denominator).",
+          "reality": "Partial fractions ONLY work on PROPER fractions (deg P < deg Q)! If deg P ≥ deg Q, perform polynomial long division first."
+        },
+        "check": {
+          "q": "Using the LIATE rule to evaluate ∫ x · log x dx, which function should be chosen as u?",
+          "opts": [
+            "u = x",
+            "u = log x",
+            "Either choice works equally well"
+          ],
+          "ans": 1,
+          "why": "Logarithmic (L) is #1 in LIATE — we know d/dx(log x) = 1/x easily, whereas integrating log x directly is harder."
+        }
+      }
     }
   ],
   "formulas": [

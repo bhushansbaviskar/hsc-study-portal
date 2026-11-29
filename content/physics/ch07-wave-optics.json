@@ -77,7 +77,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1dsRtMQ26ihdXHDuThKT7M3yCINDLJQco/view",
-      "pageRange": "158–165"
+      "pageRange": "158–165",
+      "deep": {
+        "hook": "Drop a pebble into a still pond and circular ripples spread outward. Now imagine every single drop along a ripple acting like a brand-new miniature pebble launching its own tiny wavelet—the smooth front edge touching all those wavelets is the next ripple! That was Christiaan Huygens' brilliant picture of light. Even better, it explains why light bends toward the normal when entering glass: the part of the wavefront entering glass slows down first, swinging the whole beam around like a car wheel hitting mud!",
+        "aha": "By Huygens' principle, every point on a wavefront emits secondary wavelets whose forward tangent envelope forms the new wavefront, proving Snell's law n = sin i / sin r = v_{1} / v_{2}.",
+        "example": {
+          "prompt": "Light of wavelength λ_{air} = 600 nm travels from air (n_{1} = 1) into glass of refractive index n_{2} = 1.5 (c = 3 × 10^{8} m/s). Find its speed and wavelength inside glass.",
+          "steps": [
+            {
+              "math": "v_{glass} = c / n = (3 × 10^{8}) / 1.5 = 2 × 10^{8} m/s",
+              "why": "Refractive index n = c/v tells how much slower light travels in the denser medium."
+            },
+            {
+              "math": "Frequency ν stays unchanged during refraction",
+              "why": "Waves cannot pile up or vanish at the glass boundary, so oscillations per second remain constant."
+            },
+            {
+              "math": "λ_{glass} = λ_{air} / n = 600 / 1.5 = 400 nm",
+              "why": "Since v = νλ and ν is constant, wavelength shrinks by the exact same factor n as speed."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "When light enters glass from air, its colour (frequency) changes because its wavelength shrinks.",
+          "reality": "Frequency ν is set solely by the source and NEVER changes during reflection or refraction! Only speed v and wavelength λ decrease by factor n. MSBSHSE 1-mark MCQs test this constantly."
+        },
+        "check": {
+          "q": "What is the shape of a wavefront emitted by a distant star as it arrives at Earth?",
+          "opts": [
+            "Spherical wavefront",
+            "Cylindrical wavefront",
+            "Plane wavefront"
+          ],
+          "ans": 2,
+          "why": "A tiny patch of an enormously large sphere (light-years in radius) is virtually flat, forming a plane wavefront."
+        }
+      }
     },
     {
       "id": "s02",
@@ -144,7 +179,86 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1azDIBv4fs6kBGMu_mWxdgvkrLrqxYxvM/view",
-      "pageRange": "165–168"
+      "pageRange": "165–168",
+      "deep": {
+        "hook": "Put on a pair of polarized sunglasses on a sunny highway and tilt your head sideways: suddenly the blinding white glare bouncing off car bonnets and wet roads vanishes! Why? Ordinary sunlight vibrates in all sideways directions perpendicular to the ray, like shaking a rope up-down and left-right at once. Reflection at a special angle—Brewster's angle—filters out one vibration completely, leaving pure plane-polarized glare that vertical Polaroid glasses block cleanly!",
+        "aha": "Polarization proves light is transverse; Malus' law gives transmitted intensity I = I_{0} cos^{2}θ, and Brewster's law gives complete reflection polarization at tan θ_{B} = n (where θ_{B} + r = 90°).",
+        "example": {
+          "prompt": "Find Brewster's polarizing angle θ_{B} and angle of refraction r for light going from air into glass of refractive index n = 1.5 (tan^{-1}(1.5) = 56.3°).",
+          "steps": [
+            {
+              "math": "tan θ_{B} = n = 1.5",
+              "why": "By Brewster's law, the tangent of the polarizing angle equals the refractive index of the denser medium."
+            },
+            {
+              "math": "θ_{B} = tan^{-1}(1.5) = 56.3°",
+              "why": "At 56.3°, the reflected ray is 100% linearly polarized perpendicular to the plane of incidence."
+            },
+            {
+              "math": "r = 90° − θ_{B} = 90° − 56.3° = 33.7°",
+              "why": "At Brewster's angle, the reflected and refracted rays are strictly perpendicular (θ_{B} + r = 90°)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "When unpolarized light of intensity I_{0} passes through a single Polaroid, its intensity becomes I_{0} cos^{2}θ.",
+          "reality": "For UNPOLARIZED light entering the FIRST Polaroid, the average of cos^{2}θ over all angles is ½, so intensity ALWAYS drops to I_{0}/2! Malus' law I = I_{1} cos^{2}θ applies to the SECOND Polaroid (analyser) receiving already-polarized light."
+        },
+        "check": {
+          "q": "Why can longitudinal sound waves in air NOT be polarized?",
+          "opts": [
+            "Sound waves travel too slowly",
+            "Sound vibrations are already parallel to the direction of propagation, not transverse",
+            "Sound wavelengths are too short"
+          ],
+          "ans": 1,
+          "why": "Polarization restricts vibrations to one transverse plane perpendicular to wave travel; longitudinal waves have no transverse vibrations to filter."
+        },
+        "lab": {
+          "type": "wave_optics",
+          "title": "Explore Brewster's Angle & Polarization",
+          "params": {
+            "preset": "brewster"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p7-brewster.svg",
+          "ref": "Balbharati Physics Ch. 7, Fig. 7.21",
+          "caption": "Polarization of light by reflection at Brewster's polarizing angle θ_B.",
+          "hotspots": [
+            {
+              "x": 33,
+              "y": 35,
+              "label": "Incident unpolarized light",
+              "note": "Contains electric field vibrations both parallel (bars) and perpendicular (dots) to the plane of incidence."
+            },
+            {
+              "x": 47,
+              "y": 44,
+              "label": "Brewster's angle (θ_B)",
+              "note": "Polarizing angle satisfying tan θ_B = n₂ / n₁ (≈ 56.3° for air-to-glass with n = 1.5)."
+            },
+            {
+              "x": 67,
+              "y": 35,
+              "label": "Reflected plane-polarized ray",
+              "note": "100% linearly polarized perpendicular to the plane of incidence (dots only)."
+            },
+            {
+              "x": 57,
+              "y": 55,
+              "label": "90° orthogonality condition",
+              "note": "Reflected and refracted rays are mutually perpendicular (θ_B + r = 90°)."
+            },
+            {
+              "x": 58,
+              "y": 74,
+              "label": "Refracted ray",
+              "note": "Partially polarized, enriched in vibrations parallel to the plane of incidence."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -217,7 +331,80 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/13Ikx9F-31ewoT_vZ04YxJ-uPpQGM5S4L/view",
-      "pageRange": "168–175"
+      "pageRange": "168–175",
+      "deep": {
+        "hook": "Ever wondered how soap bubbles and thin oil puddles on a rainy road shimmer with rainbow bands even though soap and oil are colourless? It is light interfering with itself! In Young's Double-Slit Experiment (YDSE), light splits through two close coherent slits and lands on a screen: where crests meet crests you get a bright band, and where crests meet troughs light + light literally produces pitch DARKNESS!",
+        "aha": "Coherent waves produce steady interference with bright fringes at Δx = nλ, dark fringes at Δx = (2n−1)λ/2, and uniform fringe width W = λD/d.",
+        "example": {
+          "prompt": "In a YDSE setup, slit separation d = 0.5 mm, screen distance D = 1.0 m, and monochromatic light has λ = 500 nm. Calculate the fringe width W.",
+          "steps": [
+            {
+              "math": "λ = 5 × 10^{-7} m,  d = 5 × 10^{-4} m,  D = 1.0 m",
+              "why": "Convert nanometers and millimeters into meters so the final fringe width comes out in meters."
+            },
+            {
+              "math": "W = λ D / d = (5 × 10^{-7} × 1.0) / (5 × 10^{-4})",
+              "why": "Use Young's fringe width formula, which applies identically to bright and dark fringes."
+            },
+            {
+              "math": "W = 1.0 × 10^{-3} m = 1.0 mm",
+              "why": "Adjacent bright fringes sit evenly spaced 1.0 mm apart on the screen."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Two separate identical LED bulbs placed close together will produce a steady YDSE interference pattern.",
+          "reality": "Two independent sources are INCOHERENT—their random atomic emissions jump phase every 10^{-8} s, washing out fringes into uniform brightness! Both slits must be illuminated by ONE parent source to stay coherent."
+        },
+        "check": {
+          "q": "If the entire YDSE apparatus is immersed in water (refractive index n = 4/3), what happens to the fringe width W?",
+          "opts": [
+            "It increases by a factor of 4/3",
+            "It decreases to 3/4 of its air value",
+            "It stays unchanged"
+          ],
+          "ans": 1,
+          "why": "In water, wavelength shrinks to λ' = λ/n, so fringe width W' = λ'D/d = W/n shrinks by factor 4/3 (becomes 3/4 W)."
+        },
+        "lab": {
+          "type": "wave_optics",
+          "title": "Explore Young's Double-Slit Fringes",
+          "params": {
+            "preset": "ydse"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/p7-ydse.svg",
+          "ref": "Balbharati Physics Ch. 7, Fig. 7.12",
+          "caption": "Young's double-slit interference geometry showing coherent slits S₁, S₂ and screen at distance D.",
+          "hotspots": [
+            {
+              "x": 23,
+              "y": 37,
+              "label": "Coherent slit S₁",
+              "note": "Acts as a secondary wave source separated from S₂ by slit spacing d."
+            },
+            {
+              "x": 23,
+              "y": 63,
+              "label": "Coherent slit S₂",
+              "note": "Waves from S₁ and S₂ maintain a constant phase difference."
+            },
+            {
+              "x": 80,
+              "y": 25,
+              "label": "Point P(y) on screen",
+              "note": "Path difference Δx ≈ yd/D; bright fringe when Δx = nλ, dark when (2n−1)λ/2; fringe width W = λD/d."
+            },
+            {
+              "x": 80,
+              "y": 50,
+              "label": "Central bright fringe (O)",
+              "note": "Equidistant from S₁ and S₂ (Δx = 0), always yielding constructive interference."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s04",
@@ -283,7 +470,49 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1vt2TPmsuKKN9UPVljaYie9HVI-LRAVNb/view",
-      "pageRange": "175–180"
+      "pageRange": "175–180",
+      "deep": {
+        "hook": "Hold two fingers almost touching in front of your eye and look through the hair-thin slit at a tube light: you will see faint dark lines parallel to your fingers! Light does not travel in razor-sharp straight lines when squeezed through a tiny opening—it bends and fans out around the edges, a wave effect called diffraction. Unlike YDSE's even zebra stripes, single-slit diffraction creates a bright wide central band flanked by dimmer, narrower side bands.",
+        "aha": "In Fraunhofer single-slit diffraction (slit width a), dark minima occur at a sinθ = nλ, producing a central bright maximum of linear width W_{c} = 2λD/a—twice as wide as secondary maxima.",
+        "example": {
+          "prompt": "Light of wavelength λ = 600 nm falls on a single slit of width a = 0.2 mm, with a screen at D = 1.0 m. Find the linear width of the central bright maximum.",
+          "steps": [
+            {
+              "math": "λ = 6 × 10^{-7} m,  a = 2 × 10^{-4} m,  D = 1.0 m",
+              "why": "Convert slit width and wavelength to SI meters before substituting."
+            },
+            {
+              "math": "W_{c} = 2 λ D / a = (2 × 6 × 10^{-7} × 1.0) / (2 × 10^{-4})",
+              "why": "The central maximum spans from the first minimum on the left (−λD/a) to the first minimum on the right (+λD/a)."
+            },
+            {
+              "math": "W_{c} = 6 × 10^{-3} m = 6 mm",
+              "why": "Notice making the slit NARROWER (smaller a) actually spreads the diffraction pattern WIDER!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Students confuse YDSE's a sinθ = nλ (bright!) with single-slit diffraction's a sinθ = nλ (DARK!).",
+          "reality": "In YDSE, d sinθ = nλ gives BRIGHT fringes. In single-slit diffraction, a sinθ = nλ (n = 1, 2, 3...) gives DARK MINIMA because the slit divides into 2n cancelling strips! Double-check whether the problem says 'double slit' or 'single slit'."
+        },
+        "check": {
+          "q": "How does the width of the central bright maximum in single-slit diffraction compare with the width of a secondary bright maximum?",
+          "opts": [
+            "Both have the exact same width",
+            "The central maximum is twice as wide",
+            "The central maximum is half as wide"
+          ],
+          "ans": 1,
+          "why": "First minima sit at ±λD/a (giving central width 2λD/a), while consecutive minima on one side sit λD/a apart."
+        },
+        "lab": {
+          "type": "wave_optics",
+          "title": "Explore Single-Slit Diffraction Pattern",
+          "params": {
+            "preset": "diffraction"
+          }
+        }
+      }
     },
     {
       "id": "s05",
@@ -349,7 +578,42 @@
       },
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1cq0IBQbaVuC-qstq-OesRXMHaYAw27uU/view",
-      "pageRange": "180–185"
+      "pageRange": "180–185",
+      "deep": {
+        "hook": "Watch an approaching car far down a dark highway at night: at first its two headlights blur into one single glowing dot, and only when it gets closer do they separate into two distinct lamps! Diffraction blurs every pinpoint star or tiny cell into a fuzzy disc inside your eye, microscope, or telescope. Rayleigh's criterion tells us the exact sharpness limit—and why giant astronomical telescopes need huge mirrors to separate close twin stars!",
+        "aha": "By Rayleigh's criterion, two sources are just resolved when one's central diffraction peak hits the other's first minimum: telescope RP = D/(1.22λ) and microscope RP = (2n sinα)/λ.",
+        "example": {
+          "prompt": "A telescope has an objective lens of diameter D = 20 cm and observes light of wavelength λ = 500 nm. Find its angular limit of resolution θ_{min}.",
+          "steps": [
+            {
+              "math": "D = 0.20 m,  λ = 5 × 10^{-7} m",
+              "why": "Convert objective aperture diameter and light wavelength into meters."
+            },
+            {
+              "math": "θ_{min} = 1.22 λ / D = (1.22 × 5 × 10^{-7}) / 0.20",
+              "why": "The 1.22 factor comes from Fraunhofer diffraction through a circular aperture."
+            },
+            {
+              "math": "θ_{min} = 3.05 × 10^{-6} rad",
+              "why": "Resolving power RP = 1/θ_{min} ≈ 3.28 × 10^{5}; a wider mirror gives a smaller θ_{min} and sharper vision."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Increasing magnification alone lets a microscope or telescope reveal infinitely small details.",
+          "reality": "Magnifying a blurred diffraction disc only gives a BIGGER blur! To genuinely improve resolving power, you must increase aperture diameter D (or numerical aperture n sinα) or use SHORTER wavelength λ (like UV or electron beams)."
+        },
+        "check": {
+          "q": "Why do biologists place a drop of oil (higher refractive index n) between a microscope's objective lens and the glass slide?",
+          "opts": [
+            "To increase the focal length of the eyepiece",
+            "To increase resolving power RP = (2n sinα)/λ by raising n",
+            "To make the slide brighter by reflecting room light"
+          ],
+          "ans": 1,
+          "why": "Oil immersion increases n (shortening light's effective wavelength inside the gap), which directly boosts the microscope's resolving power."
+        }
+      }
     }
   ],
   "formulas": [

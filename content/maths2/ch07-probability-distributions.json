@@ -24,7 +24,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1Q_thmrcj_Vc1Hf_mcgNVkHOUyskMQCag/view",
-      "pageRange": "219–235"
+      "pageRange": "219–235",
+      "deep": {
+        "hook": "Imagine a carnival spinner where landing on ₹10, ₹20, or ₹50 has different probabilities. A discrete random variable X lists every countable outcome, its PMF P(x_{i}) tells you the chance of each, and the Expected Value E(X) = ∑ x_{i} P(x_{i}) is your long-run average winning per spin — just like the balance point (centre of mass) of weights placed on a ruler!",
+        "aha": "A valid PMF must satisfy P(x_{i}) ≥ 0 and ∑ P(x_{i}) = 1; Mean is E(X) = ∑ x_{i} P(x_{i}) and Variance is Var(X) = E(X^{2}) − [E(X)]^{2}.",
+        "example": {
+          "prompt": "A random variable X has PMF P(X = 1) = k, P(X = 2) = 2k, P(X = 3) = 2k. Find k and E(X).",
+          "steps": [
+            {
+              "math": "∑ P(x_{i}) = 1  =>  k + 2k + 2k = 1  =>  5k = 1  =>  k = 1/5",
+              "why": "The total probability across all possible outcomes of a valid PMF must always equal 1."
+            },
+            {
+              "math": "E(X) = 1(1/5) + 2(2/5) + 3(2/5)",
+              "why": "Multiply each outcome x_{i} by its probability P(x_{i}) and sum them all up."
+            },
+            {
+              "math": "E(X) = (1 + 4 + 6)/5 = 11/5 = 2.2",
+              "why": "Add the weighted products to obtain the expected value (mean) of X."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Computing Variance as E(X^{2}) − E(X) instead of E(X^{2}) − [E(X)]^{2}.",
+          "reality": "Always SQUARE the mean! Var(X) = ∑ x_{i}^{2} P(x_{i}) − [E(X)]^{2}, and Variance can NEVER be negative — a negative answer is an instant sign of an arithmetic error."
+        },
+        "check": {
+          "q": "For a discrete random variable X, if E(X) = 3 and E(X^{2}) = 13, what is Var(X)?",
+          "opts": [
+            "10",
+            "4",
+            "16"
+          ],
+          "ans": 1,
+          "why": "Var(X) = E(X^{2}) − [E(X)]^{2} = 13 − 3^{2} = 13 − 9 = 4 (so Standard Deviation = √4 = 2)."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Discrete PMF, Mean & Variance Visualizer",
+          "params": {
+            "preset": "binomial",
+            "n": 6,
+            "p": 0.5
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -36,7 +80,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1SsmaY_Hfcs8rBXOmGzYcQOmfjE66LkOO/view",
-      "pageRange": "235–244"
+      "pageRange": "235–244",
+      "deep": {
+        "hook": "What is the chance that a student's height is EXACTLY 170.000000... cm? Zero! For continuous measurements like height, time, or voltage, probability only makes sense over an INTERVAL [a, b] — measured as the AREA under a smooth Probability Density Function (PDF) curve f(x), whose total area equals 1.",
+        "aha": "For a continuous r.v. with PDF f(x) ≥ 0 and ∫_{−∞}^{∞} f(x) dx = 1, interval probability is the area P(a ≤ X ≤ b) = ∫_{a}^{b} f(x) dx, and CDF is F(x) = ∫_{−∞}^{x} f(t) dt.",
+        "example": {
+          "prompt": "If f(x) = kx for 0 ≤ x ≤ 2 (and 0 elsewhere) is a valid PDF, find k and P(0 ≤ X ≤ 1).",
+          "steps": [
+            {
+              "math": "∫_{0}^{2} kx dx = 1  =>  k [x^{2}/2]_{0}^{2} = 1  =>  2k = 1  =>  k = 1/2",
+              "why": "The total area under any valid PDF over its entire domain must equal 1."
+            },
+            {
+              "math": "P(0 ≤ X ≤ 1) = ∫_{0}^{1} (x/2) dx",
+              "why": "Probability on an interval [0, 1] is the definite integral of the PDF f(x) = x/2 over [0, 1]."
+            },
+            {
+              "math": "= [x^{2}/4]_{0}^{1} = 1/4 = 0.25",
+              "why": "Evaluate the integral to find the exact probability (matching the triangle area ½ × 1 × ½ = 0.25)."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Treating P(a < X < b) as different from P(a ≤ X ≤ b) for a continuous random variable.",
+          "reality": "Because a single point has zero width (zero area), P(X = a) = 0! Therefore P(a < X < b) = P(a ≤ X ≤ b) = F(b) − F(a) for every continuous r.v."
+        },
+        "check": {
+          "q": "For a continuous random variable X with CDF F(x), how is the PDF f(x) recovered from F(x)?",
+          "opts": [
+            "f(x) = ∫ F(x) dx",
+            "f(x) = d/dx [F(x)]",
+            "f(x) = 1 − F(x)"
+          ],
+          "ans": 1,
+          "why": "Since F(x) = ∫_{−∞}^{x} f(t) dt, the Fundamental Theorem of Calculus gives f(x) = F'(x)."
+        }
+      }
     }
   ],
   "formulas": [

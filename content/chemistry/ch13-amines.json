@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1_0_wTG7jc7oSTf6Tt7uE6lG6vsD_Yp8A/view",
-      "pageRange": "282–289"
+      "pageRange": "282–289",
+      "deep": {
+        "hook": "Making a pure primary (1 deg) amine by reacting NH_{3} with R–X is messy—it over-reacts into a soup of 1 deg, 2 deg, 3 deg amines and quaternary salts! Chemists beat that mess with two clever 'precision tools': Gabriel phthalimide synthesis uses a bulky shield so ONLY one alkyl group attaches (100% pure 1 deg aliphatic amine), while Hofmann bromamide degradation (Br_{2} + 4 NaOH) snips the C=O carbon clean out of an amide to step DOWN the carbon chain by exactly one carbon!",
+        "aha": "Gabriel synthesis yields pure 1 deg aliphatic amines, Mendius reduction (Na/C_{2}H_{5}OH) turns R–CN into R–CH_{2}NH_{2}, and Hofmann bromamide steps down R–CONH_{2} -> R–NH_{2} (one carbon fewer).",
+        "example": {
+          "prompt": "Convert (a) propanamide to ethanamine and (b) bromoethane to propan-1-amine in two steps.",
+          "steps": [
+            {
+              "math": "CH_{3}CH_{2}CONH_{2} + Br_{2} + 4 NaOH -> CH_{3}CH_{2}NH_{2} + Na_{2}CO_{3} + 2 NaBr + 2 H_{2}O",
+              "why": "Hofmann bromamide degradation removes the carbonyl carbon as carbonate, cleanly stepping down from 3 carbons (propanamide) to 2 carbons (ethanamine)."
+            },
+            {
+              "math": "CH_{3}CH_{2}Br + KCN (alc.) -> CH_{3}CH_{2}CN + KBr",
+              "why": "To step UP by one carbon (2 -> 3), first install a nitrile carbon using alcoholic KCN."
+            },
+            {
+              "math": "CH_{3}CH_{2}CN + 4 [H] --(Na / C_{2}H_{5}OH)--> CH_{3}CH_{2}CH_{2}NH_{2}  [Mendius reduction]",
+              "why": "Reducing the –CN triple bond adds four hydrogens to yield 1 deg propan-1-amine with one extra carbon."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Aniline (C_{6}H_{5}NH_{2}) can be prepared by Gabriel phthalimide synthesis using chlorobenzene.",
+          "reality": "Gabriel synthesis CANNOT prepare aromatic amines like aniline! Aryl halides (C_{6}H_{5}Cl) do NOT undergo S_{N}2 nucleophilic substitution with potassium phthalimide because of C–Cl partial double-bond resonance."
+        },
+        "check": {
+          "q": "How many carbon atoms are present in the amine formed when butanamide undergoes Hofmann bromamide degradation?",
+          "opts": [
+            "4 carbons (butan-1-amine)",
+            "3 carbons (propan-1-amine)",
+            "5 carbons (pentan-1-amine)"
+          ],
+          "ans": 1,
+          "why": "Hofmann bromamide degradation always eliminates the –CO– carbon as Na_{2}CO_{3}, yielding an amine with ONE fewer carbon atom (4 − 1 = 3)."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Amine & Nitrile Reduction Pathway Explorer",
+          "params": {
+            "preset": "organic",
+            "rx": "nabh4"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -39,7 +82,51 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1wgWzr6Iho-a2XEJCGf3NDH00DnIV0oiZ/view",
-      "pageRange": "289–297"
+      "pageRange": "289–297",
+      "deep": {
+        "hook": "In the gas phase, 3 deg amines are the strongest bases because three alkyl groups push electrons onto nitrogen. Drop them into WATER, however, and there's a plot twist: a 3 deg ammonium ion has only ONE N–H bond to H-bond with water, whereas 2 deg amine hits the sweet spot between +I push AND water solvation—making 2 deg amines like diethylamine the basicity champions! Meanwhile, Hinsberg's reagent (C_{6}H_{5}SO_{2}Cl) acts like a three-way ID scanner for 1 deg, 2 deg, and 3 deg amines.",
+        "aha": "Lower pK_{b} means stronger base (2 deg amines lead in water; aniline is weakest due to lone-pair resonance), Carbylamine spots 1 deg amines via foul R–NC, and Hinsberg separates 1 deg/2 deg/3 deg amines.",
+        "example": {
+          "prompt": "Explain how Hinsberg's reagent (benzenesulphonyl chloride, C_{6}H_{5}SO_{2}Cl) distinguishes 1 deg, 2 deg, and 3 deg amines.",
+          "steps": [
+            {
+              "math": "1 deg amine (R-NH_{2}) + C_{6}H_{5}SO_{2}Cl -> C_{6}H_{5}SO_{2}NH-R (SOLUBLE in aq. KOH)",
+              "why": "The remaining N–H hydrogen next to strongly electron-withdrawing –SO_{2}– is acidic, so the sulphonamide dissolves in alkali."
+            },
+            {
+              "math": "2 deg amine (R_{2}NH) + C_{6}H_{5}SO_{2}Cl -> C_{6}H_{5}SO_{2}N-R_{2} (INSOLUBLE in aq. KOH)",
+              "why": "The N,N-dialkylsulphonamide has NO acidic N–H hydrogen left, so it forms a precipitate insoluble in KOH."
+            },
+            {
+              "math": "3 deg amine (R_{3}N) + C_{6}H_{5}SO_{2}Cl -> No reaction (remains unchanged; dissolves in dil. HCl)",
+              "why": "Tertiary amines have zero N–H hydrogens, so they cannot form a sulphonamide at all."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Higher pK_{b} value means a stronger base, or aniline is more basic than ethylamine.",
+          "reality": "Remember pK_{b} = -log_{10} K_{b}, so LOWER pK_{b} = STRONGER base! And aniline is MUCH WEAKER than ethylamine because its nitrogen lone pair is delocalized into the benzene ring and unavailable to grab H^{+}."
+        },
+        "check": {
+          "q": "Which class of amines gives a positive Carbylamine test (foul-smelling isocyanide R–NC with CHCl_{3} + alc. KOH)?",
+          "opts": [
+            "Only primary (1 deg) aliphatic and aromatic amines",
+            "Secondary (2 deg) amines only",
+            "All 1 deg, 2 deg, and 3 deg amines"
+          ],
+          "ans": 0,
+          "why": "Forming the triple-bonded –N^{+}=C^{-} isocyanide requires two hydrogens on nitrogen, so ONLY 1 deg amines (both aliphatic and aromatic) give the Carbylamine test."
+        },
+        "lab": {
+          "type": "chem_solid_sol",
+          "title": "Amine Basicity & Conjugate Acid pH Explorer",
+          "params": {
+            "preset": "ph",
+            "pka": 9.25,
+            "ratio": 1
+          }
+        }
+      }
     }
   ],
   "formulas": [

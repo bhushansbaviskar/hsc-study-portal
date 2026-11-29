@@ -23,7 +23,75 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1HWaVclts1bx_VQ6_Va1BJrJ3cdxMnZrn/view",
-      "pageRange": "178–190"
+      "pageRange": "178–190",
+      "deep": {
+        "hook": "Think of painting the region trapped between a roof curve y = f(x) and a floor curve y = g(x): you sweep a vertical paintbrush of height (y_{top} − y_{bottom}) and tiny width dx from the left intersection x = a to the right intersection x = b. Watch out though — area is always positive, so any piece dipping below the X-axis must be flipped positive with absolute value!",
+        "aha": "Bounded area above the X-axis is ∫_{a}^{b} y dx (take |∫| below the axis), and area between two curves is ∫_{a}^{b} (y_{upper} − y_{lower}) dx between their intersection points.",
+        "example": {
+          "prompt": "Find the area bounded by the parabola y = x^{2} and the line y = x.",
+          "steps": [
+            {
+              "math": "x^{2} = x  =>  x(x − 1) = 0  =>  x = 0 and x = 1",
+              "why": "Solve both equations simultaneously to find the exact x-limits where the curves enclose a region."
+            },
+            {
+              "math": "On [0, 1], x ≥ x^{2}  =>  A = ∫_{0}^{1} (x − x^{2}) dx",
+              "why": "Test a midpoint like x = 1/2 (1/2 > 1/4) to confirm the line y = x sits ABOVE the parabola y = x^{2}."
+            },
+            {
+              "math": "A = [x^{2}/2 − x^{3}/3]_{0}^{1} = 1/2 − 1/3 = 1/6 sq. units",
+              "why": "Integrate term-by-term, apply limits, and always write 'sq. units' at the end."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Integrating y = sin x from 0 to 2π directly and concluding the bounded area is 0.",
+          "reality": "The signed integral is 0 because the positive and negative lobes cancel, but geometric AREA is ∫_{0}^{π} sin x dx + |∫_{π}^{2π} sin x dx| = 2 + 2 = 4 sq. units! Always sketch the curve first."
+        },
+        "check": {
+          "q": "To find the total area enclosed by the ellipse x^{2}/a^{2} + y^{2}/b^{2} = 1 using integration, what is the cleanest shortcut?",
+          "opts": [
+            "Integrate from −a to a and double it",
+            "Find the Quadrant I area from 0 to a and multiply by 4",
+            "Integrate from 0 to b only"
+          ],
+          "ans": 1,
+          "why": "By symmetry across both axes, all 4 quadrants have identical area, so Area = 4 ∫_{0}^{a} (b/a)√(a^{2} − x^{2}) dx = πab."
+        },
+        "lab": {
+          "type": "maths_calc_prob",
+          "title": "Area Under a Curve Integrator",
+          "params": {
+            "preset": "integral",
+            "n": 20
+          }
+        },
+        "figure": {
+          "src": "assets/fig/m2-area.svg",
+          "ref": "Balbharati Maths II Ch 5 · §5.1",
+          "caption": "Area bounded by curve y = f(x), the x-axis, and vertical ordinates x = a and x = b.",
+          "hotspots": [
+            {
+              "x": 29,
+              "y": 81,
+              "label": "Lower Limit x = a",
+              "note": "Left vertical boundary ordinate of the bounded region."
+            },
+            {
+              "x": 49,
+              "y": 60,
+              "label": "Bounded Area A",
+              "note": "A = ∫_a^b |f(x)| dx; take absolute value for portions below the x-axis."
+            },
+            {
+              "x": 70,
+              "y": 81,
+              "label": "Upper Limit x = b",
+              "note": "Right vertical boundary ordinate; for area between two curves use ∫(y_top − y_bot) dx."
+            }
+          ]
+        }
+      }
     }
   ],
   "formulas": [

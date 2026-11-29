@@ -24,7 +24,50 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1K83g22Qd_GtdGBQk0TfonsMAs-WmSJRW/view",
-      "pageRange": "210–218"
+      "pageRange": "210–218",
+      "deep": {
+        "hook": "How do you swap a stubborn bromine or chlorine tag on an alkane for iodine or fluorine when direct halogenation fails or explodes? Chemists use two clever 'ticket-exchange' tricks: Finkelstein swaps Cl/Br for I using NaI in dry acetone (because NaCl/NaBr precipitates out and pulls the reaction forward!), while Swarts swaps Cl/Br for F using metallic fluorides like AgF or SbF_{3}.",
+        "aha": "Halogen exchange prepares alkyl iodides via Finkelstein (NaI / dry acetone) and alkyl fluorides via Swarts (AgF / Hg_{2}F_{2} / SbF_{3}), while Sandmeyer installs Cl/Br on benzene via diazonium salts.",
+        "example": {
+          "prompt": "Convert 1-bromopropane into (a) 1-iodopropane and (b) 1-fluoropropane, naming both reactions and solvent conditions.",
+          "steps": [
+            {
+              "math": "CH_{3}CH_{2}CH_{2}Br + NaI --(dry acetone)--> CH_{3}CH_{2}CH_{2}I + NaBr (ppt)  [Finkelstein]",
+              "why": "NaI dissolves in dry acetone while NaBr precipitates out, driving the equilibrium forward by Le Chatelier's principle."
+            },
+            {
+              "math": "CH_{3}CH_{2}CH_{2}Br + AgF --(heat)--> CH_{3}CH_{2}CH_{2}F + AgBr (ppt)  [Swarts]",
+              "why": "Metallic fluoride AgF cleanly replaces bromine with fluorine without the violent reactivity of F_{2} gas."
+            },
+            {
+              "math": "Note on alkenes: CH_{3}-CH=CH_{2} + HBr -> 2-bromopropane (Markovnikov), or + HBr/ROOR -> 1-bromopropane (Anti-Markovnikov)",
+              "why": "Peroxide (Kharasch effect) flips HBr addition to the terminal carbon via a free-radical path—works ONLY for HBr!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Peroxide (ROOR) causes anti-Markovnikov addition with HCl and HI just like HBr.",
+          "reality": "The Kharasch peroxide effect works EXCLUSIVELY with HBr! For HCl and HI, one of the radical propagation steps is endothermic, so they always follow Markovnikov's rule."
+        },
+        "check": {
+          "q": "In the Finkelstein reaction (R–Cl + NaI -> R–I + NaCl), why is DRY ACETONE specifically used as the solvent?",
+          "opts": [
+            "Acetone acts as a strong oxidizing agent",
+            "NaI dissolves in acetone while NaCl/NaBr precipitates out, shifting equilibrium to products",
+            "Acetone reacts with R–Cl to form a ketone"
+          ],
+          "ans": 1,
+          "why": "Precipitating NaCl or NaBr out of dry acetone removes a product from solution and pushes the halogen exchange to completion."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "Halogenation & Markovnikov Reagent Explorer",
+          "params": {
+            "preset": "organic",
+            "rx": "mark"
+          }
+        }
+      }
     },
     {
       "id": "s02",
@@ -37,7 +80,76 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/14izIjZFPHFhfACzuAKK_nvNiCkmUHXKA/view",
-      "pageRange": "218–224"
+      "pageRange": "218–224",
+      "deep": {
+        "hook": "Imagine holding an umbrella in a fierce gust of wind: if the wind hits from behind, the umbrella flips completely inside-out in one smooth snap! That is an S_{N}2 reaction—a nucleophile attacks from the exact backside (180 deg) of a less-crowded 1 deg carbon, pushing the leaving group out while flipping its 3D stereochemistry (Walden inversion). In contrast, a bulky 3 deg carbon blocks backside attack completely, so it drops the leaving group FIRST to form a flat planar carbocation that gets attacked 50:50 from front and back (S_{N}1 racemization).",
+        "aha": "S_{N}2 is 1-step backside attack with 100% inversion (rate = k[RX][Nu], 1 deg > 2 deg > 3 deg), whereas S_{N}1 is 2-step via planar carbocation with racemization (rate = k[RX], 3 deg > 2 deg > 1 deg).",
+        "example": {
+          "prompt": "Predict whether (a) CH_{3}Br + aq. KOH and (b) (CH_{3})_{3}C-Br + aq. KOH follow S_{N}2 or S_{N}1, stating rate law and stereochemical outcome.",
+          "steps": [
+            {
+              "math": "CH_{3}Br + OH^{-} -> [HO---CH_{3}---Br]^{ddagger} -> CH_{3}OH + Br^{-}  (S_{N}2)",
+              "why": "Tiny H atoms around methyl carbon offer zero steric hindrance, letting strong OH^{-} attack from the backside in one concerted step."
+            },
+            {
+              "math": "S_{N}2 kinetics & stereo: Rate = k[CH_{3}Br][OH^{-}] (2nd order), 100% Walden inversion",
+              "why": "Both substrate and nucleophile appear in the single rate-determining transition state."
+            },
+            {
+              "math": "(CH_{3})_{3}C-Br -> (CH_{3})_{3}C^{+} (slow) --(OH^{-})--> (CH_{3})_{3}C-OH  (S_{N}1); Rate = k[(CH_{3})_{3}C-Br], racemization",
+              "why": "Three bulky methyl groups block backside attack yet stabilize the planar 3 deg carbocation, allowing equal front and back attack."
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Doubling the nucleophile [OH^{-}] concentration doubles the speed of an S_{N}1 reaction.",
+          "reality": "In S_{N}1, the nucleophile is NOT in the slow step—Rate = k[R-X] ONLY! Doubling [OH^{-}] has ZERO effect on S_{N}1 speed, whereas it doubles S_{N}2 speed."
+        },
+        "check": {
+          "q": "When an optically active 2-bromooctane undergoes a pure S_{N}2 reaction with NaOH, the product octan-2-ol shows:",
+          "opts": [
+            "100% retention of configuration",
+            "50:50 racemic mixture (optically inactive)",
+            "100% inversion of configuration (Walden inversion)"
+          ],
+          "ans": 2,
+          "why": "Mandatory 180 deg backside attack in S_{N}2 flips the three remaining bonds like an umbrella in wind, giving complete inversion."
+        },
+        "lab": {
+          "type": "chem_structure_rxn",
+          "title": "SN1 vs SN2 Mechanism & Stereochemistry Lab",
+          "params": {
+            "preset": "sn1_sn2",
+            "sub": "1°",
+            "nuc": "strong"
+          }
+        },
+        "figure": {
+          "src": "assets/fig/c10-sn2.svg",
+          "ref": "Balbharati Chem Ch 10 · Fig 10.2",
+          "caption": "One-step concerted S_N2 backside nucleophilic attack via pentacoordinate transition state and Walden inversion.",
+          "hotspots": [
+            {
+              "x": 16,
+              "y": 50,
+              "label": "180° Backside Attack",
+              "note": "Nucleophile HO⁻ attacks opposite to C–Br bond; favours CH₃X > 1° > 2° >> 3°."
+            },
+            {
+              "x": 55,
+              "y": 50,
+              "label": "Pentacoordinate TS [‡]",
+              "note": "C–O bond forms simultaneously as C–Br breaks; central carbon is planar sp²."
+            },
+            {
+              "x": 86,
+              "y": 50,
+              "label": "Walden Inversion",
+              "note": "100% inversion of configuration (umbrella flip) in optically active substrates."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "s03",
@@ -51,7 +163,42 @@
       ],
       "figs": [],
       "driveUrl": "https://drive.google.com/file/d/1I5PWZ78brXjMpqBCqG2SEkXcGKJ7kCs9/view",
-      "pageRange": "224–233"
+      "pageRange": "224–233",
+      "deep": {
+        "hook": "Some nucleophiles like CN^{-} and NO_{2}^{-} are 'two-headed' (ambident)—they can bite with either of two different atoms! Ionic KCN frees the negatively charged carbon atom to attack and make a cyanide (R–CN), whereas covalent AgCN keeps carbon tied up with silver so the lone pair on nitrogen attacks instead, making an isocyanide (R–NC)! Meanwhile, chlorobenzene refuses to swap Cl easily because resonance gives its C–Cl bond partial double-bond strength.",
+        "aha": "Ionic KCN/KNO_{2} give cyanides/nitrites while covalent AgCN/AgNO_{2} give isocyanides/nitroalkanes, and haloarenes resist nucleophilic substitution due to C–X partial double-bond resonance.",
+        "example": {
+          "prompt": "Predict the major organic products when ethyl bromide (C_{2}H_{5}Br) reacts with (a) alc. KCN, (b) alc. AgCN, and (c) Mg in dry ether.",
+          "steps": [
+            {
+              "math": "C_{2}H_{5}Br + KCN (alc.) -> C_{2}H_{5}-CN (Propanenitrile) + KBr",
+              "why": "Ionic KCN releases free CN^{-}; C–C bond formation is thermodynamically stronger than C–N, so carbon attacks."
+            },
+            {
+              "math": "C_{2}H_{5}Br + AgCN (alc.) -> C_{2}H_{5}-NC (Ethyl isocyanide) + AgBr",
+              "why": "Ag–C is predominantly covalent, leaving only the lone pair on nitrogen free to attack the alkyl carbon."
+            },
+            {
+              "math": "C_{2}H_{5}Br + Mg --(dry ether)--> C_{2}H_{5}MgBr (Ethylmagnesium bromide, Grignard reagent)",
+              "why": "Strictly dry ether is essential because even a trace of moisture protonates C_{2}H_{5}MgBr immediately into ethane gas (C_{2}H_{6})!"
+            }
+          ]
+        },
+        "trap": {
+          "myth": "Both KCN and AgCN give the exact same cyanide (R–CN) product with alkyl halides.",
+          "reality": "MSBSHSE loves this contrast! KCN -> R–CN (cyanide), AgCN -> R–NC (isocyanide); KNO_{2} -> R–O–N=O (alkyl nitrite), AgNO_{2} -> R–NO_{2} (nitroalkane). Always check the metal (K vs Ag)!"
+        },
+        "check": {
+          "q": "Why must a Grignard reagent (R–MgX) always be prepared in strictly anhydrous (dry) ether?",
+          "opts": [
+            "Water reacts violently with R–MgX to convert it into an alkane (R–H)",
+            "Ether acts as an oxidizing agent for magnesium",
+            "Water precipitates MgBr_{2} before reaction starts"
+          ],
+          "ans": 0,
+          "why": "The strongly basic carbanion-like R group in R–MgX immediately grabs H^{+} from H_{2}O (or alcohols) to form an alkane R–H + Mg(OH)X."
+        }
+      }
     }
   ],
   "formulas": [
